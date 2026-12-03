@@ -14,7 +14,7 @@
     {
       "source": "functions",
       "codebase": "default",
-      "runtime": "nodejs22",
+      "runtime": "nodejs24",
       "secretEnvironmentVariables": [
         {
           "key": "TWITCH_CLIENT_ID",

@@ -17,7 +17,7 @@
     "test:coverage": "firebase emulators:exec --only firestore 'jest --coverage --runInBand'"
   },
   "engines": {
-    "node": "22"
+    "node": "24"
   },
   "main": "lib/index.js",
   "dependencies": {
