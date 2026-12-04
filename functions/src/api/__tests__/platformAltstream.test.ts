@@ -150,6 +150,19 @@ describe('AltStream (fake Firestore, mocked AltStream and proxy)', () => {
       expect([...fake().store.keys()].filter((k: string) => !k.includes(KEY) && !k.startsWith('altstreamApprovals'))).toEqual([]);
     });
 
+    it('uses an approval one time only', async () => {
+      fake().seed('altstreamApprovals/foo', { approvedAt: 1 });
+      await login().expect(200);
+      expect(fake().get('altstreamApprovals/foo')).toBeUndefined();
+      // Signing in again still works through the managed document.
+      await login().expect(200);
+      // An administrator removes the channel. The old approval does not let it back in.
+      fake().store.delete(`managedChannels/${KEY}`);
+      const res = await login().expect(403);
+      expect(res.body.code).toBe('channel_not_authorized');
+      expect(fake().get(`managedChannels/${KEY}`)).toBeUndefined();
+    });
+
     it('refuses a channel with no approval and no managed document, and writes nothing', async () => {
       const res = await login().expect(403);
       expect(res.body).toMatchObject({ success: false, code: 'channel_not_authorized' });
@@ -314,6 +327,20 @@ describe('AltStream (fake Firestore, mocked AltStream and proxy)', () => {
       expect(fake().get(`ttsChannelConfigs/${KEY}`)).toBeUndefined();
     });
 
+    it('switches the reward off when the stored reward is gone from AltStream or AltStream is down', async () => {
+      const stored = { altstreamTtsRewardId: 'gone', channelPointsEnabled: true, channelPoints: { enabled: true, altstreamTtsRewardId: 'gone', title: 'Old' } };
+      fake().seed(`ttsChannelConfigs/${KEY}`, stored);
+      await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: false, altstreamRewardId: 'gone' }).expect(200);
+      expect(fake().get(`ttsChannelConfigs/${KEY}`)).toMatchObject({ channelPointsEnabled: false, altstreamTtsRewardId: 'gone', channelPoints: { enabled: false, title: 'Old' } });
+
+      fake().seed(`ttsChannelConfigs/${KEY}`, stored);
+      mockListChannelRewards.mockRejectedValue(new Error('down'));
+      await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: false, altstreamRewardId: 'gone' }).expect(200);
+      // Switching it on, or choosing a different reward, still asks AltStream.
+      await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: true, altstreamRewardId: 'gone' }).expect(502);
+      await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: false, altstreamRewardId: 'other' }).expect(502);
+    });
+
     it('needs a reward to enable, and refuses a reward id with odd characters', async () => {
       expect((await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: true }).expect(400)).body.code).toBe('reward_id_invalid');
       expect((await request(app).put('/api/rewards/tts').set(auth(altToken)).send({ enabled: true, altstreamRewardId: 'a/b' }).expect(400)).body.code).toBe('reward_id_invalid');
@@ -362,9 +389,57 @@ describe('AltStream (fake Firestore, mocked AltStream and proxy)', () => {
       expect(mockGetAltstreamUser).not.toHaveBeenCalled();
     });
 
+    it('asks for a new sign-in when AltStream refuses the token during the lookup', async () => {
+      const { AltstreamError } = require('../../services/altstream');
+      mockGetAltstreamUser.mockRejectedValue(new AltstreamError('unauthorized'));
+      const before = mockLookupBotToken.mock.calls.length;
+      const res = await request(app).post('/api/tts/ignore/channel/as:foo').set(auth(altToken)).send({ username: 'troll' }).expect(403);
+      expect(res.body).toMatchObject({ code: 'platform_reauth_required' });
+      // The cached "token is good" answer is gone: the next request asks AltStream again.
+      const afterFirst = mockLookupBotToken.mock.calls.length;
+      await request(app).post('/api/tts/ignore/channel/as:foo').set(auth(altToken)).send({ username: 'troll' });
+      expect(mockLookupBotToken.mock.calls.length).toBeGreaterThan(afterFirst);
+      expect(afterFirst).toBeGreaterThanOrEqual(before);
+    });
+
     it('answers 502 when the lookup fails', async () => {
       mockGetAltstreamUser.mockRejectedValue(new Error('down'));
       expect((await request(app).post('/api/tts/ignore/channel/as:foo').set(auth(altToken)).send({ username: 'troll' }).expect(502)).body.code).toBe('altstream_unavailable');
+    });
+  });
+
+  describe('a viewer session', () => {
+    // The viewer sign-in asks Twitch for no scopes and skips the allow-list.
+    it('cannot use a route that manages a channel', async () => {
+      const viewer = sign({ userId: '4242', userLogin: 'foo', displayName: 'Foo', scope: 'viewer' });
+      const calls = [
+        request(app).put('/api/tts/settings/channel/foo').send({ key: 'speed', value: 1.2 }),
+        request(app).get('/api/tts/settings/channel/foo'),
+        request(app).post('/api/tts/ignore/channel/foo').send({ username: 'troll' }),
+        request(app).post('/api/bot/add'),
+        request(app).post('/api/bot/remove'),
+        request(app).get('/api/bot/status'),
+        request(app).get('/api/obs/getToken'),
+        request(app).post('/api/obs/generateToken'),
+        request(app).get('/api/rewards/all'),
+        request(app).put('/api/rewards/tts').send({ enabled: false }),
+        request(app).delete('/api/rewards/tts'),
+        request(app).post('/api/auth/refresh'),
+        request(app).post('/api/auth/twitch-import/start').send({}),
+        request(app).get('/api/tts/user-voice/someone'),
+      ];
+      for (const call of calls) {
+        const res = await call.set(auth(viewer));
+        expect(res.status).toBe(403);
+        expect(res.body.code).toBe('broadcaster_session_required');
+      }
+      expect(fake().store.size).toBe(0);
+    });
+
+    it('still reads its own status', async () => {
+      const viewer = sign({ userId: '4242', userLogin: 'foo', displayName: 'Foo', scope: 'viewer' });
+      const res = await request(app).get('/api/auth/status').set(auth(viewer)).expect(200);
+      expect(res.body.success).toBe(true);
     });
   });
 

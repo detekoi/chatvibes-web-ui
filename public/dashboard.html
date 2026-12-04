@@ -983,8 +983,8 @@
                                 <p data-i18n="tabViewerDefaults.calibrateVolumeForSpecificVoices" class="wc-card-desc">Calibrate volume for specific voices. CAUTION:
                                     Values greater than 1.0 can cause distortion.</p>
 
-                                <!-- User Voice Lookup -->
-                                <div class="card shadow">
+                                <!-- User Voice Lookup: the lookup is by Twitch name -->
+                                <div class="card shadow" data-platform-only="twitch">
                                     <div class="card-body">
                                         <div class="wc-group-head">
                                             <h3 data-i18n="tabViewerDefaults.viewerVoiceLookup" class="wc-group-title">Viewer Voice Lookup</h3>
@@ -1099,7 +1099,7 @@
                             <a data-i18n="dashboardContent.documentation" class="wc-link wc-link--muted" href="https://docs.wildcat.chat/wildcatttsdocs.html" target="_blank" rel="noopener">
                                 <i data-lucide="book" aria-hidden="true"></i>Documentation
                             </a>
-                            <a data-i18n="dashboardContent.viewerSettings" class="wc-link wc-link--muted" href="viewer-settings.html">
+                            <a data-i18n="dashboardContent.viewerSettings" class="wc-link wc-link--muted" href="viewer-settings.html" data-platform-only="twitch">
                                 <i data-lucide="settings" aria-hidden="true"></i>Viewer settings
                             </a>
                             <a class="wc-link wc-link--muted" href="https://bot.wildcat.chat" target="_blank" rel="noopener" data-i18n-skip>

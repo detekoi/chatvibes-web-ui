@@ -15,7 +15,13 @@ import { signSessionToken } from "./session";
 import { twitchAuthProvider } from "./providers";
 import { PLATFORM_TWITCH } from "../services/platform";
 import { handleAltstreamLogin } from "./altstreamLogin";
-import { handleImportCallback, redirectToDashboard, verifyImportTicket } from "./twitchImport";
+import {
+  handleImportCallback,
+  IMPORT_STATE_TICKET_TTL,
+  redirectToDashboard,
+  signImportTicket,
+  verifyImportTicket,
+} from "./twitchImport";
 import { altstreamLoginIpLimiter, altstreamLoginGlobalLimiter } from "../middleware/rateLimit";
 
 const router: Router = express.Router();
@@ -226,7 +232,9 @@ router.get("/twitch", (req: Request, res: Response): void => {
       redirectToDashboard(res, "invalid");
       return;
     }
-    res.redirect(buildTwitchAuthUrl(res, { t: "import", u: ticket.userId, o: ticket.overwrite }, ""));
+    // The cookie is not signed, so it carries a signed ticket and not the user.
+    const stateTicket = signImportTicket(ticket.userId, ticket.overwrite, IMPORT_STATE_TICKET_TTL);
+    res.redirect(buildTwitchAuthUrl(res, { t: "import", k: stateTicket }, ""));
     return;
   }
 

@@ -16,7 +16,8 @@ describe("buildImportUpdate", () => {
       speakCheerEvents: true, youtubeEnabled: true, mode: "bits_points_only", ttsPermissionLevel: "vip", speed: 1.1,
     });
     expect(update).toEqual({ speed: 1.1 });
-    expect(buildImportUpdate({ mode: "highlighted_only" }).update).toEqual({});
+    expect(buildImportUpdate({ mode: "highlighted_only" }).update).toEqual({ mode: "highlighted_only" });
+    expect(buildImportUpdate({ mode: "bits_points_only" }).update).toEqual({});
     expect(buildImportUpdate({ mode: "spotlight", ttsPermissionLevel: "mods" }).update).toEqual({ mode: "spotlight", ttsPermissionLevel: "mods" });
   });
 

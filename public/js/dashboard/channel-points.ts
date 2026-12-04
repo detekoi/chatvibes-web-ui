@@ -340,12 +340,16 @@ export function initChannelPointsModule(
    */
   async function saveAltstreamReward(isAuto: boolean): Promise<void> {
     const rewardId = cpAltReward?.value || '';
-    const enabled = !!cpEnabled?.checked;
+    let enabled = !!cpEnabled?.checked;
     if (enabled && !rewardId) {
-      // Nothing to save yet. Switch back off and say why.
+      // No reward to use. Switch back off and say why.
       if (cpEnabled) cpEnabled.checked = false;
       showToast(t('msg.cp.pickReward'), 'warning');
-      return;
+      // Nothing is stored yet, so there is nothing to save.
+      if (!storedAltstreamRewardId) return;
+      // The server still uses the stored reward. Save the switch-off, so that
+      // the form and the server agree.
+      enabled = false;
     }
     const payload = {
       enabled,
@@ -372,6 +376,8 @@ export function initChannelPointsModule(
     } catch (error) {
       console.error('Failed to save the AltStream reward:', error);
       showToast(error instanceof ApiError ? apiErrorMessage(error.body, 'msg.cp.saveFailed') : t('msg.cp.saveFailed'), 'error');
+      // The save did not happen. Show what the server has, not the unsaved form.
+      await loadChannelPointsConfig().catch(() => undefined);
     }
   }
 

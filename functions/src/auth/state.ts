@@ -7,11 +7,17 @@
  * cookie instead. `t` selects which handler runs and therefore which token
  * scope is issued, so it must not come from a value the caller can edit.
  *
- * The cookie is deliberately not signed. A signature would only prove that we
- * minted the value, and an attacker can mint one by running the flow himself,
- * so it blocks nothing here. What defends this cookie is the nonce entropy,
- * HttpOnly + Secure + SameSite=Lax, host-only scope, the ten-minute lifetime,
- * single use, and the timing-safe comparison below.
+ * The cookie itself is not signed. For the viewer and broadcaster flows a
+ * signature would only prove that we minted the value, and an attacker can mint
+ * one by running the flow himself, so it blocks nothing there. What defends the
+ * cookie is the nonce entropy, HttpOnly + Secure + SameSite=Lax, host-only
+ * scope, the ten-minute lifetime, single use, and the timing-safe comparison
+ * below.
+ *
+ * The import flow is different, because its payload names the channel that the
+ * import writes to. A client can send any Cookie header, so that name must not
+ * be plain data. The import payload holds a signed ticket (`k`) instead, and
+ * the callback verifies the signature again before it trusts the user in it.
  *
  * The cookie name is forced on us: Firebase Hosting strips every cookie except
  * `__session` before forwarding a request to a Function, and both
@@ -40,12 +46,11 @@ export interface OAuthStatePayload {
   /** Optional channel context, viewer flow only. */
   c?: string;
   /**
-   * Import flow only: the AltStream session that started it ("as:<id>"). It
-   * comes from a signed ticket that the server checked, never from the query.
+   * Import flow only: a ticket that the server signed. It names the AltStream
+   * user and holds the overwrite confirmation. The callback verifies it again,
+   * because the cookie is not signed and a client can send any value.
    */
-  u?: string;
-  /** Import flow only: the streamer confirmed replacing settings they already have. */
-  o?: boolean;
+  k?: string;
 }
 
 interface StoredState {

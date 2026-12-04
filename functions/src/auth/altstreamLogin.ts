@@ -8,10 +8,13 @@
  *
  * Allow-list. An administrator approves a channel by creating
  * altstreamApprovals/{login} before the channel's AltStream id is known. The
- * first sign-in of an approved channel creates managedChannels/as:<id>. After
- * that the managed document is the allow-list entry, as it is for Twitch, and
- * an approval is no longer read. A channel with neither gets the same answer
- * that an unapproved Twitch channel gets: 403 `channel_not_authorized`.
+ * first sign-in of an approved channel creates managedChannels/as:<id> and
+ * deletes the approval, in one transaction. After that the managed document is
+ * the allow-list entry, as it is for Twitch. An approval works one time only,
+ * so a channel whose managed document was deleted stays out, and a different
+ * account that later takes the same login does not get in. A channel with
+ * neither gets the same answer that an unapproved Twitch channel gets: 403
+ * `channel_not_authorized`.
  *
  * Nothing is written for a channel that is not approved. The token is stored
  * only after every check has passed.
@@ -76,42 +79,53 @@ export async function handleAltstreamLogin(req: Request, res: Response): Promise
     const { identity, details } = result;
     const login = identity.userLogin;
     const managedRef = db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(identity.userId);
-    const managed = await managedRef.get();
-
-    if (!managed.exists) {
-      const approval = await db.collection(COLLECTIONS.ALTSTREAM_APPROVALS).doc(login).get();
-      if (!approval.exists) {
-        logger.warn({ login }, "[AltstreamLogin] Channel not approved");
-        apiError(res, 403, "channel_not_authorized",
-          "Your channel is not authorized to use this bot. Contact me for access.",
-          { contactUrl: "https://parfaitfair.com/#contact" });
-        return;
-      }
-    }
-
-    // Past this point the channel may use the bot.
+    const ttsRef = db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(identity.userId);
+    const approvalRef = db.collection(COLLECTIONS.ALTSTREAM_APPROVALS).doc(login);
     const names = {
       channelName: login,
       platformUserLogin: login,
       platformDisplayName: identity.displayName,
     };
-    if (managed.exists) {
-      await managedRef.set({ ...names, lastLoginAt: new Date() }, { merge: true });
-    } else {
-      await managedRef.set({
-        platform: PLATFORM_ALTSTREAM,
-        platformUserId: details.platformUserId,
-        ...names,
-        isActive: false,
-        createdAt: new Date(),
-        lastLoginAt: new Date(),
-      });
-      logger.info({ login }, "[AltstreamLogin] Created the managed channel");
-    }
 
-    const ttsRef = db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(identity.userId);
-    const seed = seedTtsConfig(((await ttsRef.get()).data()) ?? {});
-    if (Object.keys(seed).length > 0) await ttsRef.set(seed, { merge: true });
+    // One transaction, so that an approval is used one time only and two
+    // sign-ins at the same moment cannot write over each other.
+    const access = await db.runTransaction(async (tx) => {
+      const managed = await tx.get(managedRef);
+      const approval = managed.exists ? null : await tx.get(approvalRef);
+      if (!managed.exists && !approval?.exists) return { approved: false as const };
+      const ttsSnap = await tx.get(ttsRef);
+
+      // Past this point the channel may use the bot.
+      if (managed.exists) {
+        tx.set(managedRef, { ...names, lastLoginAt: new Date() }, { merge: true });
+      } else {
+        tx.create(managedRef, {
+          platform: PLATFORM_ALTSTREAM,
+          platformUserId: details.platformUserId,
+          ...names,
+          isActive: false,
+          createdAt: new Date(),
+          lastLoginAt: new Date(),
+        });
+        tx.delete(approvalRef);
+      }
+      const seed = seedTtsConfig((ttsSnap.data() ?? {}) as Record<string, unknown>);
+      if (Object.keys(seed).length > 0) tx.set(ttsRef, seed, { merge: true });
+      return {
+        approved: true as const,
+        created: !managed.exists,
+        isActive: managed.exists && managed.data()?.isActive === true,
+      };
+    });
+
+    if (!access.approved) {
+      logger.warn({ login }, "[AltstreamLogin] Channel not approved");
+      apiError(res, 403, "channel_not_authorized",
+        "Your channel is not authorized to use this bot. Contact me for access.",
+        { contactUrl: "https://parfaitfair.com/#contact" });
+      return;
+    }
+    if (access.created) logger.info({ login }, "[AltstreamLogin] Created the managed channel");
 
     // The TTS bot reads this document. A plain set, so that no field of an
     // older token stays behind.
@@ -130,7 +144,7 @@ export async function handleAltstreamLogin(req: Request, res: Response): Promise
 
     // An active channel's subscription holds the old token. Give it the new one.
     // Best effort: the sign-in has worked, and Activate can be run again.
-    if (managed.exists && managed.data()?.isActive === true) {
+    if (access.isActive) {
       try {
         await registerSubscription(login, details.botToken);
       } catch {

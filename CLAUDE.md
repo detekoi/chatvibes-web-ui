@@ -104,7 +104,10 @@ Rules:
 - Bind the OAuth `state` to the browser with the one-use `__session` cookie set
   in `functions/src/auth/state.ts`. The cookie is not signed and needs no key.
   It holds an opaque nonce compared in constant time, plus the routing payload
-  (`t`, `c`) that previously traveled in `state`. It must stay host-only with no
+  (`t`, `c`) that previously traveled in `state`. A client can send any cookie,
+  so do not put a value in the payload that grants access. The import flow
+  puts a signed ticket (`k`) there, and the callback verifies the ticket again
+  before it writes to a channel. The cookie must stay host-only with no
   `Domain`. Keep `CALLBACK_URL` on the Hosting origin so that the cookie
   returns. Firebase Hosting drops every cookie except `__session`.
 
@@ -122,9 +125,17 @@ Rules:
   token. The provider has AltStream look up the token. The token must not be revoked, and the owner
   of the channel must have the `broadcaster` role. A first sign-in needs the document
   `altstreamApprovals/{login}` (`tts-twitch/scripts/approve-altstream-channel.js` writes it). Then it
-  creates `managedChannels/as:<id>` and seeds `ttsChannelConfigs`. The token goes to
+  creates `managedChannels/as:<id>`, deletes the approval, and seeds `ttsChannelConfigs`, all in one
+  transaction. An approval works one time. To remove a channel, delete its `managedChannels`
+  document. To let it in again, approve it again. The token goes to
   `users/{as:<id>}/private/altstream`. Never log it. The limits are 5 a minute for each IP and 20 a
   minute for the whole service.
+- The viewer sign-in issues a session with `scope: "viewer"`. It skips the allow-list, so it must not
+  manage a channel. `authorizeChannelAccess` refuses it, and each other streamer route has
+  `requireBroadcasterSession` after `authenticateApiRequest`. The answer is `403` with
+  `code: "broadcaster_session_required"`. Add `requireBroadcasterSession` to each new streamer route.
+  The viewer routes (`/api/viewer/*`, `/api/auth/status`, `/api/shortlink`, `/api/tts/test`) accept
+  both sessions.
 - `/api/auth/status` returns `platform` and `capabilities`. For AltStream it also checks the stored
   token with AltStream (cached five minutes) and returns `credentialStatus`. The page shows what a
   platform has with `data-requires="<capability>"` and `data-platform-only` (`public/js/dashboard/platform.ts`).

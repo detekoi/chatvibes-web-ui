@@ -6,7 +6,7 @@ import express, { Request, Response, Router } from "express";
 import axios, { AxiosInstance } from "axios";
 import { db, COLLECTIONS } from "../services/firestore";
 import { getValidTwitchTokenForUser } from "../services/twitch";
-import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform, requireBroadcasterSession } from "../middleware/auth";
 import { PLATFORM_TWITCH } from "../services/platform";
 import { AltstreamError, listChannelRewards, type AltstreamReward } from "../services/altstream";
 import { isValidRewardId } from "../services/mutedRewards";
@@ -88,7 +88,11 @@ async function saveAltstreamTtsReward(req: Request, res: Response): Promise<void
     // at an id that someone typed.
     let title = existingPoints.title;
     let cost = existingPoints.cost;
-    if (hasReward) {
+    // Switching the reward off with the stored reward unchanged needs no
+    // answer from AltStream. Without this, a streamer cannot switch it off
+    // when the reward was deleted there or AltStream is down.
+    const keepsStoredReward = !enabled && hasReward && rewardId === (existingPoints.altstreamTtsRewardId ?? existing.data()?.altstreamTtsRewardId);
+    if (hasReward && !keepsStoredReward) {
       const rewards = await listAltstreamRewards(req, res);
       if (!rewards) return;
       const chosen = rewards.find((r) => r.id === rewardId);
@@ -423,7 +427,7 @@ interface TwitchCustomReward {
 // are listed: Twitch's built-in ones ("Highlight My Message" and so on) are not
 // custom rewards, and the bot receives no redemption event for them either, so
 // there is nothing to mute.
-router.get("/all", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/all", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
   if (isAltstreamSession(req)) {
     // The rewards that the streamer made on AltStream. The list has no
@@ -469,7 +473,7 @@ router.get("/all", authenticateApiRequest, async (req: Request, res: Response): 
 });
 
 // GET current TTS reward config and Twitch status
-router.get("/tts", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/tts", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   const channelLogin = req.user.userLogin;
@@ -685,12 +689,12 @@ async function handleUpsertTtsReward(req: Request, res: Response): Promise<void>
 }
 
 // POST create or update TTS reward and persist config
-router.post("/tts", authenticateApiRequest, handleUpsertTtsReward);
+router.post("/tts", authenticateApiRequest, requireBroadcasterSession, handleUpsertTtsReward);
 // Allow PUT for idempotent updates (front-end refactor compatibility)
-router.put("/tts", authenticateApiRequest, handleUpsertTtsReward);
+router.put("/tts", authenticateApiRequest, requireBroadcasterSession, handleUpsertTtsReward);
 
 // DELETE TTS reward
-router.delete("/tts", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.delete("/tts", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
   if (isAltstreamSession(req)) {
     // Stop using the reward. The reward itself stays on AltStream: the API
@@ -774,7 +778,7 @@ router.delete("/tts", authenticateApiRequest, async (req: Request, res: Response
 });
 
 // POST test TTS reward
-router.post("/tts/test", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/tts/test", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   const channelLogin = req.user.userLogin;
@@ -800,7 +804,7 @@ router.post("/tts/test", authenticateApiRequest, async (req: Request, res: Respo
 });
 
 // Legacy alias to accept colon-based route used by older dashboard builds
-router.post("/tts:test", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/tts:test", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   const channelLogin = req.user.userLogin;

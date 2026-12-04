@@ -157,7 +157,7 @@ describe('Import from Twitch', () => {
       expect(res.headers.location).toContain('import=invalid');
     });
 
-    it('sends the browser to Twitch with no scopes, and keeps the user in the state cookie only', async () => {
+    it('sends the browser to Twitch with no scopes, and keeps the user in a signed ticket in the state cookie', async () => {
       seedAltChannel();
       const start = await request(app).post('/api/auth/twitch-import/start').set(auth(altToken)).send({}).expect(200);
       const res = await request(app).get(start.body.url).expect(302);
@@ -165,7 +165,12 @@ describe('Import from Twitch', () => {
       expect(url.origin + url.pathname).toBe('https://id.twitch.tv/oauth2/authorize');
       expect(url.searchParams.get('scope')).toBe('');
       expect(res.headers.location).not.toContain(ALT_KEY);
-      expect(decodeURIComponent((res.headers['set-cookie'] as unknown as string[])[0])).toContain(ALT_KEY);
+      const raw = decodeURIComponent((res.headers['set-cookie'] as unknown as string[])[0].split(';')[0].split('=').slice(1).join('='));
+      const stored = JSON.parse(raw) as { p: { t: string; k: string; u?: string; o?: boolean } };
+      expect(stored.p.t).toBe('import');
+      expect(stored.p.u).toBeUndefined();
+      expect(stored.p.o).toBeUndefined();
+      expect(jwt.verify(stored.p.k, process.env.JWT_SECRET as string, { audience: 'wildcat-tts-import' })).toMatchObject({ userId: ALT_KEY, overwrite: false });
     });
   });
 
@@ -269,6 +274,25 @@ describe('Import from Twitch', () => {
       mockAxiosPost.mockRejectedValue(new Error('twitch down'));
       const res = await runImport();
       expect(new URL(res.headers.location).searchParams.get('import')).toBe('failed');
+    });
+
+    it('does not trust a cookie that a client wrote', async () => {
+      seedAltChannel({ botRespondsInChat: true, mode: 'command', obsSocketToken: 'ALT-OBS', voiceId: 'kore' });
+      const nonce = 'a'.repeat(64);
+      const badTicket = jwt.sign({ userId: ALT_KEY, overwrite: true, purpose: 'twitch-import' }, 'not-the-secret', { expiresIn: '5m', issuer: 'wildcat-tts-auth', audience: 'wildcat-tts-import' });
+      const payloads = [
+        { t: 'import', u: ALT_KEY, o: true },
+        { t: 'import', k: badTicket },
+        { t: 'import', k: altToken },
+      ];
+      for (const p of payloads) {
+        const cookie = `__session=${encodeURIComponent(JSON.stringify({ n: nonce, p }))}`;
+        const res = await request(app).get('/auth/twitch/callback').query({ code: 'abc', state: nonce }).set('Cookie', cookie);
+        expect(new URL(res.headers.location).searchParams.get('import')).toBe('invalid');
+      }
+      expect(mockAxiosPost).not.toHaveBeenCalled();
+      expect(fake().get(`ttsChannelConfigs/${ALT_KEY}`)).toMatchObject({ voiceId: 'kore' });
+      expect(fake().get(`managedChannels/${ALT_KEY}`)).not.toHaveProperty('importedFromTwitch');
     });
 
     it('does not run for a callback without the matching cookie', async () => {

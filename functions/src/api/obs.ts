@@ -7,7 +7,7 @@ import {randomBytes} from "crypto";
 import {db, FieldValue, COLLECTIONS} from "../services/firestore";
 import {checkChannelCredential} from "../services/credentials";
 import {PLATFORM_TWITCH} from "../services/platform";
-import {authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName} from "../middleware/auth";
+import {authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName, requireBroadcasterSession } from "../middleware/auth";
 import {secrets, config} from "../config";
 import {logger} from "../logger";
 import {apiError} from "./utils";
@@ -73,7 +73,7 @@ async function requireConnectedChannel(req: Request, res: Response, log: typeof 
 const router: Router = express.Router();
 
 // Route: /api/obs/getToken
-router.get("/getToken", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/getToken", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   const channelLogin = userChannelName(req.user);
@@ -138,7 +138,7 @@ router.get("/getToken", authenticateApiRequest, async (req: Request, res: Respon
 });
 
 // Route: /api/obs/generateToken
-router.post("/generateToken", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/generateToken", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   const channelLogin = userChannelName(req.user);

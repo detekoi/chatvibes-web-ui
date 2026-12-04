@@ -8,7 +8,7 @@ import { getValidTwitchTokenForUser, getUserIdFromUsername, addModerator } from 
 import { checkChannelCredential, getStoredAltstreamToken } from "../services/credentials";
 import { registerSubscription, removeSubscription } from "../services/altstreamProxy";
 import { PLATFORM_TWITCH, withPlatform } from "../services/platform";
-import { authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName, requireBroadcasterSession } from "../middleware/auth";
 import { secrets, config, secretsLoadedPromise } from "../config";
 import { logger } from "../logger";
 import { apiError } from "./utils";
@@ -129,7 +129,7 @@ async function removeAltstreamChannel(req: Request, res: Response): Promise<void
 }
 
 // Route: /api/bot/status
-router.get("/status", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/status", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   // The channel name as the dashboard addresses it: bare on Twitch, "as:<login>" on AltStream.
@@ -180,7 +180,7 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
 });
 
 // Route: /api/bot/add
-router.post("/add", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/add", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   // Ensure secrets are loaded before accessing config
   await secretsLoadedPromise;
 
@@ -289,7 +289,7 @@ router.post("/add", authenticateApiRequest, async (req: Request, res: Response):
 });
 
 // Route: /api/bot/remove
-router.post("/remove", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/remove", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
   if (userPlatform(req.user) !== PLATFORM_TWITCH) {

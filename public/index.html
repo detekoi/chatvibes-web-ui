@@ -194,7 +194,11 @@
             const appSessionToken = localStorage.getItem('app_session_token');
             const twitchUserLogin = localStorage.getItem('twitch_user_login');
 
-            if (appSessionToken && twitchUserLogin) {
+            // Viewer settings are for Twitch accounts. An AltStream streamer
+            // session is not a viewer session, so it starts the Twitch sign-in.
+            const isAltstream = localStorage.getItem('wildcat_platform') === 'altstream';
+
+            if (appSessionToken && twitchUserLogin && !isAltstream) {
                 window.location.href = 'viewer-settings.html';
                 return;
             }

@@ -38,7 +38,7 @@ const SEEDED: Record<string, unknown> = { botRespondsInChat: true, mode: "comman
 
 /** Values that exist on AltStream. A Twitch-only value is skipped, not copied. */
 const ALLOWED_VALUES: Record<string, readonly string[]> = {
-  mode: ["all", "spotlight", "command"],
+  mode: ["all", "spotlight", "command", "highlighted_only"],
   ttsPermissionLevel: ["everyone", "subs", "mods"],
 };
 

@@ -9,7 +9,7 @@ import { logger } from "../logger";
 import { apiError, platformUnsupported } from "./utils";
 import { ignoreKey, PLATFORM_ALTSTREAM } from "../services/platform";
 import { platformAllowsSetting } from "../services/settingCapabilities";
-import { checkChannelCredential, getStoredAltstreamToken } from "../services/credentials";
+import { checkChannelCredential, clearAltstreamCredentialCache, getStoredAltstreamToken } from "../services/credentials";
 import { AltstreamError, getUser as getAltstreamUser } from "../services/altstream";
 import { validateSpeed, validatePitch, validateEmotion, validateLanguageBoost } from "../services/utils";
 import { canonicalVoiceId } from "../services/voices";
@@ -296,6 +296,14 @@ async function addAltstreamIgnore(req: AuthenticatedRequest, res: Response, user
     try {
         account = await getAltstreamUser(username, botToken);
     } catch (error) {
+        // AltStream refused the token after the cached check passed: the token
+        // was revoked in between. Drop the cached answer and ask for a sign-in.
+        if (error instanceof AltstreamError && error.code === "unauthorized") {
+            clearAltstreamCredentialCache(userId);
+            apiError(res, 403, "platform_reauth_required",
+                "Your AltStream connection is missing or expired. Please sign in again.", undefined, { needsReAuth: true });
+            return;
+        }
         logger.warn({ code: (error as AltstreamError).code }, "AltStream user lookup failed");
         apiError(res, 502, "altstream_unavailable", "AltStream did not answer. Please try again in a moment.");
         return;

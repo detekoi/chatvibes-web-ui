@@ -7,7 +7,7 @@ import { db, COLLECTIONS } from "../services/firestore";
 import { getValidTwitchTokenForUser } from "../services/twitch";
 import { checkChannelCredential } from "../services/credentials";
 import { PLATFORM_TWITCH, platformCapabilities } from "../services/platform";
-import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform, requireBroadcasterSession } from "../middleware/auth";
 import { signImportTicket } from "../auth/twitchImport";
 import { changedImportFields } from "../services/twitchImport";
 import { apiError, platformUnsupported } from "./utils";
@@ -102,7 +102,7 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
 });
 
 // Route: /api/auth/refresh
-router.post("/refresh", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/refresh", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   const log = logger.child({ endpoint: "/api/auth/refresh", userLogin: req.user?.userLogin });
   log.info("--- /api/auth/refresh HIT ---");
 
@@ -140,7 +140,7 @@ router.post("/refresh", authenticateApiRequest, async (req: Request, res: Respon
 // the URL that starts the Twitch login (see auth/twitchImport.ts). When the
 // channel already has settings of its own, or has imported before, the body
 // must say `overwrite: true` after the streamer confirmed; otherwise 409.
-router.post("/twitch-import/start", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/twitch-import/start", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
   const platform = userPlatform(req.user);
   if (platform === PLATFORM_TWITCH) {

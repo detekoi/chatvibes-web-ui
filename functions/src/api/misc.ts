@@ -6,7 +6,7 @@ import { gzipSync } from "zlib";
 import express, { Request, Response, Router } from "express";
 import { db, COLLECTIONS } from "../services/firestore";
 import { createShortLink, normalizeEmotion, validateEmotion } from "../services/utils";
-import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform, requireBroadcasterSession } from "../middleware/auth";
 import { PLATFORM_TWITCH } from "../services/platform";
 import { ttsTestLimiter } from "../middleware/rateLimit";
 import { secrets, config } from "../config";
@@ -135,7 +135,7 @@ apiRouter.get("/voices", (req: Request, res: Response): void => {
 });
 
 // Route: /api/tts/user-voice/:username - Lookup a user's custom voice ID
-apiRouter.get("/tts/user-voice/:username", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+apiRouter.get("/tts/user-voice/:username", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   const { username } = req.params;
   const log = logger.child({
     endpoint: "/api/tts/user-voice",

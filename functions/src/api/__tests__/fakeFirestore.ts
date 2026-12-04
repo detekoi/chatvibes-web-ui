@@ -74,6 +74,17 @@ export function createFakeDb() {
         store.set(path, fresh);
       }
     },
+    create: async (data: Record<string, unknown>) => {
+      if (failWrites.has(path)) throw new Error(`write failed: ${path}`);
+      if (store.has(path)) throw Object.assign(new Error("ALREADY_EXISTS"), { code: 6 });
+      const fresh: Record<string, unknown> = {};
+      mergeInto(fresh, data);
+      store.set(path, fresh);
+    },
+    delete: async () => {
+      if (failWrites.has(path)) throw new Error(`write failed: ${path}`);
+      store.delete(path);
+    },
     update: async (...args: unknown[]) => {
       if (failWrites.has(path)) throw new Error(`write failed: ${path}`);
       const current = store.get(path);
@@ -113,8 +124,33 @@ export function createFakeDb() {
     return { doc: (id: string) => docRef(`${path}/${id}`), ...query([], Infinity) };
   };
 
+  /**
+   * A transaction that reads at once and applies its writes when the callback
+   * returns, as Firestore does. A failed write leaves the store unchanged.
+   */
+  const runTransaction = async (fn: (tx: any) => Promise<unknown>) => {
+    const writes: Array<() => Promise<void>> = [];
+    const tx = {
+      get: (ref: any) => ref.get(),
+      set: (ref: any, data: Record<string, unknown>, options?: { merge?: boolean }) => { writes.push(() => ref.set(data, options)); },
+      create: (ref: any, data: Record<string, unknown>) => { writes.push(() => ref.create(data)); },
+      update: (ref: any, ...args: unknown[]) => { writes.push(() => ref.update(...args)); },
+      delete: (ref: any) => { writes.push(() => ref.delete()); },
+    };
+    const result = await fn(tx);
+    const before = new Map([...store].map(([k, v]) => [k, clone(v)]));
+    try {
+      for (const write of writes) await write();
+    } catch (error) {
+      store.clear();
+      for (const [k, v] of before) store.set(k, v as Record<string, unknown>);
+      throw error;
+    }
+    return result;
+  };
+
   return {
-    db: { collection: (name: string) => collectionRef(name) },
+    db: { collection: (name: string) => collectionRef(name), runTransaction },
     store,
     failWrites,
     /** Seed or replace a document. */

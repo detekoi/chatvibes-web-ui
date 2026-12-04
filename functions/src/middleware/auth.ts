@@ -171,12 +171,53 @@ export interface AuthenticatedRequest extends Request {
 }
 
 /**
+ * Whether a session can manage a channel. The viewer sign-in issues a session
+ * with `scope: "viewer"`. It asks Twitch for no scopes and skips the allow-list,
+ * so it must not reach a route that changes a channel. A streamer session has
+ * no `scope` claim.
+ * @param user - The authenticated user
+ * @return True for a streamer session
+ */
+export function isBroadcasterSession(user: Pick<AuthenticatedUser, "scope">): boolean {
+  return user.scope === undefined || user.scope === null;
+}
+
+function rejectLimitedSession(res: Response): void {
+  res.status(403).json({
+    success: false,
+    code: "broadcaster_session_required",
+    error: "This session cannot manage a channel. Sign in as the streamer.",
+  });
+}
+
+/**
+ * Middleware that refuses a viewer session. Place it after
+ * authenticateApiRequest on each route that only a streamer uses.
+ */
+const requireBroadcasterSession = (req: Request, res: Response, next: NextFunction): void => {
+  if (!req.user) {
+    res.status(401).json({ success: false, message: "Unauthorized: Token not found." });
+    return;
+  }
+  if (!isBroadcasterSession(req.user)) {
+    rejectLimitedSession(res);
+    return;
+  }
+  next();
+};
+
+/**
  * Middleware to verify the authenticated user owns the :channelName param.
+ * It also refuses a viewer session.
  * Must be placed after authenticateApiRequest in the middleware chain.
  */
 const authorizeChannelAccess = (req: Request, res: Response, next: NextFunction): void => {
   if (!req.user) {
     res.status(401).json({ success: false, message: "Unauthorized: Token not found." });
+    return;
+  }
+  if (!isBroadcasterSession(req.user)) {
+    rejectLimitedSession(res);
     return;
   }
   const channelName = req.params.channelName;
@@ -190,6 +231,7 @@ const authorizeChannelAccess = (req: Request, res: Response, next: NextFunction)
 export {
   authenticateApiRequest,
   authorizeChannelAccess,
+  requireBroadcasterSession,
 };
 
 export type {

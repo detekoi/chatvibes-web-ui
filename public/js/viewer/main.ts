@@ -1,5 +1,5 @@
 import { getApiBaseUrl, fetchWithAuth } from '../common/api.js';
-import { logout, getStoredSessionToken, decodeJwtPayload, clearStoredPlatform } from '../common/auth.js';
+import { logout, getStoredSessionToken, decodeJwtPayload, clearStoredPlatform, getStoredPlatform } from '../common/auth.js';
 import { setProgress } from '../common/ui.js';
 import { apiErrorMessage, displayError, initI18n, t } from '../common/i18n.js';
 import {
@@ -51,6 +51,8 @@ interface ViewerServices {
 // API response types
 interface AuthStatusResponse {
     success: boolean;
+    /** The session's platform. Absent reads as Twitch. */
+    platform?: string;
     user?: {
         displayName?: string;
         userLogin?: string;
@@ -352,10 +354,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!storedToken) {
                 return requireTwitchAuth();
             }
+            // This page is for Twitch viewers. An AltStream streamer session
+            // is kept, so the dashboard still works, but it is not used here.
+            if (getStoredPlatform() === 'altstream') {
+                return requireTwitchAuth();
+            }
 
             try {
                 const response = await fetchWithAuth(`${apiBaseUrl}/api/auth/status`);
                 const data: AuthStatusResponse = await response.json();
+                if (data.platform === 'altstream') {
+                    return requireTwitchAuth();
+                }
                 if (data.success === true && data.user) {
                     state.isAuthenticated = true;
                     revealPreferencesPanel();

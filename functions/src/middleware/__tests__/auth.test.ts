@@ -1,4 +1,4 @@
-import { authorizeChannelAccess } from "../auth";
+import { authorizeChannelAccess, requireBroadcasterSession } from "../auth";
 import type { Request, Response } from "express";
 
 describe("Auth Middleware - authorizeChannelAccess", () => {
@@ -29,6 +29,28 @@ describe("Auth Middleware - authorizeChannelAccess", () => {
 
     expect(nextFunction).toHaveBeenCalled();
     expect(mockResponse.status).not.toHaveBeenCalled();
+  });
+
+  it("refuses a viewer session, even on the viewer's own channel name", () => {
+    mockRequest.user = { userId: "123", userLogin: "testchannel", displayName: "TestChannel", scope: "viewer" };
+    mockRequest.params = { channelName: "testchannel" };
+
+    authorizeChannelAccess(mockRequest as Request, mockResponse as Response, nextFunction);
+
+    expect(nextFunction).not.toHaveBeenCalled();
+    expect(mockResponse.status).toHaveBeenCalledWith(403);
+    expect(mockResponse.json).toHaveBeenCalledWith(expect.objectContaining({ code: "broadcaster_session_required" }));
+  });
+
+  it("requireBroadcasterSession lets a streamer session through and refuses a viewer session", () => {
+    mockRequest.user = { userId: "123", userLogin: "testchannel", displayName: "TestChannel" };
+    requireBroadcasterSession(mockRequest as Request, mockResponse as Response, nextFunction);
+    expect(nextFunction).toHaveBeenCalledTimes(1);
+
+    mockRequest.user = { userId: "123", userLogin: "testchannel", displayName: "TestChannel", scope: "viewer" };
+    requireBroadcasterSession(mockRequest as Request, mockResponse as Response, nextFunction);
+    expect(nextFunction).toHaveBeenCalledTimes(1);
+    expect(mockResponse.status).toHaveBeenCalledWith(403);
   });
 
   it("should return 401 if user is not authenticated", () => {
