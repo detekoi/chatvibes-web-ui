@@ -6,7 +6,8 @@ import { gzipSync } from "zlib";
 import express, { Request, Response, Router } from "express";
 import { db, COLLECTIONS } from "../services/firestore";
 import { createShortLink, normalizeEmotion, validateEmotion } from "../services/utils";
-import { authenticateApiRequest, assertAuthenticated } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { PLATFORM_TWITCH } from "../services/platform";
 import { ttsTestLimiter } from "../middleware/rateLimit";
 import { secrets, config } from "../config";
 import { logger } from "../logger";
@@ -15,7 +16,7 @@ import { buildStyle } from "../services/style";
 import { generateSpeech, languageHint, getGeminiTtsModel, TtsBlockedError, TtsProviderError } from "../services/geminiTts";
 import { getUserIdFromUsername } from "../services/twitch";
 import { loadGlobalUserPreferences } from "../services/preferences";
-import { apiError } from "./utils";
+import { apiError, platformUnsupported } from "./utils";
 
 // Separate routers for API endpoints and public redirects
 const apiRouter: Router = express.Router();
@@ -150,6 +151,15 @@ apiRouter.get("/tts/user-voice/:username", authenticateApiRequest, async (req: R
   if (!username) {
     log.warn({ params: req.params }, "Username is required but missing from params");
     apiError(res, 400, "username_required", "Username is required", undefined, { message: "Username is required", debug_params: req.params });
+    return;
+  }
+
+  // The lookup turns a login into a Twitch user ID. There is no such lookup for
+  // another platform yet, and answering from Twitch would read a different
+  // person's preferences.
+  const platform = req.user ? userPlatform(req.user) : PLATFORM_TWITCH;
+  if (platform !== PLATFORM_TWITCH) {
+    platformUnsupported(res, platform, "username_lookup");
     return;
   }
 

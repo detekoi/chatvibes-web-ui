@@ -45,6 +45,12 @@
     "copy": "Másolás",
     "copyBrowserSourceUrl": "Böngészőforrás URL-jének másolása"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Válassz egy jutalmat, amelyet az AltStreamen hoztál létre. A bot felolvassa a jutalom minden beváltásához tartozó üzenetet. A WildcatTTS nem tud jutalmakat létrehozni vagy módosítani az AltStreamen."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Lista frissítése"
+  },
   "cpDelete": {
     "disableDelete": "Letiltás és törlés"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Mentés"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Jutalom használatának leállítása"
+  },
   "cpTest": {
     "testRedeem": "Beváltás tesztelése"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentáció",
     "language": "Nyelv",
     "pitch": "Hangmagasság",
+    "platform": "Platform",
     "quickLinks": "Gyorshivatkozások",
     "service": "Szolgáltatás",
     "signedInAs": "Bejelentkezve mint",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Események bejelentése"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importálás a Twitch-csatornámról"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importálás Twitchről"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Másold át a Twitch-csatornád TTS-beállításait erre a csatornára. A másolás tartalmazza a hangot, stílust, hangmagasságot, sebességet, nyelvet, tiltott szavakat, kiejtéseket és a chatfelolvasási beállításokat. Nem tartalmazza az OBS-linket, a mellőzött felhasználókat, a némított jutalmakat, valamint a cheer- és YouTube-beállításokat. A Twitch-csatornád nem változik. A WildcatTTS egyszer kérdezi meg a Twitchtől, ki vagy, és nem őrzi meg a Twitch-bejelentkezést."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Irányítópult beállításainak betöltése"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Streamer",
       "needBroadcaster": "A streameri beállítások eléréséhez jelentkezz be a műsorszóró fiókoddal.",
-      "needSignIn": "Az irányítópult eléréséhez jelentkezz be a Twitch-fiókoddal."
+      "needSignIn": "Az irányítópult eléréséhez jelentkezz be a Twitch-fiókoddal.",
+      "signInWithAltstream": "Bejelentkezés AltStreammel"
     },
     "bannedWords": {
       "addFailed": "A tiltott szó hozzáadása sikertelen.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Törlöd a Channel Points TTS jutalmat?",
+      "confirmStop": "Leállítod a jutalom használatát? A jutalom megmarad az AltStreamen.",
       "deleteFailed": "A törlés sikertelen.",
       "deleted": "Jutalom törölve.",
       "deletedTestMode": "Jutalom törölve (tesztmód).",
@@ -176,11 +197,21 @@
       "never": "soha",
       "noReward": "Nincs létrehozott jutalom",
       "noRewardTestMode": "Nincs létrehozott jutalom (tesztmód)",
+      "pickReward": "Előbb válassz egy jutalmat.",
       "rewardId": "Jutalomazonosító: {id}",
+      "rewardMissing": "Jutalom: {id} (nem található az AltStreamen)",
+      "rewardNone": "Nincs jutalom kiválasztva",
+      "rewardOption": "{title} ({cost} pont)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Nem találhatók jutalmak. Hozz létre egy jutalmat az AltStreamen, majd frissítsd a listát.",
+      "rewardsFailed": "Nem sikerült betölteni az AltStream-jutalmaidat.",
+      "rewardsLoaded": "Az AltStreamen talált jutalmak: {count}",
+      "rewardsLoading": "Jutalmak betöltése…",
       "saveFailed": "Nem sikerült menteni a Channel Points beállításokat.",
       "saved": "Channel Points beállítások mentve.",
       "savedTestMode": "Channel Points beállítások mentve (tesztmód).",
       "saving": "Channel Points beállítások mentése…",
+      "stopped": "A bot többé nem olvassa fel ezt a jutalmat.",
       "testCompleted": "Teszt befejezve ({status}).",
       "testCompletedTestMode": "Teszt befejezve (tesztmód).",
       "testFailed": "A teszt sikertelen.",
@@ -197,6 +228,20 @@
       "removeFailed": "Nem sikerült eltávolítani a felhasználót a mellőzési listáról.",
       "removeFailedReason": "Nem sikerült eltávolítani a következőt: {label}: {reason}",
       "removeLabel": "{label} eltávolítása a mellőzési listáról ({source, select, self {ő maga kérte} other {általad némítva}})"
+    },
+    "import": {
+      "alreadyImported": "Ez a csatorna korábban már importált beállításokat a Twitchről.",
+      "cancelled": "Az importálás megszakítva. Semmi nem változott.",
+      "confirmReplace": "Ennek a csatornának már vannak beállításai. Az importálás {count} beállítást felülír. Folytatod?",
+      "confirmStart": "Átmásolod a Twitch-csatornád TTS-beállításait erre a csatornára? A Twitch-csatornád nem változik.",
+      "demo": "Az importálás tesztmódban nem érhető el.",
+      "failed": "Az importálás nem fejeződött be. Próbáld újra.",
+      "invalid": "Az importálási link lejárt. Indítsd újra az importálást.",
+      "needsConfirmation": "Ennek a csatornának saját beállításai vannak. Indítsd újra az importálást, és erősítsd meg a felülírást.",
+      "noSource": "A Twitch-csatornádon nincsenek importálható TTS-beállítások.",
+      "ok": "Twitchről importált beállítások: {count}",
+      "startFailed": "Nem sikerült elindítani az importálást. Próbáld újra.",
+      "starting": "Twitch megnyitása…"
     },
     "lookup": {
       "button": "Hang keresése",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Csevegési mozaikszavak feloldása",
       "minimumBits": "Minimum bits",
       "profanityFilter": "Káromkodásszűrő",
+      "readBotMessages": "Botüzenetek felolvasása",
       "readCheerMessages": "Cheer üzenetek felolvasása",
       "readCommandMessages": "Chatparancsok felolvasása",
       "readFullUrls": "Teljes URL-ek felolvasása",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Csevegési mozaikszavak feloldása"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Más botok (például egy játékbot) chatüzeneteinek felolvasása. A WildcatTTS soha nem olvassa fel a saját üzeneteit."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Botüzenetek felolvasása"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Cheer üzenetek felolvasása"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Teljes URL-ek felolvasása"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Az AltStream-kapcsolatod lejárt vagy visszavonták. Hozz létre egy új bot tokent az AltStream-beállításaidban, majd jelentkezz be újra."
+  },
+  "reauthBtn": {
+    "signInAgain": "Bejelentkezés újra"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Jutalombeváltások bemondása"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS-mód</strong>",
     "ttsPermission": "<strong>TTS-jogosultság</strong>",
     "ttsReplacesProfanityWithMilder": "A TTS enyhébb szavakkal helyettesíti a káromkodásokat a felolvasás előtt. A szűrő a csatorna és a néző nyelvét használja. Ha a nyelv Automatikusra van állítva, a szűrő az angol listát használja. A tiltott szavak esetén a teljes üzenet kimarad.",
+    "ttsReward": "TTS-jutalom",
     "ttsSkipsMessagesThatContain": "A TTS kihagyja az ezeket a szavakat vagy kifejezéseket tartalmazó üzeneteket.",
     "turnOnOrTurnOff": "Szövegfelolvasó (TTS) motor be- vagy kikapcsolása",
     "viewerPrompt": "Nézői prompt",

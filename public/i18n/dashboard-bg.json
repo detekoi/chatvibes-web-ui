@@ -45,6 +45,12 @@
     "copy": "Копиране",
     "copyBrowserSourceUrl": "Копиране на URL за Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Изберете награда, създадена в AltStream. Ботът чете съобщението при всяко осребряване на тази награда. WildcatTTS не може да създава или променя награди в AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Обновете списъка"
+  },
   "cpDelete": {
     "disableDelete": "Деактивиране и изтриване"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Запазване"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Спрете използването на тази награда"
+  },
   "cpTest": {
     "testRedeem": "Тестово изискване"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Документация",
     "language": "Език",
     "pitch": "Височина",
+    "platform": "Платформа",
     "quickLinks": "Бързи връзки",
     "service": "Услуга",
     "signedInAs": "Вход като",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Обявяване на събития"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Импортиране от моя Twitch канал"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Импортиране от Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Копирайте TTS настройките от вашия Twitch канал в този канал. Копието включва глас, стил, височина на тона, скорост, език, забранени думи, произношения и опции за четене на чата. То не включва вашия OBS линк, игнорираните потребители, заглушените награди или настройките за cheers и YouTube. Вашият Twitch канал не се променя. WildcatTTS пита Twitch кои сте еднократно. Не запазва влизането в Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Зареждане на настройките на таблото"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Демо стриймър",
       "needBroadcaster": "Влезте с акаунта си на стриймър, за да получите достъп до настройките.",
-      "needSignIn": "Влезте с акаунта си в Twitch, за да получите достъп до таблото."
+      "needSignIn": "Влезте с акаунта си в Twitch, за да получите достъп до таблото.",
+      "signInWithAltstream": "Влезте с AltStream"
     },
     "bannedWords": {
       "addFailed": "Забранената дума не може да бъде добавена.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Изтриване на TTS наградата с Channel Points?",
+      "confirmStop": "Спиране на използването на тази награда? Наградата остава в AltStream.",
       "deleteFailed": "Неуспешно изтриване.",
       "deleted": "Наградата е изтрита.",
       "deletedTestMode": "Наградата е изтрита (тестов режим).",
@@ -176,11 +197,21 @@
       "never": "никога",
       "noReward": "Няма създадена награда",
       "noRewardTestMode": "Няма създадена награда (тестов режим)",
+      "pickReward": "Първо изберете награда.",
       "rewardId": "ID на награда: {id}",
+      "rewardMissing": "Награда {id} (не е намерена в AltStream)",
+      "rewardNone": "Няма избрана награда",
+      "rewardOption": "{title} ({cost} точки)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Няма намерени награди. Създайте награда в AltStream, след което обновете списъка.",
+      "rewardsFailed": "Не могат да се заредят наградите ви от AltStream.",
+      "rewardsLoaded": "Намерени награди в AltStream: {count}",
+      "rewardsLoading": "Зареждане на наградите ви…",
       "saveFailed": "Настройките за Channel Points не могат да се запазят.",
       "saved": "Настройките за Channel Points са запазени.",
       "savedTestMode": "Настройките за Channel Points са запазени (тестов режим).",
       "saving": "Запазване на настройките за Channel Points…",
+      "stopped": "Ботът вече не чете тази награда.",
       "testCompleted": "Тестът завърши ({status}).",
       "testCompletedTestMode": "Тестът завърши (тестов режим).",
       "testFailed": "Неуспешен тест.",
@@ -197,6 +228,20 @@
       "removeFailed": "Потребителят не може да бъде премахнат от списъка с игнорирани.",
       "removeFailedReason": "{label} не може да се премахне: {reason}",
       "removeLabel": "Премахване на {label} от списъка с игнорирани ({source, select, self {сам се е отказал} other {заглушен от вас}})"
+    },
+    "import": {
+      "alreadyImported": "Този канал вече е импортирал настройки от Twitch.",
+      "cancelled": "Импортирането беше отменено. Нищо не е променено.",
+      "confirmReplace": "Този канал вече има настройки. Импортирането ще замени {count} от тях. Продължаване?",
+      "confirmStart": "Копиране на TTS настройките от вашия Twitch канал в този канал? Вашият Twitch канал не се променя.",
+      "demo": "Импортирането не е достъпно в тестов режим.",
+      "failed": "Импортирането не завърши. Опитайте отново.",
+      "invalid": "Линкът за импортиране е изтекъл. Стартирайте импортирането отново.",
+      "needsConfirmation": "Този канал има собствени настройки. Стартирайте импортирането отново и потвърдете замяната.",
+      "noSource": "Вашият Twitch канал няма TTS настройки за импортиране.",
+      "ok": "Импортирани настройки от Twitch: {count}",
+      "startFailed": "Импортирането не може да започне. Опитайте отново.",
+      "starting": "Отваряне на Twitch…"
     },
     "lookup": {
       "button": "Търсене на глас",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Разширяване на съкращенията в чата",
       "minimumBits": "Минимум bits",
       "profanityFilter": "Филтър за нецензурен език",
+      "readBotMessages": "Четене на съобщения от ботове",
       "readCheerMessages": "Четене на Cheer съобщения",
       "readCommandMessages": "Четене на чат команди",
       "readFullUrls": "Изчитане на пълни URL адреси",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Разширяване на акроними от чата"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Четене на глас на чат съобщенията от други ботове, например бот за игра. WildcatTTS никога не чете собствените си съобщения."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Четене на съобщения от ботове"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Четене на Cheer съобщения"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Изчитане на пълни URL адреси"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Връзката ви с AltStream е изтекла или е отменена. Създайте нов бот токен в настройките си на AltStream, след което влезте отново."
+  },
+  "reauthBtn": {
+    "signInAgain": "Влезте отново"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Обявяване при вземане на награди"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Режим на TTS</strong>",
     "ttsPermission": "<strong>Разрешения за TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS заменя вулгаризмите с по-меки думи преди изговаряне. Филтърът използва езика на канала и езика на зрителя. Ако езикът е зададен на Автоматично, филтърът използва списъка на английски. Забранените думи все пак ще пропускат цялото съобщение.",
+    "ttsReward": "TTS награда",
     "ttsSkipsMessagesThatContain": "TTS пропуска съобщения, съдържащи тези думи или фрази.",
     "turnOnOrTurnOff": "Включване или изключване на модула за преобразуване на текст в реч",
     "viewerPrompt": "Подкана за зрителя",

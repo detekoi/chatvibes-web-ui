@@ -6,12 +6,132 @@ import express, { Request, Response, Router } from "express";
 import axios, { AxiosInstance } from "axios";
 import { db, COLLECTIONS } from "../services/firestore";
 import { getValidTwitchTokenForUser } from "../services/twitch";
-import { authenticateApiRequest, assertAuthenticated } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { PLATFORM_TWITCH } from "../services/platform";
+import { AltstreamError, listChannelRewards, type AltstreamReward } from "../services/altstream";
+import { isValidRewardId } from "../services/mutedRewards";
 import { secrets } from "../config";
 import { logger, redactSensitive } from "../logger";
 import { apiError } from "./utils";
 
 const router: Router = express.Router();
+
+/**
+ * Whether the session is an AltStream one. The Twitch routes below create,
+ * change, list and delete Twitch custom rewards through Helix. An AltStream
+ * session never reaches them: it is handed to the AltStream handler beside
+ * each, which only reads the channel's rewards and records which one is used.
+ * Nothing is created on AltStream, because its API cannot.
+ * @param req - The authenticated request
+ * @return True for an AltStream session
+ */
+function isAltstreamSession(req: Request): boolean {
+  assertAuthenticated(req);
+  return userPlatform(req.user) !== PLATFORM_TWITCH;
+}
+
+/** The rewards of the session's AltStream channel, as the dashboard lists them. */
+async function listAltstreamRewards(req: Request, res: Response): Promise<AltstreamReward[] | null> {
+  assertAuthenticated(req);
+  try {
+    return await listChannelRewards(req.user.userLogin);
+  } catch (error) {
+    logger.warn({ code: (error as AltstreamError).code }, "Listing AltStream rewards failed");
+    apiError(res, 502, "altstream_unavailable", "AltStream did not answer. Please try again in a moment.");
+    return null;
+  }
+}
+
+/** The shape of GET /api/rewards/all, which the Twitch route also sends. */
+function dashboardReward(reward: AltstreamReward) {
+  return {
+    id: reward.id,
+    title: reward.title,
+    prompt: "",
+    cost: reward.cost,
+    isEnabled: true,
+    isPaused: false,
+    imageUrl: null,
+  };
+}
+
+/**
+ * Save which AltStream reward is the TTS reward. Nothing is created on
+ * AltStream: the streamer made the reward there, and this records the choice
+ * and the enable flags for the bot. The bot reads `altstreamTtsRewardId` and
+ * `channelPoints.enabled`. The Twitch fields (`rewardId`, `channelPointRewardId`)
+ * are not written.
+ */
+async function saveAltstreamTtsReward(req: Request, res: Response): Promise<void> {
+  assertAuthenticated(req);
+  const log = logger.child({ endpoint: `${req.method} /api/rewards/tts`, channelLogin: req.user.userLogin, platform: "altstream" });
+  const body = req.body || {};
+  const enabled = body.enabled === true;
+  const rawId = body.altstreamRewardId;
+  const rewardId = typeof rawId === "number" ? String(rawId) : rawId;
+
+  if (rewardId !== undefined && rewardId !== null && rewardId !== "" && !isValidRewardId(rewardId)) {
+    apiError(res, 400, "reward_id_invalid", "A reward ID is required");
+    return;
+  }
+  const hasReward = typeof rewardId === "string" && rewardId !== "";
+  if (enabled && !hasReward) {
+    apiError(res, 400, "reward_id_invalid", "A reward ID is required");
+    return;
+  }
+
+  try {
+    const existing = await db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId).get();
+    const existingPoints = ((existing.exists ? existing.data()?.channelPoints : null) || {}) as ChannelPointsConfig & { altstreamTtsRewardId?: string | null };
+
+    // The reward must be one of the channel's own, so the bot is never pointed
+    // at an id that someone typed.
+    let title = existingPoints.title;
+    let cost = existingPoints.cost;
+    if (hasReward) {
+      const rewards = await listAltstreamRewards(req, res);
+      if (!rewards) return;
+      const chosen = rewards.find((r) => r.id === rewardId);
+      if (!chosen) {
+        apiError(res, 404, "reward_not_found", "That reward does not exist on your channel.");
+        return;
+      }
+      title = chosen.title;
+      cost = chosen.cost ?? undefined;
+    }
+
+    const contentPolicy: ContentPolicy = {
+      blockLinks: body.contentPolicy?.blockLinks !== false,
+      bannedWords: Array.isArray(body.contentPolicy?.bannedWords) ? body.contentPolicy.bannedWords.slice(0, 100) : [],
+    };
+    const altstreamTtsRewardId = hasReward ? (rewardId as string) : null;
+    const channelPoints = {
+      enabled,
+      altstreamTtsRewardId,
+      ...(title !== undefined && { title }),
+      ...(cost !== undefined && { cost }),
+      skipQueue: body.skipQueue !== false,
+      contentPolicy,
+      lastSyncedAt: Date.now(),
+    };
+
+    await db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId).set({
+      channelPoints,
+      altstreamTtsRewardId,
+      channelPointsEnabled: enabled,
+    }, { merge: true });
+
+    log.info({ enabled, rewardId: altstreamTtsRewardId }, "Saved the AltStream TTS reward");
+    res.json({
+      success: true,
+      channelPoints,
+      message: enabled ? "Channel point reward configured successfully" : "Channel point reward disabled",
+    });
+  } catch (error) {
+    log.error({ error: (error as Error).message }, "Error saving the AltStream TTS reward");
+    apiError(res, 500, "reward_save_failed", "Failed to configure channel point reward");
+  }
+}
 
 // Type definitions
 interface ValidationResult {
@@ -305,6 +425,13 @@ interface TwitchCustomReward {
 // there is nothing to mute.
 router.get("/all", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
+  if (isAltstreamSession(req)) {
+    // The rewards that the streamer made on AltStream. The list has no
+    // image, prompt or paused state, so those fields keep their neutral values.
+    const rewards = await listAltstreamRewards(req, res);
+    if (rewards) res.json({ success: true, rewards: rewards.map(dashboardReward) });
+    return;
+  }
   const log = logger.child({ endpoint: "GET /api/rewards/all", channelLogin: req.user.userLogin });
 
   try {
@@ -354,7 +481,9 @@ router.get("/tts", authenticateApiRequest, async (req: Request, res: Response): 
     const channelPoints = (data?.channelPoints as ChannelPointsConfig) || null;
 
     let twitchStatus = null;
-    if (channelPoints?.rewardId) {
+    // The stored config is returned for every platform. Only Twitch has a
+    // custom reward to look up.
+    if (channelPoints?.rewardId && userPlatform(req.user) === PLATFORM_TWITCH) {
       try {
         const accessToken = await getValidTwitchTokenForUser(req.user.userId, secrets);
         const helix = axios.create({
@@ -386,6 +515,10 @@ router.get("/tts", authenticateApiRequest, async (req: Request, res: Response): 
 // Shared handler to create or update TTS reward and persist config
 async function handleUpsertTtsReward(req: Request, res: Response): Promise<void> {
   assertAuthenticated(req);
+  if (isAltstreamSession(req)) {
+    await saveAltstreamTtsReward(req, res);
+    return;
+  }
 
   const channelLogin = req.user.userLogin;
   const broadcasterId = req.user.userId;
@@ -559,6 +692,22 @@ router.put("/tts", authenticateApiRequest, handleUpsertTtsReward);
 // DELETE TTS reward
 router.delete("/tts", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
+  if (isAltstreamSession(req)) {
+    // Stop using the reward. The reward itself stays on AltStream: the API
+    // cannot delete it, and the streamer made it.
+    try {
+      await db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId).set({
+        channelPoints: { enabled: false, altstreamTtsRewardId: null, lastSyncedAt: Date.now() },
+        altstreamTtsRewardId: null,
+        channelPointsEnabled: false,
+      }, { merge: true });
+      res.json({ success: true, twitchDeleted: false, message: "Disabled" });
+    } catch (error) {
+      logger.error({ error: (error as Error).message }, "Error clearing the AltStream TTS reward");
+      apiError(res, 500, "reward_delete_failed", "Failed to remove channel point reward");
+    }
+    return;
+  }
 
   const channelLogin = req.user.userLogin;
   const log = logger.child({ endpoint: "DELETE /api/rewards/tts", channelLogin });

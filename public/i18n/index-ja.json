@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "トークンをコピーして下の入力欄に貼り付けます。",
+    "createABotTokenName": "ボットトークンを作成し、名前をWildcatBotにします。",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">AltStreamチャンネルを運営しています</span>",
+    "openTheSettingsOfYour": "AltStreamでチャンネルの設定を開きます。"
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStreamボットトークン"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>AltStreamでサインイン"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "このトークンを持っている人は誰でもダッシュボードを開けます。他人に知られないように保管してください。AltStreamの設定からいつでも取り消せます。"
+  },
   "kofiClose": {
     "closeSupportDialog": "サポートダイアログを閉じる"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Twitchチャンネル、配信者、視聴者のためのWildcatTTSテキスト読み上げボット管理。"
   },
   "msg": {
+    "altstream": {
+      "failed": "サインインできません。もう一度お試しください。",
+      "requestAccess": "アクセスをリクエスト",
+      "signedIn": "サインインしました。ダッシュボードを開いています…",
+      "signingIn": "サインイン中…",
+      "tokenRequired": "先にボットトークンを貼り付けてください。",
+      "toggleToken": "トークンを表示"
+    },
     "kofi": {
       "iframeTitle": "Ko-fiでparfaitfairをサポート"
     }

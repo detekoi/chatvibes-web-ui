@@ -45,6 +45,12 @@
     "copy": "Salin",
     "copyBrowserSourceUrl": "Salin URL Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Pilih hadiah yang Anda buat di AltStream. Bot akan membaca pesan dari setiap penukaran hadiah ini. WildcatTTS tidak dapat membuat atau mengubah hadiah di AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Segarkan daftar"
+  },
   "cpDelete": {
     "disableDelete": "Nonaktifkan & Hapus"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Simpan"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Berhenti menggunakan hadiah ini"
+  },
   "cpTest": {
     "testRedeem": "Uji penukaran"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentasi",
     "language": "Bahasa",
     "pitch": "Nada",
+    "platform": "Platform",
     "quickLinks": "Tautan cepat",
     "service": "Layanan",
     "signedInAs": "Masuk sebagai",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Umumkan Acara"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Impor dari saluran Twitch saya"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Impor dari Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Salin pengaturan TTS saluran Twitch Anda ke saluran ini. Salinan mencakup suara, gaya, nada, kecepatan, bahasa, kata yang dilarang, pelafalan, dan opsi pembacaan obrolan. Ini tidak mencakup tautan OBS, pengguna yang diabaikan, hadiah yang dibisukan, atau pengaturan untuk cheer dan YouTube Anda. Saluran Twitch Anda tidak berubah. WildcatTTS menanyakan identitas Anda ke Twitch satu kali dan tidak menyimpan sesi masuk Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Memuat pengaturan dasbor"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Streamer Demo",
       "needBroadcaster": "Masuk dengan akun broadcaster Anda untuk mengakses pengaturan streamer.",
-      "needSignIn": "Masuk dengan akun Twitch Anda untuk mengakses dasbor."
+      "needSignIn": "Masuk dengan akun Twitch Anda untuk mengakses dasbor.",
+      "signInWithAltstream": "Masuk dengan AltStream"
     },
     "bannedWords": {
       "addFailed": "Gagal menambahkan kata terlarang.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Hapus reward TTS Channel Points?",
+      "confirmStop": "Berhenti menggunakan hadiah ini? Hadiah tetap ada di AltStream.",
       "deleteFailed": "Gagal menghapus.",
       "deleted": "Reward dihapus.",
       "deletedTestMode": "Reward dihapus (mode uji).",
@@ -176,11 +197,21 @@
       "never": "tidak pernah",
       "noReward": "Tidak ada reward yang dibuat",
       "noRewardTestMode": "Tidak ada reward yang dibuat (mode uji)",
+      "pickReward": "Pilih hadiah terlebih dahulu.",
       "rewardId": "ID Reward: {id}",
+      "rewardMissing": "Hadiah {id} (tidak ditemukan di AltStream)",
+      "rewardNone": "Tidak ada hadiah yang dipilih",
+      "rewardOption": "{title} ({cost} poin)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Hadiah tidak ditemukan. Buat hadiah di AltStream, lalu segarkan daftar.",
+      "rewardsFailed": "Tidak dapat memuat hadiah AltStream Anda.",
+      "rewardsLoaded": "Hadiah ditemukan di AltStream: {count}",
+      "rewardsLoading": "Memuat hadiah Anda…",
       "saveFailed": "Tidak dapat menyimpan pengaturan Channel Points.",
       "saved": "Pengaturan Channel Points disimpan.",
       "savedTestMode": "Pengaturan Channel Points disimpan (mode uji).",
       "saving": "Menyimpan pengaturan Channel Points…",
+      "stopped": "Bot tidak lagi membaca hadiah ini.",
       "testCompleted": "Uji coba selesai ({status}).",
       "testCompletedTestMode": "Uji coba selesai (mode uji).",
       "testFailed": "Uji coba gagal.",
@@ -197,6 +228,20 @@
       "removeFailed": "Tidak dapat menghapus pengguna dari daftar abaikan.",
       "removeFailedReason": "Tidak dapat menghapus {label}: {reason}",
       "removeLabel": "Hapus {label} dari daftar abaikan ({source, select, self {memilih keluar sendiri} other {dibisukan oleh Anda}})"
+    },
+    "import": {
+      "alreadyImported": "Saluran ini sudah pernah mengimpor pengaturan dari Twitch.",
+      "cancelled": "Impor dibatalkan. Tidak ada yang berubah.",
+      "confirmReplace": "Saluran ini sudah memiliki pengaturan. Impor akan menggantikan {count} di antaranya. Lanjutkan?",
+      "confirmStart": "Salin pengaturan TTS saluran Twitch Anda ke saluran ini? Saluran Twitch Anda tidak berubah.",
+      "demo": "Impor tidak tersedia dalam mode uji coba.",
+      "failed": "Impor gagal diselesaikan. Coba lagi.",
+      "invalid": "Tautan impor kedaluwarsa. Mulai impor lagi.",
+      "needsConfirmation": "Saluran ini memiliki pengaturan sendiri. Mulai impor lagi dan konfirmasi penggantian.",
+      "noSource": "Saluran Twitch Anda tidak memiliki pengaturan TTS untuk diimpor.",
+      "ok": "Pengaturan diimpor dari Twitch: {count}",
+      "startFailed": "Tidak dapat memulai impor. Coba lagi.",
+      "starting": "Membuka Twitch…"
     },
     "lookup": {
       "button": "Cari Suara",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Perluas Akronim Obrolan",
       "minimumBits": "Bits Minimum",
       "profanityFilter": "Filter Kata Kasar",
+      "readBotMessages": "Baca pesan bot",
       "readCheerMessages": "Baca Pesan Cheer",
       "readCommandMessages": "Baca Perintah Obrolan",
       "readFullUrls": "Baca URL Lengkap",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Uraikan Akronim Obrolan"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Bacakan pesan obrolan dari bot lain, seperti bot game. WildcatTTS tidak pernah membaca pesannya sendiri."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Baca Pesan Bot"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Baca Pesan Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Baca URL Lengkap"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Koneksi AltStream Anda kedaluwarsa atau dicabut. Buat token bot baru di pengaturan AltStream Anda, lalu masuk lagi."
+  },
+  "reauthBtn": {
+    "signInAgain": "Masuk lagi"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Umumkan Penukaran Hadiah"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Mode TTS</strong>",
     "ttsPermission": "<strong>Izin TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS mengganti kata kasar dengan kata yang lebih sopan sebelum diucapkan. Filter menggunakan bahasa saluran dan bahasa penonton. Jika bahasa diatur ke Otomatis, filter menggunakan daftar bahasa Inggris. Kata terlarang akan tetap melewatkan seluruh pesan.",
+    "ttsReward": "Hadiah TTS",
     "ttsSkipsMessagesThatContain": "TTS melewatkan pesan yang mengandung kata atau frasa ini.",
     "turnOnOrTurnOff": "Aktifkan atau nonaktifkan mesin text-to-speech",
     "viewerPrompt": "Perintah untuk penonton",

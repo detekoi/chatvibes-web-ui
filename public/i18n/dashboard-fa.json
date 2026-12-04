@@ -45,6 +45,12 @@
     "copy": "کپی",
     "copyBrowserSourceUrl": "کپی URL مربوط به Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "پاداشی را که در AltStream ساخته‌اید انتخاب کنید. ربات پیام هر بار استفاده از این پاداش را می‌خواند. WildcatTTS نمی‌تواند پاداشی در AltStream بسازد یا تغییر دهد."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "تازه‌سازی فهرست"
+  },
   "cpDelete": {
     "disableDelete": "غیرفعال‌سازی و حذف"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "ذخیره"
   },
+  "cpStop": {
+    "stopUsingThisReward": "توقف استفاده از این پاداش"
+  },
   "cpTest": {
     "testRedeem": "تست بازخرید"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>مستندات",
     "language": "زبان",
     "pitch": "زیروبمی صدا",
+    "platform": "پلتفرم",
     "quickLinks": "لینک‌های سریع",
     "service": "سرویس",
     "signedInAs": "واردشده با حساب",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "اعلام رویدادها"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "درون‌ریزی از کانال Twitch من"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "درون‌ریزی از Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "تنظیمات TTS کانال Twitch خود را به این کانال کپی کنید. این کپی شامل صدا، سبک، زیر و بمی، سرعت، زبان، کلمات ممنوعه، تلفظ‌ها و گزینه‌های خواندن چت است، اما لینک OBS، کاربران نادیده‌گرفته‌شده، پاداش‌های بی‌صدا یا تنظیمات cheerها و YouTube را شامل نمی‌شود. کانال Twitch شما تغییری نمی‌کند. WildcatTTS فقط یک بار هویت شما را از Twitch می‌پرسد و ورود به Twitch را نگه نمی‌دارد."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "در حال بارگذاری تنظیمات داشبورد"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "استریمر آزمایشی",
       "needBroadcaster": "برای دسترسی به تنظیمات استریمر، با حساب پخش‌کننده خود وارد شوید.",
-      "needSignIn": "برای دسترسی به داشبورد، با حساب Twitch خود وارد شوید."
+      "needSignIn": "برای دسترسی به داشبورد، با حساب Twitch خود وارد شوید.",
+      "signInWithAltstream": "ورود با AltStream"
     },
     "bannedWords": {
       "addFailed": "افزودن کلمه ممنوعه ناموفق بود.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "پاداش TTS در Channel Points حذف شود؟",
+      "confirmStop": "استفاده از این پاداش متوقف شود؟ پاداش در AltStream باقی می‌ماند.",
       "deleteFailed": "حذف ناموفق بود.",
       "deleted": "پاداش حذف شد.",
       "deletedTestMode": "پاداش حذف شد (حالت آزمایشی).",
@@ -176,11 +197,21 @@
       "never": "هرگز",
       "noReward": "هیچ پاداشی ایجاد نشده است",
       "noRewardTestMode": "هیچ پاداشی ایجاد نشده است (حالت آزمایشی)",
+      "pickReward": "ابتدا یک پاداش انتخاب کنید.",
       "rewardId": "شناسه پاداش: {id}",
+      "rewardMissing": "پاداش {id} (در AltStream پیدا نشد)",
+      "rewardNone": "پاداشی انتخاب نشده است",
+      "rewardOption": "{title} ({cost} امتیاز)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "پاداشی پیدا نشد. در AltStream یک پاداش بسازید و سپس فهرست را تازه‌سازی کنید.",
+      "rewardsFailed": "بارگذاری پاداش‌های AltStream شما ممکن نیست.",
+      "rewardsLoaded": "پاداش‌های پیداشده در AltStream: {count}",
+      "rewardsLoading": "در حال بارگذاری پاداش‌های شما…",
       "saveFailed": "ذخیره تنظیمات Channel Points امکان‌پذیر نیست.",
       "saved": "تنظیمات Channel Points ذخیره شد.",
       "savedTestMode": "تنظیمات Channel Points ذخیره شد (حالت آزمایشی).",
       "saving": "در حال ذخیره تنظیمات Channel Points…",
+      "stopped": "ربات دیگر این پاداش را نمی‌خواند.",
       "testCompleted": "آزمایش کامل شد ({status}).",
       "testCompletedTestMode": "آزمایش کامل شد (حالت آزمایشی).",
       "testFailed": "آزمایش ناموفق بود.",
@@ -197,6 +228,20 @@
       "removeFailed": "حذف کاربر از فهرست نادیده‌گرفته‌ها امکان‌پذیر نیست.",
       "removeFailedReason": "حذف {label} امکان‌پذیر نیست: {reason}",
       "removeLabel": "حذف {label} از فهرست نادیده‌گرفته‌ها ({source, select, self {خودش انصراف داده} other {توسط شما بی‌صدا شده}})"
+    },
+    "import": {
+      "alreadyImported": "این کانال قبلاً تنظیمات را از Twitch درون‌ریزی کرده است.",
+      "cancelled": "درون‌ریزی لغو شد. چیزی تغییر نکرد.",
+      "confirmReplace": "این کانال از قبل تنظیماتی دارد. درون‌ریزی {count} مورد از آن‌ها را جایگزین می‌کند. ادامه می‌دهید؟",
+      "confirmStart": "تنظیمات TTS کانال Twitch شما به این کانال کپی شود؟ کانال Twitch شما تغییری نمی‌کند.",
+      "demo": "درون‌ریزی در حالت آزمایشی در دسترس نیست.",
+      "failed": "درون‌ریزی به پایان نرسید. دوباره امتحان کنید.",
+      "invalid": "لینک درون‌ریزی منقضی شده است. درون‌ریزی را دوباره شروع کنید.",
+      "needsConfirmation": "این کانال تنظیمات مخصوص به خود را دارد. درون‌ریزی را دوباره شروع کنید و جایگزینی را تأیید کنید.",
+      "noSource": "کانال Twitch شما هیچ تنظیمات TTS برای درون‌ریزی ندارد.",
+      "ok": "تنظیمات درون‌ریزی‌شده از Twitch: {count}",
+      "startFailed": "شروع درون‌ریزی ممکن نیست. دوباره امتحان کنید.",
+      "starting": "در حال باز کردن Twitch…"
     },
     "lookup": {
       "button": "جستجوی صدا",
@@ -275,6 +320,7 @@
       "expandAcronyms": "گسترش اختصارات چت",
       "minimumBits": "حداقل Bits",
       "profanityFilter": "فیلتر الفاظ رکیک",
+      "readBotMessages": "خواندن پیام‌های ربات",
       "readCheerMessages": "خواندن پیام‌های Cheer",
       "readCommandMessages": "خواندن دستورات چت",
       "readFullUrls": "خواندن کامل URLها",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "بسط مخفف‌های چت"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "خواندن با صدای بلند پیام‌های چت ربات‌های دیگر، مانند ربات بازی. WildcatTTS هرگز پیام‌های خودش را نمی‌خواند."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "خواندن پیام‌های ربات"
+  },
   "readCheerMessages": {
     "readCheerMessages": "خواندن پیام‌های Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "خواندن کامل URLها"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "اتصال AltStream شما منقضی یا لغو شده است. در تنظیمات AltStream خود یک توکن ربات جدید بسازید و سپس دوباره وارد شوید."
+  },
+  "reauthBtn": {
+    "signInAgain": "ورود دوباره"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "اعلام دریافت پاداش‌ها"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>حالت TTS</strong>",
     "ttsPermission": "<strong>مجوز TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS کلمات رکیک را پیش از خواندن با واژه‌های ملایم‌تر جایگزین می‌کند. فیلتر از زبان کانال و زبان بیننده استفاده می‌کند. در حالت خودکار، فیلتر از فهرست انگلیسی استفاده خواهد کرد. کلمات ممنوعه همچنان کل پیام را رد می‌کنند.",
+    "ttsReward": "پاداش TTS",
     "ttsSkipsMessagesThatContain": "TTS پیام‌های حاوی این کلمات یا عبارات را رد می‌کند.",
     "turnOnOrTurnOff": "روشن یا خاموش کردن موتور تبدیل متن به گفتار",
     "viewerPrompt": "پیام راهنمای بیننده",

@@ -45,6 +45,12 @@
     "copy": "คัดลอก",
     "copyBrowserSourceUrl": "คัดลอก URL ของ Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "เลือกรางวัลที่คุณสร้างไว้บน AltStream บอทจะอ่านข้อความจากการแลกรางวัลนี้ทุกครั้ง WildcatTTS ไม่สามารถสร้างหรือแก้ไขรางวัลบน AltStream ได้"
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "รีเฟรชรายการ"
+  },
   "cpDelete": {
     "disableDelete": "ปิดใช้งานและลบ"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "บันทึก"
   },
+  "cpStop": {
+    "stopUsingThisReward": "หยุดใช้รางวัลนี้"
+  },
   "cpTest": {
     "testRedeem": "ทดสอบการแลกรางวัล"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>เอกสาร",
     "language": "ภาษา",
     "pitch": "ระดับเสียง",
+    "platform": "แพลตฟอร์ม",
     "quickLinks": "ลิงก์ด่วน",
     "service": "บริการ",
     "signedInAs": "ลงชื่อเข้าใช้ในชื่อ",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "ประกาศกิจกรรม"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "นำเข้าจากช่อง Twitch ของฉัน"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "นำเข้าจาก Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "คัดลอกการตั้งค่า TTS ของช่อง Twitch คุณมายังช่องนี้ โดยจะคัดลอกเสียง สไตล์ ระดับเสียง ความเร็ว ภาษา คำต้องห้าม การออกเสียง และตัวเลือกการอ่านแชท แต่จะไม่รวมลิงก์ OBS ผู้ใช้ที่ละเว้น รางวัลที่ปิดเสียง หรือการตั้งค่าสำหรับเชียร์และ YouTube ช่อง Twitch ของคุณจะไม่มีการเปลี่ยนแปลง WildcatTTS จะถามข้อมูลตัวตนของคุณจาก Twitch เพียงครั้งเดียวและจะไม่เก็บข้อมูลการเข้าสู่ระบบ Twitch ไว้"
+  },
   "loadingBar": {
     "loadingDashboardSettings": "กำลังโหลดการตั้งค่าแดชบอร์ด"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "สตรีมเมอร์ตัวอย่าง",
       "needBroadcaster": "ลงชื่อเข้าใช้ด้วยบัญชีผู้ถ่ายทอดสดของคุณเพื่อเข้าถึงการตั้งค่าสตรีมเมอร์",
-      "needSignIn": "ลงชื่อเข้าใช้ด้วยบัญชี Twitch ของคุณเพื่อเข้าถึงแดชบอร์ด"
+      "needSignIn": "ลงชื่อเข้าใช้ด้วยบัญชี Twitch ของคุณเพื่อเข้าถึงแดชบอร์ด",
+      "signInWithAltstream": "เข้าสู่ระบบด้วย AltStream"
     },
     "bannedWords": {
       "addFailed": "ไม่สามารถเพิ่มคำที่ถูกแบนได้",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "ลบรางวัล TTS ของ Channel Points หรือไม่?",
+      "confirmStop": "หยุดใช้รางวัลนี้หรือไม่ รางวัลจะยังคงอยู่บน AltStream",
       "deleteFailed": "การลบล้มเหลว",
       "deleted": "ลบรางวัลแล้ว",
       "deletedTestMode": "ลบรางวัลแล้ว (โหมดทดสอบ)",
@@ -176,11 +197,21 @@
       "never": "ไม่เคย",
       "noReward": "ยังไม่ได้สร้างรางวัล",
       "noRewardTestMode": "ยังไม่ได้สร้างรางวัล (โหมดทดสอบ)",
+      "pickReward": "เลือกรางวัลก่อน",
       "rewardId": "ID รางวัล: {id}",
+      "rewardMissing": "รางวัล {id} (ไม่พบบน AltStream)",
+      "rewardNone": "ไม่ได้เลือกรางวัล",
+      "rewardOption": "{title} ({cost} แต้ม)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "ไม่พบรางวัล สร้างรางวัลบน AltStream แล้วรีเฟรชรายการ",
+      "rewardsFailed": "ไม่สามารถโหลดรางวัล AltStream ของคุณได้",
+      "rewardsLoaded": "รางวัลที่พบบน AltStream: {count}",
+      "rewardsLoading": "กำลังโหลดรางวัลของคุณ…",
       "saveFailed": "ไม่สามารถบันทึกการตั้งค่า Channel Points ได้",
       "saved": "บันทึกการตั้งค่า Channel Points แล้ว",
       "savedTestMode": "บันทึกการตั้งค่า Channel Points แล้ว (โหมดทดสอบ)",
       "saving": "กำลังบันทึกการตั้งค่า Channel Points…",
+      "stopped": "บอทจะไม่อ่านรางวัลนี้อีกต่อไป",
       "testCompleted": "ทดสอบเสร็จสมบูรณ์ ({status})",
       "testCompletedTestMode": "ทดสอบเสร็จสมบูรณ์ (โหมดทดสอบ)",
       "testFailed": "การทดสอบล้มเหลว",
@@ -197,6 +228,20 @@
       "removeFailed": "ไม่สามารถลบผู้ใช้ออกจากรายการเพิกเฉยได้",
       "removeFailedReason": "ไม่สามารถลบ {label} ได้: {reason}",
       "removeLabel": "ลบ {label} ออกจากรายการเพิกเฉย ({source, select, self {ขอไม่เข้าร่วมเอง} other {คุณปิดเสียงไว้}})"
+    },
+    "import": {
+      "alreadyImported": "ช่องนี้เคยนำเข้าการตั้งค่าจาก Twitch แล้ว",
+      "cancelled": "ยกเลิกการนำเข้าแล้ว ไม่มีการเปลี่ยนแปลงใดๆ",
+      "confirmReplace": "ช่องนี้มีการตั้งค่าอยู่แล้ว การนำเข้าจะแทนที่การตั้งค่า {count} รายการ ดำเนินการต่อหรือไม่",
+      "confirmStart": "คัดลอกการตั้งค่า TTS ของช่อง Twitch คุณมายังช่องนี้หรือไม่ ช่อง Twitch ของคุณจะไม่มีการเปลี่ยนแปลง",
+      "demo": "ไม่สามารถนำเข้าได้ในโหมดทดสอบ",
+      "failed": "การนำเข้าไม่สำเร็จ ลองอีกครั้ง",
+      "invalid": "ลิงก์นำเข้าหมดอายุแล้ว เริ่มการนำเข้าใหม่อีกครั้ง",
+      "needsConfirmation": "ช่องนี้มีการตั้งค่าของตัวเองอยู่แล้ว เริ่มการนำเข้าอีกครั้งและยืนยันการแทนที่",
+      "noSource": "ช่อง Twitch ของคุณไม่มีการตั้งค่า TTS ที่จะนำเข้า",
+      "ok": "นำเข้าการตั้งค่าจาก Twitch แล้ว: {count}",
+      "startFailed": "ไม่สามารถเริ่มการนำเข้าได้ ลองอีกครั้ง",
+      "starting": "กำลังเปิด Twitch…"
     },
     "lookup": {
       "button": "ค้นหาเสียง",
@@ -275,6 +320,7 @@
       "expandAcronyms": "ขยายคำย่อในแชท",
       "minimumBits": "Bits ขั้นต่ำ",
       "profanityFilter": "ตัวกรองคำหยาบคาย",
+      "readBotMessages": "อ่านข้อความจากบอท",
       "readCheerMessages": "อ่านข้อความ Cheer",
       "readCommandMessages": "อ่านคำสั่งแชท",
       "readFullUrls": "อ่าน URL แบบเต็ม",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "ขยายคำย่อในแชท"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "อ่านออกเสียงข้อความแชทของบอทอื่น เช่น บอทเกม WildcatTTS จะไม่อ่านข้อความของตัวเอง"
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "อ่านข้อความจากบอท"
+  },
   "readCheerMessages": {
     "readCheerMessages": "อ่านข้อความ Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "อ่าน URL แบบเต็ม"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "การเชื่อมต่อ AltStream ของคุณหมดอายุหรือถูกเพิกถอนแล้ว สร้างโทเค็นบอทใหม่ในการตั้งค่า AltStream ของคุณ แล้วเข้าสู่ระบบอีกครั้ง"
+  },
+  "reauthBtn": {
+    "signInAgain": "เข้าสู่ระบบอีกครั้ง"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "ประกาศการแลกรับรางวัล"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>โหมด TTS</strong>",
     "ttsPermission": "<strong>สิทธิ์การใช้ TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS จะแทนที่คำหยาบคายด้วยคำที่เบากว่าก่อนอ่านออกเสียง ตัวกรองจะใช้ภาษาของช่องและภาษาของผู้ชม หากตั้งค่าภาษาเป็นแบบอัตโนมัติ ตัวกรองจะใช้รายการภาษาอังกฤษ ข้อความที่มีคำต้องห้ามจะยังคงถูกข้ามทั้งข้อความ",
+    "ttsReward": "รางวัล TTS",
     "ttsSkipsMessagesThatContain": "TTS จะข้ามข้อความที่มีคำหรือวลีเหล่านี้",
     "turnOnOrTurnOff": "เปิดหรือปิดเอ็นจินแปลงข้อความเป็นเสียงพูด",
     "viewerPrompt": "ข้อความแจ้งเตือนผู้ชม",

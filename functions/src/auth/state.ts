@@ -36,9 +36,16 @@ const STATE_TTL_MS = 10 * 60 * 1000;
  */
 export interface OAuthStatePayload {
   /** Which flow started: decides the handler and the token scope. */
-  t: "viewer" | "broadcaster";
+  t: "viewer" | "broadcaster" | "import";
   /** Optional channel context, viewer flow only. */
   c?: string;
+  /**
+   * Import flow only: the AltStream session that started it ("as:<id>"). It
+   * comes from a signed ticket that the server checked, never from the query.
+   */
+  u?: string;
+  /** Import flow only: the streamer confirmed replacing settings they already have. */
+  o?: boolean;
 }
 
 interface StoredState {

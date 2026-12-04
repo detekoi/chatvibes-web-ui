@@ -7,9 +7,10 @@
  * kind of gap that survives a visual check.
  */
 
-import { initI18n, t } from './common/i18n.js';
+import { apiErrorMessage, initI18n, t } from './common/i18n.js';
+import { storeSessionData } from './common/auth.js';
 
-void initI18n();
+const i18nDone = initI18n();
 
 const dialog = document.getElementById('kofi-modal') as HTMLDialogElement | null;
 const openBtn = document.getElementById('kofi-open');
@@ -53,4 +54,109 @@ if (dialog) {
       e.clientY >= rect.top && e.clientY <= rect.bottom;
     if (!isInside) close();
   });
+}
+
+/*
+ * AltStream sign-in: the streamer pastes a bot token, the server checks it with
+ * AltStream and answers with a session. The token goes in the body of a POST,
+ * never in an address, and this page keeps nothing of it after the request.
+ */
+interface AltstreamLoginResponse {
+  success?: boolean;
+  session_token?: string;
+  user?: { login?: string; id?: string; displayName?: string; platform?: string };
+  code?: string;
+  error?: string;
+  params?: Record<string, string>;
+}
+
+const altstreamForm = document.getElementById('altstream-form') as HTMLFormElement | null;
+const altstreamInput = document.getElementById('altstream-token') as HTMLInputElement | null;
+const altstreamToggle = document.getElementById('altstream-token-toggle') as HTMLButtonElement | null;
+const altstreamSubmit = document.getElementById('altstream-submit') as HTMLButtonElement | null;
+const altstreamStatus = document.getElementById('altstream-status') as HTMLElement | null;
+
+if (altstreamForm && altstreamInput && altstreamToggle && altstreamSubmit && altstreamStatus) {
+  const setStatus = (message: string): void => {
+    altstreamStatus.textContent = message;
+  };
+
+  // The name stays the same. aria-pressed carries the state, so a screen
+  // reader says "Show token, pressed" and not a name that changes under it.
+  const syncToggle = async (): Promise<void> => {
+    await i18nDone;
+    altstreamToggle.textContent = t('msg.altstream.toggleToken');
+    altstreamToggle.setAttribute('aria-pressed', String(altstreamInput.type === 'text'));
+  };
+  void syncToggle();
+
+  altstreamToggle.addEventListener('click', () => {
+    altstreamInput.type = altstreamInput.type === 'password' ? 'text' : 'password';
+    void syncToggle();
+  });
+
+  altstreamForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (altstreamSubmit.disabled) return;
+
+    const token = altstreamInput.value.trim();
+    if (!token) {
+      setStatus(t('msg.altstream.tokenRequired'));
+      altstreamInput.focus();
+      return;
+    }
+
+    altstreamSubmit.disabled = true;
+    setStatus(t('msg.altstream.signingIn'));
+    try {
+      const response = await fetch('/auth/altstream/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      const data = await response.json().catch(() => ({})) as AltstreamLoginResponse;
+      if (!response.ok || !data.success || !data.session_token || !data.user?.login || !data.user.id) {
+        const body = { code: data.code, params: data.params, error: data.error };
+        // An unapproved channel gets a link to request access.
+        const contactUrl = data.params?.contactUrl;
+        setStatus(apiErrorMessage(body, 'msg.altstream.failed'));
+        if (contactUrl && /^https:\/\//.test(contactUrl)) {
+          const link = document.createElement('a');
+          link.className = 'wc-link wc-link--underline';
+          link.href = contactUrl;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = t('msg.altstream.requestAccess');
+          altstreamStatus.append(' ', link);
+        }
+        altstreamSubmit.disabled = false;
+        altstreamInput.focus();
+        return;
+      }
+
+      storeSessionData({
+        login: data.user.login,
+        id: data.user.id,
+        sessionToken: data.session_token,
+        platform: 'altstream',
+      });
+      // Nothing else on the page needs the token.
+      altstreamInput.value = '';
+      setStatus(t('msg.altstream.signedIn'));
+      window.location.href = 'dashboard.html';
+    } catch (error) {
+      console.error('AltStream sign-in failed:', error);
+      setStatus(apiErrorMessage({ code: 'network_error' }, 'msg.altstream.failed'));
+      altstreamSubmit.disabled = false;
+    }
+  });
+
+  // The dashboard sends a signed-out AltStream streamer here.
+  // Delayed until after the load, because scrolling to the #fragment moves
+  // focus to the page and would undo an earlier call.
+  if (window.location.hash === '#altstream-form') {
+    const focusToken = (): void => { window.setTimeout(() => altstreamInput.focus(), 0); };
+    if (document.readyState === 'complete') focusToken();
+    else window.addEventListener('load', focusToken, { once: true });
+  }
 }

@@ -45,6 +45,12 @@
     "copy": "Copiar",
     "copyBrowserSourceUrl": "Copiar URL da fonte de navegador"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Escolha uma recompensa que você criou no AltStream. O bot lê a mensagem de cada resgate dessa recompensa. O WildcatTTS não pode criar nem alterar recompensas no AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Atualizar lista"
+  },
   "cpDelete": {
     "disableDelete": "Desativar e excluir"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Salvar"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Parar de usar esta recompensa"
+  },
   "cpTest": {
     "testRedeem": "Testar resgate"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Documentação",
     "language": "Idioma",
     "pitch": "Tom",
+    "platform": "Plataforma",
     "quickLinks": "Links rápidos",
     "service": "Serviço",
     "signedInAs": "Conectado como",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Anunciar eventos"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importar do meu canal da Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importar da Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Copie as configurações de TTS do seu canal da Twitch para este canal. A cópia inclui voz, estilo, tom, velocidade, idioma, palavras banidas, pronúncias e opções de leitura do chat. Ela não inclui seu link do OBS, usuários ignorados, recompensas silenciadas ou as configurações de cheers e YouTube. Seu canal da Twitch não muda. O WildcatTTS pergunta à Twitch quem você é uma única vez. Ele não mantém o login da Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Carregando configurações do painel"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Streamer de demonstração",
       "needBroadcaster": "Faça login com sua conta de streamer para acessar as configurações.",
-      "needSignIn": "Faça login com sua conta da Twitch para acessar o painel."
+      "needSignIn": "Faça login com sua conta da Twitch para acessar o painel.",
+      "signInWithAltstream": "Entrar com o AltStream"
     },
     "bannedWords": {
       "addFailed": "Não foi possível adicionar a palavra banida.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Excluir a recompensa de TTS de Channel Points?",
+      "confirmStop": "Parar de usar esta recompensa? A recompensa continua no AltStream.",
       "deleteFailed": "Falha ao excluir.",
       "deleted": "Recompensa excluída.",
       "deletedTestMode": "Recompensa excluída (modo de teste).",
@@ -176,11 +197,21 @@
       "never": "nunca",
       "noReward": "Nenhuma recompensa criada",
       "noRewardTestMode": "Nenhuma recompensa criada (modo de teste)",
+      "pickReward": "Escolha uma recompensa primeiro.",
       "rewardId": "ID da recompensa: {id}",
+      "rewardMissing": "Recompensa {id} (não encontrada no AltStream)",
+      "rewardNone": "Nenhuma recompensa selecionada",
+      "rewardOption": "{title} ({cost} pontos)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Nenhuma recompensa encontrada. Crie uma recompensa no AltStream e atualize a lista.",
+      "rewardsFailed": "Não foi possível carregar suas recompensas do AltStream.",
+      "rewardsLoaded": "Recompensas encontradas no AltStream: {count}",
+      "rewardsLoading": "Carregando suas recompensas…",
       "saveFailed": "Não foi possível salvar as configurações de Channel Points.",
       "saved": "Configurações de Channel Points salvas.",
       "savedTestMode": "Configurações de Channel Points salvas (modo de teste).",
       "saving": "Salvando configurações de Channel Points…",
+      "stopped": "O bot não lê mais esta recompensa.",
       "testCompleted": "Teste concluído ({status}).",
       "testCompletedTestMode": "Teste concluído (modo de teste).",
       "testFailed": "Falha no teste.",
@@ -197,6 +228,20 @@
       "removeFailed": "Não foi possível remover o usuário da lista de ignorados.",
       "removeFailedReason": "Não foi possível remover {label}: {reason}",
       "removeLabel": "Remover {label} da lista de ignorados ({source, select, self {optou por não participar} other {silenciado por você}})"
+    },
+    "import": {
+      "alreadyImported": "Este canal já importou configurações da Twitch antes.",
+      "cancelled": "A importação foi cancelada. Nada mudou.",
+      "confirmReplace": "Este canal já possui configurações. A importação substitui {count} delas. Continuar?",
+      "confirmStart": "Copiar as configurações de TTS do seu canal da Twitch para este canal? Seu canal da Twitch não muda.",
+      "demo": "A importação não está disponível no modo de teste.",
+      "failed": "A importação não foi concluída. Tente novamente.",
+      "invalid": "O link de importação expirou. Inicie a importação novamente.",
+      "needsConfirmation": "Este canal já tem configurações próprias. Inicie a importação novamente e confirme a substituição.",
+      "noSource": "Seu canal da Twitch não tem configurações de TTS para importar.",
+      "ok": "Configurações importadas da Twitch: {count}",
+      "startFailed": "Não foi possível iniciar a importação. Tente novamente.",
+      "starting": "Abrindo a Twitch…"
     },
     "lookup": {
       "button": "Buscar voz",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Expandir siglas do chat",
       "minimumBits": "Bits mínimos",
       "profanityFilter": "Filtro de palavrões",
+      "readBotMessages": "Ler mensagens de bots",
       "readCheerMessages": "Ler mensagens de cheer",
       "readCommandMessages": "Ler comandos do chat",
       "readFullUrls": "Ler URLs completas",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Expandir siglas do chat"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Ler em voz alta as mensagens de chat de outros bots, como um bot de jogo. O WildcatTTS nunca lê as próprias mensagens."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Ler mensagens de bots"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Ler mensagens de cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Ler URLs completos"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Sua conexão com o AltStream expirou ou foi revogada. Crie um novo token de bot nas configurações do AltStream e entre novamente."
+  },
+  "reauthBtn": {
+    "signInAgain": "Entrar novamente"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Anunciar resgates de recompensas"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Modo do TTS</strong>",
     "ttsPermission": "<strong>Permissão do TTS</strong>",
     "ttsReplacesProfanityWithMilder": "O TTS substitui linguagem ofensiva por termos mais brandos antes de falar. O filtro usa o idioma do canal e o idioma do espectador. Se o idioma estiver definido como Automático, o filtro usará a lista em inglês. Palavras banidas continuam ignorando a mensagem inteira.",
+    "ttsReward": "Recompensa de TTS",
     "ttsSkipsMessagesThatContain": "O TTS pula mensagens que contenham estas palavras ou frases.",
     "turnOnOrTurnOff": "Ativar ou desativar o mecanismo de conversão de texto em fala",
     "viewerPrompt": "Solicitação para o espectador",

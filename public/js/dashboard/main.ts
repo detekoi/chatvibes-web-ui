@@ -1,4 +1,4 @@
-import { getApiBaseUrl } from '../common/api.js';
+import { getApiBaseUrl, REAUTH_EVENT } from '../common/api.js';
 import { decodeJwtPayload, getStoredSessionToken, getStoredUser, logout, StoredUser } from '../common/auth.js';
 import { showToast, trackProgress } from '../common/ui.js';
 import { initBotManagement, BotManagementModule } from './bot-management.js';
@@ -10,6 +10,8 @@ import { initBannedWordsModule, BannedWordsModule } from './banned-words.js';
 import { initPronunciationsModule, PronunciationsModule } from './pronunciations.js';
 import { initMutedRewardsModule, MutedRewardsModule } from './muted-rewards.js';
 import { initI18n, t } from '../common/i18n.js';
+import { applyPlatform, loadPlatformInfo, needsReauth } from './platform.js';
+import { initImportTwitch, ImportTwitchModule } from './import-twitch.js';
 
 /**
  * Dashboard application state
@@ -101,6 +103,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const channelPointsModule: ChannelPointsModule = initChannelPointsModule({ apiBaseUrl, testMode }, services, {
     onSettingsRefresh: () => settingsModule.loadSettings(),
   });
+  const importModule: ImportTwitchModule = initImportTwitch({ apiBaseUrl, testMode }, services, () => settingsModule.loadSettings());
+
+  const reauthBanner = document.getElementById('reauth-banner') as HTMLElement | null;
+  const reauthBtn = document.getElementById('reauth-btn') as HTMLButtonElement | null;
+  // One banner for every module: the API client raises this event on a
+  // `platform_reauth_required` answer, wherever the call came from.
+  window.addEventListener(REAUTH_EVENT, showReauthBanner);
+  reauthBtn?.addEventListener('click', () => logout('index.html#altstream-form'));
 
   if (logoutLink) {
     logoutLink.addEventListener('click', (e: Event) => {
@@ -119,7 +129,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (testMode) {
       state.sessionToken = 'TEST_SESSION_TOKEN';
-      state.loggedInUser = { login: 'demostreamer', id: '123456', displayName: t('msg.auth.demoStreamer') };
+      state.loggedInUser = { login: 'demostreamer', id: '123456', displayName: t('msg.auth.demoStreamer'), platform: 'twitch' };
+      // `?test&platform=altstream` previews the AltStream dashboard.
+      const demoPlatform = new URLSearchParams(window.location.search).get('platform') === 'altstream' ? 'altstream' : 'twitch';
+      state.loggedInUser.platform = demoPlatform;
+      applyPlatform({
+        platform: demoPlatform,
+        capabilities: demoPlatform === 'altstream' ? { subscribers: true } : {},
+      });
       showDashboard();
       showLoading();
       botModule.updateBotStatusUI(false);
@@ -139,6 +156,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       showLoading();
+      // The platform comes first: the other modules read it, and the cards
+      // that the platform lacks must be gone before the page appears.
+      const info = await loadPlatformInfo(apiBaseUrl, state.loggedInUser.platform ?? 'twitch');
+      state.loggedInUser.platform = info.platform;
+      applyPlatform(info);
+      importModule.setAlreadyImported(info.importedFromTwitch === true);
+      if (needsReauth(info)) showReauthBanner();
       await trackProgress(loadingBar, [
         () => obsModule.loadExistingTtsUrl(state.loggedInUser!.login),
         () => botModule.refreshStatus(),
@@ -146,9 +170,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         () => channelPointsModule.load(),
       ]);
       hideLoading();
+      // Tell the streamer how an import ended. The Twitch round trip lands here.
+      importModule.showResultFromUrl();
     } else {
       showLoginPrompt();
     }
+  }
+
+  function showReauthBanner(): void {
+    if (reauthBanner) reauthBanner.hidden = false;
   }
 
   function showLoading(): void {
@@ -213,6 +243,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       loginButton.textContent = t('msg.auth.signInWithTwitch');
       loginButton.onclick = () => redirectToTwitch();
       authStatus.appendChild(loginButton);
+
+      // AltStream channels sign in with a bot token on the start page.
+      const altstreamLink = document.createElement('a');
+      altstreamLink.className = 'btn btn-outline-secondary';
+      altstreamLink.style.marginInlineStart = '0.75rem';
+      altstreamLink.href = 'index.html#altstream-form';
+      altstreamLink.textContent = t('msg.auth.signInWithAltstream');
+      authStatus.appendChild(altstreamLink);
     }
   }
 

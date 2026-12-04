@@ -45,6 +45,12 @@
     "copy": "Kopioi",
     "copyBrowserSourceUrl": "Kopioi Browser Source -URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Valitse AltStreamissa luomasi palkinto. Botti lukee jokaisen tämän palkinnon lunastuksen viestin. WildcatTTS ei voi luoda tai muokata palkintoja AltStreamissa."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Päivitä lista"
+  },
   "cpDelete": {
     "disableDelete": "Poista käytöstä ja poista"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Tallenna"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Lopeta tämän palkinnon käyttö"
+  },
   "cpTest": {
     "testRedeem": "Testaa lunastusta"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentaatio",
     "language": "Kieli",
     "pitch": "Sävelkorkeus",
+    "platform": "Alusta",
     "quickLinks": "Pikalinkit",
     "service": "Palvelu",
     "signedInAs": "Kirjautuneena käyttäjänä",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Ilmoita tapahtumat"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Tuo Twitch-kanavaltani"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Tuo Twitchistä"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopioi Twitch-kanavasi TTS-asetukset tälle kanavalle. Kopiointi sisältää äänen, tyylin, sävelkorkeuden, nopeuden, kielen, kielletyt sanat, ääntämiset ja chatin lukuasetukset. Se ei sisällä OBS-linkkiäsi, ohitettuja käyttäjiä, mykistettyjä palkintoja eikä cheerien ja YouTuben asetuksia. Twitch-kanavasi ei muutu. WildcatTTS kysyy Twitchiltä kuka olet kerran. Se ei säilytä Twitch-kirjautumista."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Ladataan hallintapaneelin asetuksia"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demostriimaaja",
       "needBroadcaster": "Kirjaudu sisään striimaajatililläsi käyttääksesi striimaajan asetuksia.",
-      "needSignIn": "Kirjaudu sisään Twitch-tililläsi päästäksesi hallintapaneeliin."
+      "needSignIn": "Kirjaudu sisään Twitch-tililläsi päästäksesi hallintapaneeliin.",
+      "signInWithAltstream": "Kirjaudu AltStreamilla"
     },
     "bannedWords": {
       "addFailed": "Kiellettyä sanaa ei voitu lisätä.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Poistetaanko Channel Points TTS -palkinto?",
+      "confirmStop": "Lopetetaanko tämän palkinnon käyttö? Palkinto säilyy AltStreamissa.",
       "deleteFailed": "Poisto epäonnistui.",
       "deleted": "Palkinto poistettu.",
       "deletedTestMode": "Palkinto poistettu (testitila).",
@@ -176,11 +197,21 @@
       "never": "ei koskaan",
       "noReward": "Palkintoa ei ole luotu",
       "noRewardTestMode": "Palkintoa ei ole luotu (testitila)",
+      "pickReward": "Valitse palkinto ensin.",
       "rewardId": "Palkinnon tunnus: {id}",
+      "rewardMissing": "Palkinto {id} (ei löydy AltStreamista)",
+      "rewardNone": "Palkintoa ei ole valittu",
+      "rewardOption": "{title} ({cost} pistettä)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Palkintoja ei löytynyt. Luo palkinto AltStreamissa ja päivitä sitten lista.",
+      "rewardsFailed": "AltStream-palkintojasi ei voi ladata.",
+      "rewardsLoaded": "AltStreamista löytyneet palkinnot: {count}",
+      "rewardsLoading": "Ladataan palkintojasi…",
       "saveFailed": "Channel Points -asetuksia ei voi tallentaa.",
       "saved": "Channel Points -asetukset tallennettu.",
       "savedTestMode": "Channel Points -asetukset tallennettu (testitila).",
       "saving": "Tallennetaan Channel Points -asetuksia…",
+      "stopped": "Botti ei enää lue tätä palkintoa.",
       "testCompleted": "Testi valmis ({status}).",
       "testCompletedTestMode": "Testi valmis (testitila).",
       "testFailed": "Testi epäonnistui.",
@@ -197,6 +228,20 @@
       "removeFailed": "Käyttäjää ei voi poistaa ohituslistalta.",
       "removeFailedReason": "Kohdetta {label} ei voi poistaa: {reason}",
       "removeLabel": "Poista {label} ohituslistalta ({source, select, self {jättäytynyt itse pois} other {sinun mykistämäsi}})"
+    },
+    "import": {
+      "alreadyImported": "Tälle kanavalle on jo aiemmin tuotu asetukset Twitchistä.",
+      "cancelled": "Tuonti peruutettiin. Mitään ei muutettu.",
+      "confirmReplace": "Tällä kanavalla on jo asetuksia. Tuonti korvaa niistä {count}. Jatketaanko?",
+      "confirmStart": "Kopioidaanko Twitch-kanavasi TTS-asetukset tälle kanavalle? Twitch-kanavasi ei muutu.",
+      "demo": "Tuonti ei ole käytettävissä testitilassa.",
+      "failed": "Tuonti ei valmistunut. Yritä uudelleen.",
+      "invalid": "Tuontilinkki on vanhentunut. Aloita tuonti uudelleen.",
+      "needsConfirmation": "Tällä kanavalla on omia asetuksia. Aloita tuonti uudelleen ja vahvista korvaaminen.",
+      "noSource": "Twitch-kanavallasi ei ole tuotavia TTS-asetuksia.",
+      "ok": "Twitchistä tuodut asetukset: {count}",
+      "startFailed": "Tuontia ei voi aloittaa. Yritä uudelleen.",
+      "starting": "Avataan Twitchiä…"
     },
     "lookup": {
       "button": "Hae ääni",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Laajenna chatin lyhenteet",
       "minimumBits": "Bits-vähimmäismäärä",
       "profanityFilter": "Kirosanasuodatin",
+      "readBotMessages": "Lue bottien viestit",
       "readCheerMessages": "Lue Cheer-viestit",
       "readCommandMessages": "Lue chat-komennot",
       "readFullUrls": "Lue täydet URL-osoitteet",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Avaa chatin lyhenteet"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Lue ääneen muiden bottien, kuten pelibotin, chat-viestit. WildcatTTS ei koskaan lue omia viestejään."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Lue bottien viestit"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Lue Cheer-viestit"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Lue koko URL-osoitteet"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "AltStream-yhteytesi on vanhentunut tai peruttu. Luo uusi bottitunnus AltStream-asetuksissasi ja kirjaudu sitten uudelleen sisään."
+  },
+  "reauthBtn": {
+    "signInAgain": "Kirjaudu uudelleen"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Ilmoita palkintojen lunastukset"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS-tila</strong>",
     "ttsPermission": "<strong>TTS-käyttöoikeus</strong>",
     "ttsReplacesProfanityWithMilder": "TTS korvaa kirosanat lievemmillä sanoilla ennen puhetta. Suodatin käyttää kanavan ja katsojan kieltä. Jos kieleksi on asetettu Automaattinen, suodatin käyttää englanninkielistä listaa. Kielletyt sanat ohittavat silti koko viestin.",
+    "ttsReward": "TTS-palkinto",
     "ttsSkipsMessagesThatContain": "TTS ohittaa viestit, jotka sisältävät näitä sanoja tai lauseita.",
     "turnOnOrTurnOff": "Ota puhesynteesi käyttöön tai poista se käytöstä",
     "viewerPrompt": "Kehote katsojalle",

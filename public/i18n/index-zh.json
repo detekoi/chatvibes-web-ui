@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "复制令牌并粘贴到下方输入框中。",
+    "createABotTokenName": "创建一个机器人令牌，命名为 WildcatBot。",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">我运营一个 AltStream 频道</span>",
+    "openTheSettingsOfYour": "打开你在 AltStream 上的频道设置。"
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream 机器人令牌"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>使用 AltStream 登录"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "任何拥有此令牌的人都可以打开你的控制面板。请妥善保管，切勿泄露。你可以随时在 AltStream 设置中将其撤销。"
+  },
   "kofiClose": {
     "closeSupportDialog": "关闭支持对话框"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "面向 Twitch 频道、主播和观众的 WildcatTTS 文本转语音机器人管理。"
   },
   "msg": {
+    "altstream": {
+      "failed": "无法登录，请重试。",
+      "requestAccess": "申请访问权限",
+      "signedIn": "已登录。正在打开你的控制面板…",
+      "signingIn": "正在登录…",
+      "tokenRequired": "请先粘贴你的机器人令牌。",
+      "toggleToken": "显示令牌"
+    },
     "kofi": {
       "iframeTitle": "在 Ko-fi 上支持 parfaitfair"
     }

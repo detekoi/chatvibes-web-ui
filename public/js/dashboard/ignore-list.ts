@@ -1,4 +1,5 @@
 import { showToast } from '../common/ui.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
 import {
   normalizeIgnoreEntry,
@@ -185,7 +186,7 @@ export function initIgnoreListModule(
     }
 
     try {
-      const channelName = user.login.toLowerCase();
+      const channelName = channelNameFor(user);
       const response = await fetch(`${apiPrefix}/${type}/ignore/channel/${channelName}`, {
         method: 'POST',
         headers: authHeaders(),
@@ -231,7 +232,7 @@ export function initIgnoreListModule(
     }
 
     try {
-      const channelName = user.login.toLowerCase();
+      const channelName = channelNameFor(user);
       const response = await fetch(`${apiPrefix}/${type}/ignore/channel/${channelName}`, {
         method: 'DELETE',
         headers: authHeaders(),

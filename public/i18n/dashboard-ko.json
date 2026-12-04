@@ -45,6 +45,12 @@
     "copy": "복사",
     "copyBrowserSourceUrl": "Browser Source URL 복사"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "AltStream에서 만든 보상을 선택하세요. 이 보상이 사용될 때마다 봇이 메시지를 읽어줍니다. WildcatTTS는 AltStream에서 보상을 만들거나 변경할 수 없습니다."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "목록 새로고침"
+  },
   "cpDelete": {
     "disableDelete": "비활성화 및 삭제"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "저장"
   },
+  "cpStop": {
+    "stopUsingThisReward": "이 보상 사용 중지"
+  },
   "cpTest": {
     "testRedeem": "사용 테스트"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>문서",
     "language": "언어",
     "pitch": "음높이",
+    "platform": "플랫폼",
     "quickLinks": "빠른 링크",
     "service": "서비스",
     "signedInAs": "로그인 계정:",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "이벤트 알리기"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "내 Twitch 채널에서 가져오기"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Twitch에서 가져오기"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Twitch 채널의 TTS 설정을 이 채널로 복사합니다. 음성, 스타일, 음높이, 속도, 언어, 금지어, 발음, 채팅 읽기 옵션이 복사됩니다. OBS 링크, 무시된 사용자, 음소거된 보상, 응원 및 YouTube 설정은 포함되지 않습니다. Twitch 채널은 변경되지 않습니다. WildcatTTS는 Twitch에 본인 확인만 한 번 요청하며 Twitch 로그인 상태를 유지하지 않습니다."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "대시보드 설정 불러오는 중"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "데모 스트리머",
       "needBroadcaster": "스트리머 설정에 접근하려면 방송인 계정으로 로그인하세요.",
-      "needSignIn": "대시보드에 접근하려면 Twitch 계정으로 로그인하세요."
+      "needSignIn": "대시보드에 접근하려면 Twitch 계정으로 로그인하세요.",
+      "signInWithAltstream": "AltStream으로 로그인"
     },
     "bannedWords": {
       "addFailed": "금지어를 추가할 수 없습니다.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Channel Points TTS 보상을 삭제하시겠습니까?",
+      "confirmStop": "이 보상 사용을 중지할까요? 보상은 AltStream에 그대로 유지됩니다.",
       "deleteFailed": "삭제에 실패했습니다.",
       "deleted": "보상이 삭제되었습니다.",
       "deletedTestMode": "보상이 삭제되었습니다(테스트 모드).",
@@ -176,11 +197,21 @@
       "never": "없음",
       "noReward": "생성된 보상 없음",
       "noRewardTestMode": "생성된 보상 없음(테스트 모드)",
+      "pickReward": "먼저 보상을 선택하세요.",
       "rewardId": "보상 ID: {id}",
+      "rewardMissing": "보상 {id} (AltStream에서 찾을 수 없음)",
+      "rewardNone": "선택된 보상 없음",
+      "rewardOption": "{title} ({cost} 포인트)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "보상을 찾을 수 없습니다. AltStream에서 보상을 만든 후 목록을 새로고침하세요.",
+      "rewardsFailed": "AltStream 보상을 불러올 수 없습니다.",
+      "rewardsLoaded": "AltStream에서 찾은 보상: {count}개",
+      "rewardsLoading": "보상을 불러오는 중…",
       "saveFailed": "Channel Points 설정을 저장할 수 없습니다.",
       "saved": "Channel Points 설정이 저장되었습니다.",
       "savedTestMode": "Channel Points 설정이 저장되었습니다(테스트 모드).",
       "saving": "Channel Points 설정 저장 중…",
+      "stopped": "봇이 더 이상 이 보상을 읽지 않습니다.",
       "testCompleted": "테스트 완료 ({status}).",
       "testCompletedTestMode": "테스트 완료(테스트 모드).",
       "testFailed": "테스트에 실패했습니다.",
@@ -197,6 +228,20 @@
       "removeFailed": "무시 목록에서 사용자를 삭제할 수 없습니다.",
       "removeFailedReason": "{label}을(를) 삭제할 수 없음: {reason}",
       "removeLabel": "무시 목록에서 {label} 삭제 ({source, select, self {직접 제외함} other {내가 음소거함}})"
+    },
+    "import": {
+      "alreadyImported": "이 채널은 이전에 Twitch에서 설정을 가져온 적이 있습니다.",
+      "cancelled": "가져오기가 취소되었습니다. 변경된 사항이 없습니다.",
+      "confirmReplace": "이 채널에 이미 설정이 있습니다. 가져오기를 진행하면 {count}개의 설정이 덮어씌워집니다. 계속할까요?",
+      "confirmStart": "Twitch 채널의 TTS 설정을 이 채널로 복사할까요? Twitch 채널은 변경되지 않습니다.",
+      "demo": "테스트 모드에서는 가져오기를 사용할 수 없습니다.",
+      "failed": "가져오기가 완료되지 않았습니다. 다시 시도하세요.",
+      "invalid": "가져오기 링크가 만료되었습니다. 가져오기를 다시 시작하세요.",
+      "needsConfirmation": "이 채널에 자체 설정이 있습니다. 가져오기를 다시 시작하고 덮어쓰기를 확인하세요.",
+      "noSource": "Twitch 채널에 가져올 TTS 설정이 없습니다.",
+      "ok": "Twitch에서 가져온 설정: {count}개",
+      "startFailed": "가져오기를 시작할 수 없습니다. 다시 시도하세요.",
+      "starting": "Twitch 여는 중…"
     },
     "lookup": {
       "button": "음성 조회",
@@ -275,6 +320,7 @@
       "expandAcronyms": "채팅 약어 확장",
       "minimumBits": "최소 Bits",
       "profanityFilter": "비속어 필터",
+      "readBotMessages": "봇 메시지 읽기",
       "readCheerMessages": "응원 메시지 읽기",
       "readCommandMessages": "채팅 명령어 읽기",
       "readFullUrls": "전체 URL 읽기",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "채팅 약어 확장"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "게임 봇 등 다른 봇의 채팅 메시지를 소리 내어 읽습니다. WildcatTTS는 자신의 메시지는 절대 읽지 않습니다."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "봇 메시지 읽기"
+  },
   "readCheerMessages": {
     "readCheerMessages": "응원 메시지 읽기"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "전체 URL 읽기"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "AltStream 연결이 만료되었거나 폐기되었습니다. AltStream 설정에서 새 봇 토큰을 만든 후 다시 로그인하세요."
+  },
+  "reauthBtn": {
+    "signInAgain": "다시 로그인"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "보상 사용 알림"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS 모드</strong>",
     "ttsPermission": "<strong>TTS 권한</strong>",
     "ttsReplacesProfanityWithMilder": "TTS가 음성을 출력하기 전에 비속어를 순화된 단어로 대체합니다. 필터는 채널 언어와 시청자 언어를 사용합니다. 언어가 '자동'으로 설정되어 있으면 영어 목록을 사용합니다. 금지 단어가 포함된 전체 메시지는 계속 건너뜁니다.",
+    "ttsReward": "TTS 보상",
     "ttsSkipsMessagesThatContain": "TTS가 이 단어나 문구가 포함된 메시지를 건너뜁니다.",
     "turnOnOrTurnOff": "TTS 엔진 켜기 또는 끄기",
     "viewerPrompt": "시청자 입력 안내 문구",

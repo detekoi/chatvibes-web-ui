@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Nastavite, kako naj zvenijo vaša sporočila, ko jih bere WildcatTTS. Vaše nastavitve so globalne in veljajo za vse kanale.",
+    "thisPageIsForTwitch": "Ta stran je namenjena gledalcem platforme Twitch. Če gledate na platformi AltStream, za nastavitev svojega glasu uporabite ukaze za klepet <code>!tts</code> v klepetu kanala.",
     "viewerSettings": "Nastavitve za gledalce",
     "viewerTtsPreferences": "Nastavitve TTS za gledalce"
   },

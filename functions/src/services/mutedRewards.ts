@@ -4,11 +4,11 @@
  * The format is owned by the bot's src/lib/rewardMuteList.js and duplicated
  * here by hand, as ignoreEntries.ts is, because the repos share no package.
  *
- * Entries on the channel config's `mutedRewardIds` map are keyed by Twitch's
- * custom reward ID, which survives a rename, and hold:
+ * Entries on the channel config's `mutedRewardIds` map are keyed by the platform's
+ * reward ID (Twitch's custom reward ID, or the ID of an AltStream reward), which survives a rename, and hold:
  *
  *   title  Display text only; nothing matches on it, and it goes stale on rename.
- *   by     The acting account's key ("twitch:<id>"), or null.
+ *   by     The acting account's key ("<platform>:<id>", such as "twitch:4242"), or null.
  *   at     ISO 8601 string, display only.
  *
  * It is an exclusion list: every reward is announced unless it is here, so a
@@ -25,8 +25,12 @@ export interface MutedRewardEntry {
 /** What the map may hold: the record, or a bare title from a hand edit. */
 export type StoredMutedRewardValue = MutedRewardEntry | string | null | undefined;
 
-/** Twitch reward IDs are UUIDs; anything else is not something Twitch sent. */
-const REWARD_ID_PATTERN = /^[A-Za-z0-9-]{1,64}$/;
+/**
+ * Twitch reward IDs are UUIDs. An AltStream reward ID has not been seen, and may
+ * be a number or have an underscore, so the pattern allows both. It only keeps
+ * junk out of a map key: the bot compares the whole string.
+ */
+const REWARD_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** Twitch caps a reward title at 45 characters. */
 export const MUTED_REWARD_TITLE_MAX = 60;

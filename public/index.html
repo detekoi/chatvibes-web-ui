@@ -89,6 +89,27 @@
                             Set voice preferences</p>
                     </div>
 
+                    <div class="wc-action" id="altstream-action">
+                        <div data-i18n="altstreamAction.iRunAnAltstreamChannel" class="wc-rule"><span class="wc-rule-name">I run an AltStream channel</span></div>
+                        <ol class="wc-help" style="margin:0; padding-inline-start:1.4em;">
+                            <li data-i18n="altstreamAction.openTheSettingsOfYour">Open the settings of your channel on AltStream.</li>
+                            <li data-i18n="altstreamAction.createABotTokenName">Create a bot token. Name it WildcatBot.</li>
+                            <li data-i18n="altstreamAction.copyTheTokenAndPaste">Copy the token and paste it in the box below.</li>
+                        </ol>
+                        <form id="altstream-form" novalidate style="display:flex; flex-direction:column; gap:12px;">
+                            <label data-i18n="altstreamForm.altstreamBotToken" class="wc-code-label" for="altstream-token">AltStream bot token</label>
+                            <div style="display:flex; gap:8px;">
+                                <input id="altstream-token" class="wc-field" style="flex:1 1 auto;" type="password" name="altstream-token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="altstream-token-help altstream-status">
+                                <button type="button" id="altstream-token-toggle" class="wc-chipbtn" aria-controls="altstream-token" data-i18n-skip>Show</button>
+                            </div>
+                            <p data-i18n="altstreamTokenHelp.anyoneWhoHasThisToken" class="wc-help" id="altstream-token-help">Anyone who has this token can open your dashboard. Keep it private. You can revoke it in your AltStream settings at any time.</p>
+                            <button data-i18n="altstreamSubmit.signInWithAltstream" type="submit" id="altstream-submit" class="wc-btn">
+                                <i data-lucide="log-in" aria-hidden="true"></i>Sign in with AltStream
+                            </button>
+                            <p class="wc-help" id="altstream-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
                     <div class="wc-action">
                         <div data-i18n="mainContent.iAmAViewer" class="wc-rule"><span class="wc-rule-name">I am a viewer</span></div>
                         <button data-i18n="viewerPrefsBtn.setMyOwnVoice" type="button" id="viewerPrefsBtn" class="wc-btn wc-btn--ghost">

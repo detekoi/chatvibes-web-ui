@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "सेट करें कि WildcatTTS द्वारा पढ़े जाने पर आपके संदेश कैसे सुनाई दें। आपकी प्राथमिकताएं वैश्विक हैं और सभी चैनलों पर लागू होती हैं।",
+    "thisPageIsForTwitch": "यह पेज Twitch दर्शकों के लिए है। AltStream पर देखते समय, अपनी आवाज़ सेट करने के लिए चैनल की चैट में <code>!tts</code> चैट कमांड का उपयोग करें।",
     "viewerSettings": "दर्शक सेटिंग्स",
     "viewerTtsPreferences": "दर्शक TTS प्राथमिकताएं"
   },

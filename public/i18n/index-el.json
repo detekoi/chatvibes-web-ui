@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Αντίγραψε το token και επικόλλησέ το στο παρακάτω πλαίσιο.",
+    "createABotTokenName": "Δημιούργησε ένα bot token. Ονόμασέ το WildcatBot.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Διαχειρίζομαι ένα κανάλι AltStream</span>",
+    "openTheSettingsOfYour": "Άνοιξε τις ρυθμίσεις του καναλιού σου στο AltStream."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Bot token AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Σύνδεση με AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Όποιο άτομο έχει αυτό το token μπορεί να ανοίξει τον πίνακα ελέγχου σου. Κράτησέ το ιδιωτικό. Μπορείς να το ανακαλέσεις στις ρυθμίσεις σου στο AltStream ανά πάσα στιγμή."
+  },
   "kofiClose": {
     "closeSupportDialog": "Κλείσιμο παραθύρου υποστήριξης"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Διαχείριση bot μετατροπής κειμένου σε ομιλία WildcatTTS για κανάλια Twitch, streamer και θεατές."
   },
   "msg": {
+    "altstream": {
+      "failed": "Αδυναμία σύνδεσης. Προσπάθησε ξανά.",
+      "requestAccess": "Αίτημα πρόσβασης",
+      "signedIn": "Συνδέθηκες. Άνοιγμα του πίνακα ελέγχου σου…",
+      "signingIn": "Γίνεται σύνδεση…",
+      "tokenRequired": "Επικόλλησε πρώτα το bot token σου.",
+      "toggleToken": "Εμφάνιση token"
+    },
     "kofi": {
       "iframeTitle": "Υποστηρίξτε το parfaitfair στο Ko-fi"
     }

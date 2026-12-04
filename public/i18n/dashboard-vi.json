@@ -45,6 +45,12 @@
     "copy": "Sao chép",
     "copyBrowserSourceUrl": "Sao chép URL Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Chọn một phần thưởng bạn đã tạo trên AltStream. Bot sẽ đọc tin nhắn của mỗi lần đổi phần thưởng này. WildcatTTS không thể tạo hoặc thay đổi phần thưởng trên AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Làm mới danh sách"
+  },
   "cpDelete": {
     "disableDelete": "Tắt & Xóa"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Lưu"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Ngừng dùng phần thưởng này"
+  },
   "cpTest": {
     "testRedeem": "Thử đổi thưởng"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Tài liệu",
     "language": "Ngôn ngữ",
     "pitch": "Cao độ",
+    "platform": "Nền tảng",
     "quickLinks": "Liên kết nhanh",
     "service": "Dịch vụ",
     "signedInAs": "Đã đăng nhập với tên",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Thông báo sự kiện"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Nhập từ kênh Twitch của tôi"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Nhập từ Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Sao chép cài đặt TTS từ kênh Twitch của bạn sang kênh này. Bản sao bao gồm giọng đọc, phong cách, cao độ, tốc độ, ngôn ngữ, từ bị cấm, cách phát âm và các tùy chọn đọc chat. Không bao gồm liên kết OBS, người dùng bị bỏ qua, phần thưởng bị tắt tiếng hoặc cài đặt cho cheer và YouTube. Kênh Twitch của bạn sẽ không thay đổi. WildcatTTS chỉ hỏi Twitch danh tính của bạn một lần và không lưu thông tin đăng nhập Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Đang tải cài đặt bảng điều khiển"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Streamer demo",
       "needBroadcaster": "Đăng nhập bằng tài khoản phát sóng của bạn để truy cập cài đặt streamer.",
-      "needSignIn": "Đăng nhập bằng tài khoản Twitch của bạn để truy cập bảng điều khiển."
+      "needSignIn": "Đăng nhập bằng tài khoản Twitch của bạn để truy cập bảng điều khiển.",
+      "signInWithAltstream": "Đăng nhập bằng AltStream"
     },
     "bannedWords": {
       "addFailed": "Không thể thêm từ bị cấm.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Xóa phần thưởng Channel Points TTS?",
+      "confirmStop": "Ngừng dùng phần thưởng này? Phần thưởng vẫn giữ nguyên trên AltStream.",
       "deleteFailed": "Xóa thất bại.",
       "deleted": "Đã xóa phần thưởng.",
       "deletedTestMode": "Đã xóa phần thưởng (chế độ thử nghiệm).",
@@ -176,11 +197,21 @@
       "never": "chưa bao giờ",
       "noReward": "Chưa tạo phần thưởng",
       "noRewardTestMode": "Chưa tạo phần thưởng (chế độ thử nghiệm)",
+      "pickReward": "Hãy chọn một phần thưởng trước.",
       "rewardId": "ID phần thưởng: {id}",
+      "rewardMissing": "Phần thưởng {id} (không tìm thấy trên AltStream)",
+      "rewardNone": "Chưa chọn phần thưởng nào",
+      "rewardOption": "{title} ({cost} điểm)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Không tìm thấy phần thưởng nào. Hãy tạo một phần thưởng trên AltStream rồi làm mới danh sách.",
+      "rewardsFailed": "Không thể tải các phần thưởng AltStream của bạn.",
+      "rewardsLoaded": "Phần thưởng tìm thấy trên AltStream: {count}",
+      "rewardsLoading": "Đang tải phần thưởng của bạn…",
       "saveFailed": "Không thể lưu cài đặt Channel Points.",
       "saved": "Đã lưu cài đặt Channel Points.",
       "savedTestMode": "Đã lưu cài đặt Channel Points (chế độ thử nghiệm).",
       "saving": "Đang lưu cài đặt Channel Points…",
+      "stopped": "Bot không còn đọc phần thưởng này nữa.",
       "testCompleted": "Kiểm tra hoàn tất ({status}).",
       "testCompletedTestMode": "Kiểm tra hoàn tất (chế độ thử nghiệm).",
       "testFailed": "Kiểm tra thất bại.",
@@ -197,6 +228,20 @@
       "removeFailed": "Không thể xóa người dùng khỏi danh sách bỏ qua.",
       "removeFailedReason": "Không thể xóa {label}: {reason}",
       "removeLabel": "Xóa {label} khỏi danh sách bỏ qua ({source, select, self {tự chọn bỏ qua} other {bạn đã tắt tiếng}})"
+    },
+    "import": {
+      "alreadyImported": "Kênh này đã nhập cài đặt từ Twitch trước đây.",
+      "cancelled": "Quá trình nhập đã bị hủy. Không có gì thay đổi.",
+      "confirmReplace": "Kênh này đã có cài đặt. Quá trình nhập sẽ thay thế {count} mục cài đặt. Tiếp tục?",
+      "confirmStart": "Sao chép cài đặt TTS từ kênh Twitch của bạn sang kênh này? Kênh Twitch của bạn sẽ không thay đổi.",
+      "demo": "Tính năng nhập không khả dụng trong chế độ thử nghiệm.",
+      "failed": "Quá trình nhập chưa hoàn tất. Hãy thử lại.",
+      "invalid": "Liên kết nhập đã hết hạn. Hãy bắt đầu nhập lại.",
+      "needsConfirmation": "Kênh này đã có cài đặt riêng. Hãy bắt đầu nhập lại và xác nhận việc thay thế.",
+      "noSource": "Kênh Twitch của bạn không có cài đặt TTS nào để nhập.",
+      "ok": "Cài đặt đã nhập từ Twitch: {count}",
+      "startFailed": "Không thể bắt đầu nhập. Hãy thử lại.",
+      "starting": "Đang mở Twitch…"
     },
     "lookup": {
       "button": "Tra cứu giọng nói",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Mở rộng từ viết tắt trong chat",
       "minimumBits": "Số Bits tối thiểu",
       "profanityFilter": "Bộ lọc từ ngữ phản cảm",
+      "readBotMessages": "Đọc tin nhắn của bot",
       "readCheerMessages": "Đọc tin nhắn Cheer",
       "readCommandMessages": "Đọc lệnh chat",
       "readFullUrls": "Đọc toàn bộ URL",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Mở rộng từ viết tắt trong chat"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Đọc thành tiếng tin nhắn chat của các bot khác, chẳng hạn như bot trò chơi. WildcatTTS không bao giờ đọc tin nhắn của chính mình."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Đọc tin nhắn của bot"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Đọc tin nhắn Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Đọc toàn bộ URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Kết nối AltStream của bạn đã hết hạn hoặc bị thu hồi. Hãy tạo token bot mới trong cài đặt AltStream rồi đăng nhập lại."
+  },
+  "reauthBtn": {
+    "signInAgain": "Đăng nhập lại"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Thông báo đổi phần thưởng"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Chế độ TTS</strong>",
     "ttsPermission": "<strong>Quyền hạn TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS thay thế từ tục tĩu bằng từ nhẹ nhàng hơn trước khi đọc. Bộ lọc sử dụng ngôn ngữ của kênh và ngôn ngữ của người xem. Nếu ngôn ngữ được đặt thành Tự động, bộ lọc sẽ dùng danh sách tiếng Anh. Các từ bị cấm vẫn sẽ khiến toàn bộ tin nhắn bị bỏ qua.",
+    "ttsReward": "Phần thưởng TTS",
     "ttsSkipsMessagesThatContain": "TTS bỏ qua các tin nhắn chứa những từ hoặc cụm từ này.",
     "turnOnOrTurnOff": "Bật hoặc tắt công cụ chuyển văn bản thành giọng nói",
     "viewerPrompt": "Lời nhắc cho người xem",

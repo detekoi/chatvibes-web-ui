@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Kopier tokenet og lim det inn i feltet nedenfor.",
+    "createABotTokenName": "Opprett et bot-token. Kall det WildcatBot.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Jeg driver en AltStream-kanal</span>",
+    "openTheSettingsOfYour": "Åpne innstillingene for kanalen din på AltStream."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream-bot-token"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Logg inn med AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Alle som har dette tokenet kan åpne dashbordet ditt. Hold det privat. Du kan når som helst trekke det tilbake i AltStream-innstillingene."
+  },
   "kofiClose": {
     "closeSupportDialog": "Lukk støttedialog"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "WildcatTTS tekst-til-tale-botadministrasjon for Twitch-kanaler, streamere og seere."
   },
   "msg": {
+    "altstream": {
+      "failed": "Kan ikke logge deg inn. Prøv igjen.",
+      "requestAccess": "Be om tilgang",
+      "signedIn": "Logget inn. Åpner dashbordet ditt…",
+      "signingIn": "Logger inn…",
+      "tokenRequired": "Lim inn bot-tokenet ditt først.",
+      "toggleToken": "Vis token"
+    },
     "kofi": {
       "iframeTitle": "Støtt parfaitfair på Ko-fi"
     }

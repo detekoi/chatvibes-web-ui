@@ -45,6 +45,12 @@
     "copy": "Kopírovat",
     "copyBrowserSourceUrl": "Kopírovat URL pro Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Vyberte odměnu vytvořenou na AltStreamu. Bot přečte zprávu u každého uplatnění této odměny. WildcatTTS nemůže na AltStreamu odměny vytvářet ani měnit."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Obnovit seznam"
+  },
   "cpDelete": {
     "disableDelete": "Zakázat a smazat"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Uložit"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Přestat používat tuto odměnu"
+  },
   "cpTest": {
     "testRedeem": "Vyzkoušet uplatnění"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentace",
     "language": "Jazyk",
     "pitch": "Výška hlasu",
+    "platform": "Platforma",
     "quickLinks": "Rychlé odkazy",
     "service": "Služba",
     "signedInAs": "Přihlášen jako",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Oznamovat události"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importovat z mého Twitch kanálu"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importovat z Twitche"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Zkopírujte nastavení TTS ze svého Twitch kanálu do tohoto kanálu. Kopie zahrnuje hlas, styl, výšku hlasu, rychlost, jazyk, zakázaná slova, výslovnost a možnosti čtení chatu. Nezahrnuje odkaz pro OBS, ignorované uživatele, ztlumené odměny ani nastavení pro cheers a YouTube. Váš Twitch kanál se nijak nezmění. WildcatTTS se Twitche jednorázově zeptá, kdo jste. Přihlášení k Twitchi si neukládá."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Načítání nastavení ovládacího panelu"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo streamer",
       "needBroadcaster": "Pro přístup k nastavení streamera se přihlas svým účtem vysílajícího.",
-      "needSignIn": "Pro přístup k ovládacímu panelu se přihlas svým účtem Twitch."
+      "needSignIn": "Pro přístup k ovládacímu panelu se přihlas svým účtem Twitch.",
+      "signInWithAltstream": "Přihlásit se přes AltStream"
     },
     "bannedWords": {
       "addFailed": "Zakázané slovo nelze přidat.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Smazat odměnu Channel Points pro TTS?",
+      "confirmStop": "Přestat používat tuto odměnu? Odměna na AltStreamu zůstane.",
       "deleteFailed": "Smazání selhalo.",
       "deleted": "Odměna smazána.",
       "deletedTestMode": "Odměna smazána (testovací režim).",
@@ -176,11 +197,21 @@
       "never": "nikdy",
       "noReward": "Nebyla vytvořena žádná odměna",
       "noRewardTestMode": "Nebyla vytvořena žádná odměna (testovací režim)",
+      "pickReward": "Nejprve vyberte odměnu.",
       "rewardId": "ID odměny: {id}",
+      "rewardMissing": "Odměna {id} (nenalezena na AltStreamu)",
+      "rewardNone": "Není vybrána žádná odměna",
+      "rewardOption": "{title} ({cost} bodů)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Nebyly nalezeny žádné odměny. Vytvořte odměnu na AltStreamu a poté seznam obnovte.",
+      "rewardsFailed": "Nelze načíst vaše odměny z AltStreamu.",
+      "rewardsLoaded": "Nalezené odměny na AltStreamu: {count}",
+      "rewardsLoading": "Načítání vašich odměn…",
       "saveFailed": "Nastavení Channel Points nelze uložit.",
       "saved": "Nastavení Channel Points uloženo.",
       "savedTestMode": "Nastavení Channel Points uloženo (testovací režim).",
       "saving": "Ukládání nastavení Channel Points…",
+      "stopped": "Bot již tuto odměnu nečte.",
       "testCompleted": "Test dokončen ({status}).",
       "testCompletedTestMode": "Test dokončen (testovací režim).",
       "testFailed": "Test selhal.",
@@ -197,6 +228,20 @@
       "removeFailed": "Uživatele nelze odebrat ze seznamu ignorovaných.",
       "removeFailedReason": "Nelze odebrat {label}: {reason}",
       "removeLabel": "Odebrat uživatele {label} ze seznamu ignorovaných ({source, select, self {odhlásil se sám} other {ztlumeno tebou}})"
+    },
+    "import": {
+      "alreadyImported": "Tento kanál již dříve importoval nastavení z Twitche.",
+      "cancelled": "Import byl zrušen. Nic se nezměnilo.",
+      "confirmReplace": "Tento kanál již má nastavení. Import nahradí {count} z nich. Pokračovat?",
+      "confirmStart": "Zkopírovat nastavení TTS z vašeho Twitch kanálu do tohoto kanálu? Váš Twitch kanál se nezmění.",
+      "demo": "Import není v testovacím režimu dostupný.",
+      "failed": "Import se nedokončil. Zkuste to znovu.",
+      "invalid": "Platnost odkazu pro import vypršela. Spusťte import znovu.",
+      "needsConfirmation": "Tento kanál má vlastní nastavení. Spusťte import znovu a potvrďte jeho nahrazení.",
+      "noSource": "Váš Twitch kanál nemá žádné nastavení TTS k importu.",
+      "ok": "Importováno nastavení z Twitche: {count}",
+      "startFailed": "Import nelze spustit. Zkuste to znovu.",
+      "starting": "Otevírání Twitche…"
     },
     "lookup": {
       "button": "Vyhledat hlas",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Rozbalovat zkratky z chatu",
       "minimumBits": "Minimální počet Bits",
       "profanityFilter": "Filtr vulgarit",
+      "readBotMessages": "Číst zprávy botů",
       "readCheerMessages": "Předčítat zprávy z cheerů",
       "readCommandMessages": "Číst příkazy v chatu",
       "readFullUrls": "Číst celé URL",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Rozbalovat chatové zkratky"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Číst nahlas zprávy v chatu od jiných botů, například herního bota. WildcatTTS nikdy nečte své vlastní zprávy."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Číst zprávy botů"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Předčítat zprávy z cheerů"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Předčítat celé URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Platnost vašeho připojení k AltStreamu vypršela nebo byla odvolána. Vytvořte v nastavení AltStreamu nový token bota a poté se znovu přihlaste."
+  },
+  "reauthBtn": {
+    "signInAgain": "Přihlásit se znovu"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Oznamovat uplatnění odměn"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Režim TTS</strong>",
     "ttsPermission": "<strong>Oprávnění TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS před přečtením nahrazuje vulgarismy mírnějšími slovy. Filtr používá jazyk kanálu a jazyk diváka. Pokud je jazyk nastaven na Automaticky, filtr použije anglický seznam. Zprávy se zakázanými slovy se i nadále celé přeskočí.",
+    "ttsReward": "Odměna TTS",
     "ttsSkipsMessagesThatContain": "TTS přeskočí zprávy, které obsahují tato slova nebo fráze.",
     "turnOnOrTurnOff": "Zapnout nebo vypnout modul převodu textu na řeč",
     "viewerPrompt": "Výzva pro diváky",

@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "انسخ الرمز وألصقه في المربع أدناه.",
+    "createABotTokenName": "أنشئ رمز بوت. سمِّه WildcatBot.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">أدير قناة على AltStream</span>",
+    "openTheSettingsOfYour": "افتح إعدادات قناتك على AltStream."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "رمز بوت AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>تسجيل الدخول عبر AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "يمكن لأي شخص يملك هذا الرمز فتح لوحة التحكم الخاصة بك. حافظ على سرّيته. يمكنك إبطاله من إعدادات AltStream في أي وقت."
+  },
   "kofiClose": {
     "closeSupportDialog": "إغلاق نافذة الدعم"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "إدارة بوت WildcatTTS لتحويل النص إلى كلام لقنوات Twitch، وصناع البث، والمشاهدين."
   },
   "msg": {
+    "altstream": {
+      "failed": "تعذّر تسجيل الدخول. أعد المحاولة.",
+      "requestAccess": "طلب الوصول",
+      "signedIn": "تم تسجيل الدخول. جارٍ فتح لوحة التحكم…",
+      "signingIn": "جارٍ تسجيل الدخول…",
+      "tokenRequired": "ألصق رمز البوت أولًا.",
+      "toggleToken": "إظهار الرمز"
+    },
     "kofi": {
       "iframeTitle": "ادعم parfaitfair على Ko-fi"
     }

@@ -1,5 +1,5 @@
 import { getApiBaseUrl, fetchWithAuth } from '../common/api.js';
-import { logout, getStoredSessionToken, decodeJwtPayload } from '../common/auth.js';
+import { logout, getStoredSessionToken, decodeJwtPayload, clearStoredPlatform } from '../common/auth.js';
 import { setProgress } from '../common/ui.js';
 import { apiErrorMessage, displayError, initI18n, t } from '../common/i18n.js';
 import {
@@ -244,6 +244,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const payload = decodeJwtPayload<JWTPayload>(sessionTokenParam);
                     if (payload) {
                         localStorage.setItem('twitch_user_login', payload.userLogin);
+                        clearStoredPlatform();
                         userDisplayName = payload.displayName || payload.userLogin;
                     }
                     state.isAuthenticated = true;
@@ -303,6 +304,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const payload = decodeJwtPayload<JWTPayload>(data.session_token);
                 if (payload) {
                     localStorage.setItem('twitch_user_login', payload.userLogin);
+                    clearStoredPlatform();
                     userDisplayName = payload.displayName || payload.userLogin;
                 }
 

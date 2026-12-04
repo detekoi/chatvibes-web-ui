@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Tùy chỉnh cách phát âm tin nhắn của bạn khi WildcatTTS đọc. Tùy chọn của bạn được áp dụng cho tất cả các kênh.",
+    "thisPageIsForTwitch": "Trang này dành cho người xem Twitch. Nếu bạn xem trên AltStream, hãy dùng các lệnh chat <code>!tts</code> trong khung chat của kênh để thiết lập giọng đọc của bạn.",
     "viewerSettings": "Cài đặt người xem",
     "viewerTtsPreferences": "Tùy chọn TTS của người xem"
   },

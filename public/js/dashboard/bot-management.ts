@@ -181,7 +181,10 @@ export function initBotManagement(
         if (data.success) updateBotStatusUI(false);
       } catch (error) {
         console.error('Error deactivating TTS Service:', error);
-        showToast(t('msg.bot.deactivateFailed'), 'error');
+        // The API says why it could not stop the service, for example when the
+        // AltStream connection did not answer. Show that instead of a generic line.
+        const body = error instanceof ApiError ? error.body : {};
+        showToast(body.details || apiErrorMessage(body, 'msg.bot.deactivateFailed'), 'error');
       }
     });
   }

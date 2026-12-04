@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Tetapkan bunyi mesej anda apabila WildcatTTS membacanya. Keutamaan anda adalah global dan terpakai untuk semua saluran.",
+    "thisPageIsForTwitch": "Halaman ini untuk penonton Twitch. Jika anda menonton di AltStream, gunakan arahan sembang <code>!tts</code> dalam sembang saluran untuk menetapkan suara anda.",
     "viewerSettings": "Tetapan penonton",
     "viewerTtsPreferences": "Keutamaan TTS penonton"
   },

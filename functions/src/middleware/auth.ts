@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { logger } from "../logger";
 import { secrets } from "../config";
 import type { Request, Response, NextFunction } from "express";
+import { PLATFORM_TWITCH, platformFromClaim, platformOf, stripPlatform, withPlatform, type SessionPlatform } from "../services/platform";
 
 // Define the JWT payload structure
 interface JwtPayload {
@@ -13,14 +14,28 @@ interface JwtPayload {
   userLogin: string;
   displayName: string;
   scope?: string;
+  /**
+   * The platform the session belongs to. Absent means Twitch, so a token issued
+   * before this claim existed keeps working. The bot verifies the same token
+   * (shared JWT_SECRET_KEY), so the claim name is fixed.
+   */
+  platform?: string;
 }
 
 // Define authenticated user structure
 interface AuthenticatedUser {
+  /** Bare Twitch id, or "as:<id>" for AltStream. This is also the channel doc key and the viewer id. */
   userId: string;
+  /** The bare login on every platform. */
   userLogin: string;
   displayName: string;
   scope?: string;
+  /**
+   * Always set for a user that verifySessionToken returns. It is optional in
+   * the type only so that a hand-built user (as in tests) may leave it out,
+   * which means Twitch. Read it with userPlatform().
+   */
+  platform?: SessionPlatform;
 }
 
 // Extend Express Request to include authenticated user
@@ -54,12 +69,52 @@ export function verifySessionToken(token: string): AuthenticatedUser {
     audience: ["wildcat-tts-api", "chatvibes-api"],
     issuer: ["wildcat-tts-auth", "chatvibes-auth"],
   }) as JwtPayload;
+  const platform = platformFromClaim(decoded.platform);
+  // A claim that names no known session platform is not one this code can
+  // honor. Falling back to Twitch would read an AltStream-shaped identity as a
+  // Twitch one, so the token is refused.
+  if (!platform) throw new Error("Unknown platform claim");
   return {
     userId: decoded.userId,
     userLogin: decoded.userLogin,
     displayName: decoded.displayName,
     scope: decoded.scope,
+    platform,
   };
+}
+
+/**
+ * The platform of a session user. A user without one is Twitch.
+ * @param user - The authenticated user
+ * @return The session platform
+ */
+export function userPlatform(user: Pick<AuthenticatedUser, "platform">): SessionPlatform {
+  return user.platform ?? PLATFORM_TWITCH;
+}
+
+/**
+ * The channel name a session user owns, in the form used in URLs and in
+ * `?channel=`: the bare login on Twitch, "as:<login>" on AltStream.
+ * @param user - The authenticated user
+ * @return The channel name
+ */
+export function userChannelName(user: Pick<AuthenticatedUser, "platform" | "userLogin">): string {
+  return withPlatform(userPlatform(user), user.userLogin);
+}
+
+/**
+ * Whether a session user owns the channel that a URL names. Both the platform
+ * and the login must match, so a Twitch account named "foo" cannot reach
+ * "as:foo", and an AltStream account named "foo" cannot reach "foo".
+ * @param user - The authenticated user
+ * @param channelName - The :channelName parameter: a bare login or "as:<login>"
+ * @return True when the user owns it
+ */
+export function ownsChannelName(user: Pick<AuthenticatedUser, "platform" | "userLogin">, channelName: string): boolean {
+  if (!channelName) return false;
+  const requested = channelName.toLowerCase();
+  return platformOf(requested) === userPlatform(user) &&
+    stripPlatform(requested) === user.userLogin.toLowerCase();
 }
 
 /**
@@ -96,7 +151,7 @@ const authenticateApiRequest = (req: Request, res: Response, next: NextFunction)
 
   try {
     req.user = verifySessionToken(token);
-    log.info({ userLogin: req.user.userLogin }, "User authenticated successfully");
+    log.info({ userLogin: req.user.userLogin, platform: req.user.platform }, "User authenticated successfully");
     next();
   } catch (error) {
     const err = error as Error;
@@ -125,7 +180,7 @@ const authorizeChannelAccess = (req: Request, res: Response, next: NextFunction)
     return;
   }
   const channelName = req.params.channelName;
-  if (!channelName || req.user.userLogin.toLowerCase() !== channelName.toLowerCase()) {
+  if (!channelName || !ownsChannelName(req.user, channelName)) {
     res.status(403).json({ error: "Unauthorized access to channel settings" });
     return;
   }

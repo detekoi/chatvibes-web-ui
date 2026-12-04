@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "توکن را کپی و در کادر زیر جای‌گذاری کنید.",
+    "createABotTokenName": "یک توکن ربات بسازید. نام آن را WildcatBot بگذارید.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">من یک کانال AltStream دارم</span>",
+    "openTheSettingsOfYour": "تنظیمات کانال خود را در AltStream باز کنید."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "توکن ربات AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>ورود با AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "هر کسی که این توکن را داشته باشد می‌تواند داشبورد شما را باز کند. آن را محرمانه نگه دارید. هر زمان که بخواهید می‌توانید در تنظیمات AltStream آن را لغو کنید."
+  },
   "kofiClose": {
     "closeSupportDialog": "بستن پنجره حمایت"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "مدیریت ربات تبدیل متن به گفتار WildcatTTS برای کانال‌های Twitch، استریمرها و بینندگان."
   },
   "msg": {
+    "altstream": {
+      "failed": "ورود شما انجام نشد. دوباره تلاش کنید.",
+      "requestAccess": "درخواست دسترسی",
+      "signedIn": "وارد شدید. در حال باز کردن داشبورد شما…",
+      "signingIn": "در حال ورود…",
+      "tokenRequired": "ابتدا توکن ربات خود را جای‌گذاری کنید.",
+      "toggleToken": "نمایش توکن"
+    },
     "kofi": {
       "iframeTitle": "حمایت از parfaitfair در Ko-fi"
     }

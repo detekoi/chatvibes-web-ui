@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Másold ki a tokent, és illeszd be az alábbi mezőbe.",
+    "createABotTokenName": "Hozz létre egy bot tokent. Legyen a neve WildcatBot.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">AltStream-csatornát vezetek</span>",
+    "openTheSettingsOfYour": "Nyisd meg a csatornád beállításait az AltStreamen."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream bot token"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Bejelentkezés AltStreammel"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Bárki, aki rendelkezik ezzel a tokennel, megnyithatja az irányítópultodat. Tartsd titokban. Bármikor visszavonhatod az AltStream-beállításaidban."
+  },
   "kofiClose": {
     "closeSupportDialog": "Támogatási ablak bezárása"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "WildcatTTS szövegfelolvasó bot kezelése Twitch-csatornákhoz, streamereknek és nézőknek."
   },
   "msg": {
+    "altstream": {
+      "failed": "Nem sikerült a bejelentkezés. Próbáld újra.",
+      "requestAccess": "Hozzáférés kérése",
+      "signedIn": "Bejelentkezve. Az irányítópult megnyitása…",
+      "signingIn": "Bejelentkezés…",
+      "tokenRequired": "Először illeszd be a bot tokent.",
+      "toggleToken": "Token megjelenítése"
+    },
     "kofi": {
       "iframeTitle": "parfaitfair támogatása a Ko-fi-n"
     }

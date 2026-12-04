@@ -45,6 +45,12 @@
     "copy": "Αντιγραφή",
     "copyBrowserSourceUrl": "Αντιγραφή URL Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Επίλεξε μια ανταμοιβή που έφτιαξες στο AltStream. Το bot διαβάζει το μήνυμα κάθε εξαργύρωσης αυτής της ανταμοιβής. Το WildcatTTS δεν μπορεί να δημιουργεί ή να αλλάζει ανταμοιβές στο AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Ανανέωση λίστας"
+  },
   "cpDelete": {
     "disableDelete": "Απενεργοποίηση & Διαγραφή"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Αποθήκευση"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Διακοπή χρήσης αυτής της ανταμοιβής"
+  },
   "cpTest": {
     "testRedeem": "Δοκιμή εξαργύρωσης"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Τεκμηρίωση",
     "language": "Γλώσσα",
     "pitch": "Τόνος",
+    "platform": "Πλατφόρμα",
     "quickLinks": "Γρήγοροι σύνδεσμοι",
     "service": "Υπηρεσία",
     "signedInAs": "Σύνδεση ως",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Ανακοίνωση συμβάντων"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Εισαγωγή από το κανάλι μου στο Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Εισαγωγή από το Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Αντίγραψε τις ρυθμίσεις TTS του καναλιού σου στο Twitch σε αυτό το κανάλι. Η αντιγραφή περιλαμβάνει φωνή, στυλ, τόνο, ταχύτητα, γλώσσα, απαγορευμένες λέξεις, προφορές και επιλογές ανάγνωσης chat. Δεν περιλαμβάνει τον σύνδεσμο OBS, τους αγνοημένους χρήστες, τις ανταμοιβές σε σίγαση ή τις ρυθμίσεις για cheers και YouTube. Το κανάλι σου στο Twitch δεν αλλάζει. Το WildcatTTS επαληθεύει την ταυτότητά σου μέσω Twitch μία φορά. Δεν διατηρεί τη σύνδεση στο Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Φόρτωση ρυθμίσεων πίνακα ελέγχου"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Streamer",
       "needBroadcaster": "Συνδεθείτε με τον λογαριασμό broadcaster σας για πρόσβαση στις ρυθμίσεις streamer.",
-      "needSignIn": "Συνδεθείτε με τον λογαριασμό σας στο Twitch για πρόσβαση στον πίνακα ελέγχου."
+      "needSignIn": "Συνδεθείτε με τον λογαριασμό σας στο Twitch για πρόσβαση στον πίνακα ελέγχου.",
+      "signInWithAltstream": "Σύνδεση με AltStream"
     },
     "bannedWords": {
       "addFailed": "Αδυναμία προσθήκης απαγορευμένης λέξης.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Διαγραφή της ανταμοιβής TTS Channel Points;",
+      "confirmStop": "Να σταματήσει η χρήση αυτής της ανταμοιβής; Η ανταμοιβή παραμένει στο AltStream.",
       "deleteFailed": "Η διαγραφή απέτυχε.",
       "deleted": "Η ανταμοιβή διαγράφηκε.",
       "deletedTestMode": "Η ανταμοιβή διαγράφηκε (λειτουργία δοκιμής).",
@@ -176,11 +197,21 @@
       "never": "ποτέ",
       "noReward": "Δεν έχει δημιουργηθεί ανταμοιβή",
       "noRewardTestMode": "Δεν έχει δημιουργηθεί ανταμοιβή (λειτουργία δοκιμής)",
+      "pickReward": "Επίλεξε πρώτα μια ανταμοιβή.",
       "rewardId": "ID ανταμοιβής: {id}",
+      "rewardMissing": "Ανταμοιβή {id} (δεν βρέθηκε στο AltStream)",
+      "rewardNone": "Δεν έχει επιλεγεί ανταμοιβή",
+      "rewardOption": "{title} ({cost} πόντοι)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Δεν βρέθηκαν ανταμοιβές. Δημιούργησε μια ανταμοιβή στο AltStream και μετά ανανέωσε τη λίστα.",
+      "rewardsFailed": "Δεν είναι δυνατή η φόρτωση των ανταμοιβών σου από το AltStream.",
+      "rewardsLoaded": "Ανταμοιβές που βρέθηκαν στο AltStream: {count}",
+      "rewardsLoading": "Φόρτωση των ανταμοιβών σου…",
       "saveFailed": "Αδυναμία αποθήκευσης ρυθμίσεων Channel Points.",
       "saved": "Οι ρυθμίσεις Channel Points αποθηκεύτηκαν.",
       "savedTestMode": "Οι ρυθμίσεις Channel Points αποθηκεύτηκαν (λειτουργία δοκιμής).",
       "saving": "Αποθήκευση ρυθμίσεων Channel Points…",
+      "stopped": "Το bot δεν διαβάζει πλέον αυτή την ανταμοιβή.",
       "testCompleted": "Η δοκιμή ολοκληρώθηκε ({status}).",
       "testCompletedTestMode": "Η δοκιμή ολοκληρώθηκε (λειτουργία δοκιμής).",
       "testFailed": "Η δοκιμή απέτυχε.",
@@ -197,6 +228,20 @@
       "removeFailed": "Αδυναμία αφαίρεσης χρήστη από τη λίστα αγνόησης.",
       "removeFailedReason": "Αδυναμία αφαίρεσης {label}: {reason}",
       "removeLabel": "Αφαίρεση {label} από τη λίστα αγνόησης ({source, select, self {εξαιρέθηκε οικειοθελώς} other {σε σίγαση από εσάς}})"
+    },
+    "import": {
+      "alreadyImported": "Αυτό το κανάλι έχει ήδη εισαγάγει ρυθμίσεις από το Twitch στο παρελθόν.",
+      "cancelled": "Η εισαγωγή ακυρώθηκε. Δεν άλλαξε τίποτα.",
+      "confirmReplace": "Αυτό το κανάλι έχει ήδη ρυθμίσεις. Η εισαγωγή αντικαθιστά {count} από αυτές. Συνέχεια;",
+      "confirmStart": "Να αντιγραφούν οι ρυθμίσεις TTS του καναλιού σου στο Twitch σε αυτό το κανάλι; Το κανάλι σου στο Twitch δεν αλλάζει.",
+      "demo": "Η εισαγωγή δεν είναι διαθέσιμη σε δοκιμαστική λειτουργία.",
+      "failed": "Η εισαγωγή δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
+      "invalid": "Ο σύνδεσμος εισαγωγής έληξε. Ξεκίνησε ξανά την εισαγωγή.",
+      "needsConfirmation": "Αυτό το κανάλι έχει δικές του ρυθμίσεις. Ξεκίνησε ξανά την εισαγωγή και επιβεβαίωσε την αντικατάσταση.",
+      "noSource": "Το κανάλι σου στο Twitch δεν έχει ρυθμίσεις TTS για εισαγωγή.",
+      "ok": "Ρυθμίσεις που εισήχθησαν από το Twitch: {count}",
+      "startFailed": "Δεν είναι δυνατή η έναρξη της εισαγωγής. Δοκίμασε ξανά.",
+      "starting": "Άνοιγμα Twitch…"
     },
     "lookup": {
       "button": "Αναζήτηση φωνής",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Ανάπτυξη ακρωνυμίων chat",
       "minimumBits": "Ελάχιστα bits",
       "profanityFilter": "Φίλτρο βωμολοχιών",
+      "readBotMessages": "Ανάγνωση μηνυμάτων bot",
       "readCheerMessages": "Ανάγνωση μηνυμάτων Cheer",
       "readCommandMessages": "Ανάγνωση εντολών συνομιλίας",
       "readFullUrls": "Ανάγνωση πλήρων URL",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Ανάπτυξη ακρωνυμίων συνομιλίας"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Εκφώνηση των μηνυμάτων chat άλλων bot, όπως ενός bot παιχνιδιού. Το WildcatTTS δεν διαβάζει ποτέ τα δικά του μηνύματα."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Ανάγνωση μηνυμάτων bot"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Ανάγνωση μηνυμάτων Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Ανάγνωση πλήρων URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Η σύνδεσή σου με το AltStream έληξε ή ανακλήθηκε. Δημιούργησε ένα νέο bot token στις ρυθμίσεις σου στο AltStream και μετά συνδέσου ξανά."
+  },
+  "reauthBtn": {
+    "signInAgain": "Σύνδεση ξανά"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Ανακοίνωση εξαργυρώσεων ανταμοιβών"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Λειτουργία TTS</strong>",
     "ttsPermission": "<strong>Άδεια TTS</strong>",
     "ttsReplacesProfanityWithMilder": "Το TTS αντικαθιστά τις βωμολοχίες με ηπιότερες λέξεις πριν από την εκφώνηση. Το φίλτρο χρησιμοποιεί τη γλώσσα του καναλιού και του θεατή. Αν η γλώσσα οριστεί σε Αυτόματη, χρησιμοποιείται η αγγλική λίστα. Οι απαγορευμένες λέξεις εξακολουθούν να παραλείπουν ολόκληρο το μήνυμα.",
+    "ttsReward": "Ανταμοιβή TTS",
     "ttsSkipsMessagesThatContain": "Το TTS παραλείπει μηνύματα που περιέχουν αυτές τις λέξεις ή φράσεις.",
     "turnOnOrTurnOff": "Ενεργοποίηση ή απενεργοποίηση της μηχανής text-to-speech",
     "viewerPrompt": "Προτροπή θεατή",

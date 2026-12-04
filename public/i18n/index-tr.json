@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Token'ı kopyalayın ve aşağıdaki kutuya yapıştırın.",
+    "createABotTokenName": "Bir bot token'ı oluşturun. Adını WildcatBot koyun.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Bir AltStream kanalı yönetiyorum</span>",
+    "openTheSettingsOfYour": "AltStream'deki kanalınızın ayarlarını açın."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream bot token'ı"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>AltStream ile giriş yap"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Bu token'a sahip olan herkes kontrol panelinizi açabilir. Gizli tutun. İstediğiniz zaman AltStream ayarlarınızdan iptal edebilirsiniz."
+  },
   "kofiClose": {
     "closeSupportDialog": "Destek penceresini kapat"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Twitch kanalları, yayıncılar ve izleyiciler için WildcatTTS metin okuma botu yönetimi."
   },
   "msg": {
+    "altstream": {
+      "failed": "Giriş yapılamıyor. Tekrar deneyin.",
+      "requestAccess": "Erişim iste",
+      "signedIn": "Giriş yapıldı. Kontrol paneliniz açılıyor…",
+      "signingIn": "Giriş yapılıyor…",
+      "tokenRequired": "Önce bot token'ınızı yapıştırın.",
+      "toggleToken": "Token'ı göster"
+    },
     "kofi": {
       "iframeTitle": "parfaitfair'e Ko-fi'de destek olun"
     }

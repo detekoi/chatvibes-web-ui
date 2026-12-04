@@ -10,6 +10,7 @@
  * the pages that do need it.
  */
 
+import { clearStoredPlatform } from './common/auth.js';
 import { apiErrorMessage, initI18n, t } from './common/i18n.js';
 
 declare global {
@@ -113,6 +114,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     localStorage.setItem('twitch_user_login', userLogin);
     localStorage.setItem('twitch_user_id', userId);
+    // This page only completes a Twitch sign-in. A platform left by an earlier
+    // AltStream session would make the dashboard build AltStream channel names.
+    clearStoredPlatform();
 
     if (exchangeCode) {
       // A code is single-use, so a failure here cannot be retried by reloading —

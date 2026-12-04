@@ -5,7 +5,12 @@
 import express, { Request, Response, Router } from "express";
 import { db, COLLECTIONS } from "../services/firestore";
 import { getValidTwitchTokenForUser } from "../services/twitch";
-import { authenticateApiRequest, assertAuthenticated } from "../middleware/auth";
+import { checkChannelCredential } from "../services/credentials";
+import { PLATFORM_TWITCH, platformCapabilities } from "../services/platform";
+import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { signImportTicket } from "../auth/twitchImport";
+import { changedImportFields } from "../services/twitchImport";
+import { apiError, platformUnsupported } from "./utils";
 import { secrets } from "../config";
 import { logger } from "../logger";
 
@@ -20,14 +25,20 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
   try {
     assertAuthenticated(req);
 
+    // What the session's platform can do. The dashboard reads this to decide
+    // which cards to show, so it never tests for a platform by name.
+    const platform = userPlatform(req.user);
+    const platformInfo = { platform, capabilities: platformCapabilities(platform) };
+
     const userDocRef = db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(req.user.userId);
     const userDoc = await userDocRef.get();
 
     if (!userDoc.exists) {
-      log.warn({ userLogin: req.user.userLogin }, "User not found in managed channels");
+      log.warn({ userLogin: req.user.userLogin, platform }, "User not found in managed channels");
       res.json({
         success: true,
         user: req.user,
+        ...platformInfo,
         twitchTokenStatus: "not_found",
         needsTwitchReAuth: true,
       });
@@ -37,6 +48,24 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
     const userData = userDoc.data();
     if (!userData) {
       res.status(500).json({ success: false, error: "User data not found" });
+      return;
+    }
+
+    // Another platform has no Twitch token. Its own credential is reported
+    // under `credentialStatus`, and the Twitch fields say "not applicable"
+    // rather than claim a Twitch token is valid.
+    if (platform !== PLATFORM_TWITCH) {
+      const credential = await checkChannelCredential(platform, req.user.userId, secrets);
+      log.info({ userLogin: req.user.userLogin, platform, credential: credential.ok ? "valid" : credential.reason }, "User auth status");
+      res.json({
+        success: true,
+        user: req.user,
+        ...platformInfo,
+        credentialStatus: credential.ok ? "valid" : credential.reason,
+        importedFromTwitch: Boolean(userData.importedFromTwitch),
+        twitchTokenStatus: "not_applicable",
+        needsTwitchReAuth: false,
+      });
       return;
     }
 
@@ -58,6 +87,7 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
     res.json({
       success: true,
       user: req.user,
+      ...platformInfo,
       twitchTokenStatus: twitchTokenStatus,
       needsTwitchReAuth: needsTwitchReAuth || false,
     });
@@ -79,8 +109,15 @@ router.post("/refresh", authenticateApiRequest, async (req: Request, res: Respon
   try {
     assertAuthenticated(req);
 
-    // This will automatically refresh the token if needed
-    await getValidTwitchTokenForUser(req.user.userLogin, secrets);
+    const platform = userPlatform(req.user);
+    if (platform !== PLATFORM_TWITCH) {
+      // No token to refresh yet: report whether the platform's credential is present.
+      const credential = await checkChannelCredential(platform, req.user.userId, secrets);
+      if (!credential.ok) throw new Error(`${credential.message} Please re-authenticate.`);
+    } else {
+      // This will automatically refresh the token if needed
+      await getValidTwitchTokenForUser(req.user.userLogin, secrets);
+    }
 
     log.info("Token refresh successful");
     res.json({
@@ -95,6 +132,42 @@ router.post("/refresh", authenticateApiRequest, async (req: Request, res: Respon
       error: err.message,
       needsReauth: err.message.includes("re-authenticate"),
     });
+  }
+});
+
+// Route: /api/auth/twitch-import/start
+// An AltStream session asks to copy its owner's Twitch TTS setup. The answer is
+// the URL that starts the Twitch login (see auth/twitchImport.ts). When the
+// channel already has settings of its own, or has imported before, the body
+// must say `overwrite: true` after the streamer confirmed; otherwise 409.
+router.post("/twitch-import/start", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+  assertAuthenticated(req);
+  const platform = userPlatform(req.user);
+  if (platform === PLATFORM_TWITCH) {
+    platformUnsupported(res, platform, "twitch_import");
+    return;
+  }
+
+  const overwrite = req.body?.overwrite === true;
+  try {
+    const [config, managed] = await Promise.all([
+      db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId).get(),
+      db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(req.user.userId).get(),
+    ]);
+    const fields = changedImportFields((config.exists ? config.data() : {}) ?? {});
+    const alreadyImported = Boolean(managed.data()?.importedFromTwitch);
+    if ((fields.length > 0 || alreadyImported) && !overwrite) {
+      apiError(res, 409, "import_needs_confirmation",
+        "Your channel already has settings. Importing will replace them.",
+        { count: fields.length, alreadyImported }, { needsConfirmation: true });
+      return;
+    }
+
+    const ticket = signImportTicket(req.user.userId, overwrite);
+    res.json({ success: true, url: `/auth/twitch?intent=import&ticket=${encodeURIComponent(ticket)}` });
+  } catch (error) {
+    logger.error({ error: (error as Error).message }, "Could not start the Twitch import");
+    apiError(res, 500, "import_start_failed", "Could not start the import. Please try again.");
   }
 });
 

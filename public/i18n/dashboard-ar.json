@@ -45,6 +45,12 @@
     "copy": "نسخ",
     "copyBrowserSourceUrl": "نسخ URL لـ Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "اختر مكافأة أنشأتها على AltStream. يقرأ البوت رسالة كل استرداد لهذه المكافأة. لا يمكن لـ WildcatTTS إنشاء المكافآت أو تعديلها على AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "تحديث القائمة"
+  },
   "cpDelete": {
     "disableDelete": "تعطيل وحذف"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "حفظ"
   },
+  "cpStop": {
+    "stopUsingThisReward": "إيقاف استخدام هذه المكافأة"
+  },
   "cpTest": {
     "testRedeem": "اختبار الاسترداد"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>التوثيق",
     "language": "اللغة",
     "pitch": "طبقة الصوت",
+    "platform": "المنصة",
     "quickLinks": "روابط سريعة",
     "service": "الخدمة",
     "signedInAs": "تم تسجيل الدخول باسم",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "الإعلان عن الأحداث"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "استيراد من قناتي على Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "استيراد من Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "انسخ إعدادات TTS الخاصة بقناتك على Twitch إلى هذه القناة. يشمل النسخ الصوت، والأسلوب، ونبرة الصوت، والسرعة، واللغة، والكلمات المحظورة، والنطق، وخيارات قراءة الدردشة. ولا يشمل رابط OBS، أو المستخدمين المتجاهَلين، أو المكافآت المكتومة، أو إعدادات التشجيع وYouTube. لن تتغير قناتك على Twitch. يطلب WildcatTTS من Twitch التحقق من هويتك لمرة واحدة فقط، ولا يحتفظ بتسجيل الدخول إلى Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "جارٍ تحميل إعدادات لوحة التحكم"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "ستريمر تجريبي",
       "needBroadcaster": "سجّل الدخول بحساب البث الخاص بك للوصول إلى إعدادات صانع المحتوى.",
-      "needSignIn": "سجّل الدخول بحساب Twitch للوصول إلى لوحة التحكم."
+      "needSignIn": "سجّل الدخول بحساب Twitch للوصول إلى لوحة التحكم.",
+      "signInWithAltstream": "تسجيل الدخول عبر AltStream"
     },
     "bannedWords": {
       "addFailed": "تعذر إضافة الكلمة المحظورة.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "هل تريد حذف مكافأة TTS لـ Channel Points؟",
+      "confirmStop": "هل تريد إيقاف استخدام هذه المكافأة؟ ستبقى المكافأة على AltStream.",
       "deleteFailed": "فشل الحذف.",
       "deleted": "تم حذف المكافأة.",
       "deletedTestMode": "تم حذف المكافأة (وضع الاختبار).",
@@ -176,11 +197,21 @@
       "never": "أبداً",
       "noReward": "لم يتم إنشاء أي مكافأة",
       "noRewardTestMode": "لم يتم إنشاء أي مكافأة (وضع الاختبار)",
+      "pickReward": "اختر مكافأة أولاً.",
       "rewardId": "معرّف المكافأة: {id}",
+      "rewardMissing": "المكافأة {id} (غير موجودة على AltStream)",
+      "rewardNone": "لم يتم تحديد أي مكافأة",
+      "rewardOption": "{title} ({cost} نقطة)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "لم يتم العثور على مكافآت. أنشئ مكافأة على AltStream ثم حدّث القائمة.",
+      "rewardsFailed": "تعذر تحميل مكافآت AltStream الخاصة بك.",
+      "rewardsLoaded": "المكافآت الموجودة على AltStream: {count}",
+      "rewardsLoading": "جارٍ تحميل مكافآتك…",
       "saveFailed": "تعذر حفظ إعدادات Channel Points.",
       "saved": "تم حفظ إعدادات Channel Points.",
       "savedTestMode": "تم حفظ إعدادات Channel Points (وضع الاختبار).",
       "saving": "جارٍ حفظ إعدادات Channel Points…",
+      "stopped": "لم يعد البوت يقرأ هذه المكافأة.",
       "testCompleted": "اكتمل الاختبار ({status}).",
       "testCompletedTestMode": "اكتمل الاختبار (وضع الاختبار).",
       "testFailed": "فشل الاختبار.",
@@ -197,6 +228,20 @@
       "removeFailed": "تعذرت إزالة المستخدم من قائمة التجاهل.",
       "removeFailedReason": "تعذرت إزالة {label}: {reason}",
       "removeLabel": "إزالة {label} من قائمة التجاهل ({source, select, self {استبعد نفسه} other {مكتوم بواسطتك}})"
+    },
+    "import": {
+      "alreadyImported": "سبق أن استوردت هذه القناة الإعدادات من Twitch.",
+      "cancelled": "تم إلغاء الاستيراد. لم يتغير شيء.",
+      "confirmReplace": "تحتوي هذه القناة بالفعل على إعدادات. سيستبدل الاستيراد {count} منها. هل تريد المتابعة؟",
+      "confirmStart": "هل تريد نسخ إعدادات TTS من قناتك على Twitch إلى هذه القناة؟ لن تتغير قناتك على Twitch.",
+      "demo": "الاستيراد غير متاح في وضع الاختبار.",
+      "failed": "لم يكتمل الاستيراد. حاول مرة أخرى.",
+      "invalid": "انتهت صلاحية رابط الاستيراد. ابدأ الاستيراد من جديد.",
+      "needsConfirmation": "تحتوي هذه القناة على إعدادات خاصة بها. ابدأ الاستيراد من جديد وأكّد الاستبدال.",
+      "noSource": "لا تحتوي قناتك على Twitch على أي إعدادات TTS لاستيرادها.",
+      "ok": "الإعدادات المستوردة من Twitch: {count}",
+      "startFailed": "تعذر بدء الاستيراد. حاول مرة أخرى.",
+      "starting": "جارٍ فتح Twitch…"
     },
     "lookup": {
       "button": "بحث عن صوت",
@@ -275,6 +320,7 @@
       "expandAcronyms": "توسيع اختصارات الدردشة",
       "minimumBits": "الحد الأدنى لـ bits",
       "profanityFilter": "فلتر الألفاظ النابية",
+      "readBotMessages": "قراءة رسائل البوتات",
       "readCheerMessages": "قراءة رسائل Cheer",
       "readCommandMessages": "قراءة أوامر الدردشة",
       "readFullUrls": "قراءة عناوين URL كاملة",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "توسيع اختصارات الدردشة"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "قراءة رسائل الدردشة الخاصة بالبوتات الأخرى بصوت عالٍ، مثل بوت الألعاب. لا يقرأ WildcatTTS رسائله الخاصة مطلقاً."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "قراءة رسائل البوتات"
+  },
   "readCheerMessages": {
     "readCheerMessages": "قراءة رسائل Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "قراءة عناوين URL كاملة"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "انتهت صلاحية اتصالك بـ AltStream أو تم إلغاؤه. أنشئ رمز بوت جديداً في إعدادات AltStream، ثم سجّل الدخول مرة أخرى."
+  },
+  "reauthBtn": {
+    "signInAgain": "تسجيل الدخول مجدداً"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "الإعلان عن استرداد المكافآت"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>وضع TTS</strong>",
     "ttsPermission": "<strong>إذن TTS</strong>",
     "ttsReplacesProfanityWithMilder": "يستبدل TTS الألفاظ النابية بكلمات ألطف قبل نطقها. يعتمد الفلتر على لغة القناة ولغة المشاهد. إذا تم ضبط اللغة على تلقائي، فسيستخدم الفلتر القائمة الإنجليزية. ستستمر الكلمات المحظورة في تخطي الرسالة بالكامل.",
+    "ttsReward": "مكافأة TTS",
     "ttsSkipsMessagesThatContain": "يتخطى TTS الرسائل التي تحتوي على هذه الكلمات أو العبارات.",
     "turnOnOrTurnOff": "تشغيل محرك تحويل النص إلى كلام أو إيقافه",
     "viewerPrompt": "توجيه المشاهد",

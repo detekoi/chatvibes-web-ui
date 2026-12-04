@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Itakda kung paano tutunog ang mga mensahe mo kapag binasa ng WildcatTTS. Pangkalahatan ang iyong preferences at nalalapat sa lahat ng channel.",
+    "thisPageIsForTwitch": "Ang pahinang ito ay para sa mga manonood sa Twitch. Kung nanonood ka sa AltStream, gamitin ang mga chat command na <code>!tts</code> sa chat ng channel para itakda ang iyong boses.",
     "viewerSettings": "Mga setting ng viewer",
     "viewerTtsPreferences": "Mga preference ng viewer sa TTS"
   },

@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Copia el testimoni i enganxa'l al quadre de sota.",
+    "createABotTokenName": "Crea un testimoni de bot. Anomena'l WildcatBot.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Gestiono un canal d'AltStream</span>",
+    "openTheSettingsOfYour": "Obre la configuració del teu canal a AltStream."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Testimoni de bot d'AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Inicia la sessió amb AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Qualsevol persona que tingui aquest testimoni pot obrir el teu tauler. Mantén-lo en privat. Pots revocar-lo a la configuració d'AltStream en qualsevol moment."
+  },
   "kofiClose": {
     "closeSupportDialog": "Tanca el diàleg de suport"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Gestió del bot de text-to-speech WildcatTTS per a canals de Twitch, streamers i espectadors."
   },
   "msg": {
+    "altstream": {
+      "failed": "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
+      "requestAccess": "Sol·licita accés",
+      "signedIn": "Sessió iniciada. S'està obrint el teu tauler…",
+      "signingIn": "S'està iniciant la sessió…",
+      "tokenRequired": "Enganxa primer el teu testimoni de bot.",
+      "toggleToken": "Mostra el testimoni"
+    },
     "kofi": {
       "iframeTitle": "Dona suport a parfaitfair a Ko-fi"
     }

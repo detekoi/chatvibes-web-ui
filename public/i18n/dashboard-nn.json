@@ -45,6 +45,12 @@
     "copy": "Kopier",
     "copyBrowserSourceUrl": "Kopier Browser Source-URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Vel ei beløning som du laga på AltStream. Boten les meldinga for kvar innløysing av denne beløninga. WildcatTTS kan ikkje lage eller endre beløningar på AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Oppdater lista"
+  },
   "cpDelete": {
     "disableDelete": "Deaktiver og slett"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Lagre"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Slutt å bruke denne beløninga"
+  },
   "cpTest": {
     "testRedeem": "Test innløysing"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentasjon",
     "language": "Språk",
     "pitch": "Tonehøgd",
+    "platform": "Plattform",
     "quickLinks": "Snøgglenkjer",
     "service": "Teneste",
     "signedInAs": "Logga inn som",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Kunngjer hendingar"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importer frå Twitch-kanalen min"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importer frå Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopier TTS-innstillingane frå Twitch-kanalen din til denne kanalen. Kopien inkluderer stemme, stil, tonehøgd, fart, språk, forbodne ord, uttale og val for lesing av chat. Han inkluderer ikkje OBS-lenkja di, ignorerte brukarar, dempa beløningar eller innstillingane for cheers og YouTube. Twitch-kanalen din blir ikkje endra. WildcatTTS spør Twitch kven du er éin gong. Det lagrar ikkje Twitch-innlogginga."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Lastar inn kontrollpanelinnstillingar"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demostreamar",
       "needBroadcaster": "Logg inn med kringkastarkontoen din for å få tilgang til strøymarinnstillingar.",
-      "needSignIn": "Logg inn med Twitch-kontoen din for å få tilgang til kontrollpanelet."
+      "needSignIn": "Logg inn med Twitch-kontoen din for å få tilgang til kontrollpanelet.",
+      "signInWithAltstream": "Logg inn med AltStream"
     },
     "bannedWords": {
       "addFailed": "Kan ikkje leggje til forbode ord.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Slette Channel Points-TTS-belønninga?",
+      "confirmStop": "Slutte å bruke denne beløninga? Beløninga blir verande på AltStream.",
       "deleteFailed": "Slettinga mislukkast.",
       "deleted": "Belønninga er sletta.",
       "deletedTestMode": "Belønninga er sletta (testmodus).",
@@ -176,11 +197,21 @@
       "never": "aldri",
       "noReward": "Inga belønning oppretta",
       "noRewardTestMode": "Inga belønning oppretta (testmodus)",
+      "pickReward": "Vel ei beløning først.",
       "rewardId": "Belønnings-ID: {id}",
+      "rewardMissing": "Beløning {id} (ikkje funnen på AltStream)",
+      "rewardNone": "Inga beløning vald",
+      "rewardOption": "{title} ({cost} poeng)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Fann ingen beløningar. Lag ei beløning på AltStream, og oppdater deretter lista.",
+      "rewardsFailed": "Kan ikkje laste inn AltStream-beløningane dine.",
+      "rewardsLoaded": "Beløningar funne på AltStream: {count}",
+      "rewardsLoading": "Lastar inn beløningane dine…",
       "saveFailed": "Kan ikkje lagre Channel Points-innstillingane.",
       "saved": "Channel Points-innstillingane er lagra.",
       "savedTestMode": "Channel Points-innstillingane er lagra (testmodus).",
       "saving": "Lagrar Channel Points-innstillingar…",
+      "stopped": "Boten les ikkje lenger denne beløninga.",
       "testCompleted": "Test fullført ({status}).",
       "testCompletedTestMode": "Test fullført (testmodus).",
       "testFailed": "Testen mislukkast.",
@@ -197,6 +228,20 @@
       "removeFailed": "Kan ikkje fjerne brukar frå ignoreringslista.",
       "removeFailedReason": "Kan ikkje fjerne {label}: {reason}",
       "removeLabel": "Fjern {label} frå ignoreringslista ({source, select, self {meldt seg av sjølv} other {dempa av deg}})"
+    },
+    "import": {
+      "alreadyImported": "Denne kanalen har importert innstillingar frå Twitch tidlegare.",
+      "cancelled": "Importen vart avbroten. Ingenting vart endra.",
+      "confirmReplace": "Denne kanalen har allereie innstillingar. Importen erstattar {count} av dei. Vil du halde fram?",
+      "confirmStart": "Vil du kopiere TTS-innstillingane frå Twitch-kanalen din til denne kanalen? Twitch-kanalen din blir ikkje endra.",
+      "demo": "Importen er ikkje tilgjengeleg i testmodus.",
+      "failed": "Importen vart ikkje fullført. Prøv igjen.",
+      "invalid": "Importlenkja har gått ut. Start importen på nytt.",
+      "needsConfirmation": "Denne kanalen har eigne innstillingar. Start importen på nytt og stadfest at dei skal erstattast.",
+      "noSource": "Twitch-kanalen din har ingen TTS-innstillingar å importere.",
+      "ok": "Innstillingar importerte frå Twitch: {count}",
+      "startFailed": "Kan ikkje starte importen. Prøv igjen.",
+      "starting": "Opnar Twitch…"
     },
     "lookup": {
       "button": "Finn røyst",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Utvid chat-forkortingar",
       "minimumBits": "Minimum bits",
       "profanityFilter": "Bannskapsfilter",
+      "readBotMessages": "Les botmeldingar",
       "readCheerMessages": "Les cheer-meldingar",
       "readCommandMessages": "Les chat-kommandoar",
       "readFullUrls": "Les heile URL-ar",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Utvid chat-akronym"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Les høgt chatmeldingane frå andre botar, som til dømes ein spelbot. WildcatTTS les aldri sine eigne meldingar."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Les botmeldingar"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Les cheer-meldingar"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Les heile URL-ar"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "AltStream-tilkoplinga di har gått ut eller vorte trekt tilbake. Lag eit nytt bot-token i AltStream-innstillingane dine, og logg deretter inn på nytt."
+  },
+  "reauthBtn": {
+    "signInAgain": "Logg inn på nytt"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Kunngjer innløyste belønningar"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS-modus</strong>",
     "ttsPermission": "<strong>TTS-tilgang</strong>",
     "ttsReplacesProfanityWithMilder": "TTS erstattar banneord med mildare ord før dei vert lesne opp. Filteret brukar språket til kanalen og språket til sjåaren. Viss språket er sett til Automatisk, brukar filteret den engelske lista. Bannlyste ord fører framleis til at heile meldinga vert hoppa over.",
+    "ttsReward": "TTS-beløning",
     "ttsSkipsMessagesThatContain": "TTS hoppar over meldingar som inneheld desse orda eller frasane.",
     "turnOnOrTurnOff": "Slå på eller av tekst-til-tale-motoren",
     "viewerPrompt": "Sjåarinstruks",

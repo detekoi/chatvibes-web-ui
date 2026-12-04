@@ -45,6 +45,12 @@
     "copy": "コピー",
     "copyBrowserSourceUrl": "Browser Source URLをコピー"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "AltStreamで作成したリワードを選択してください。このリワードが引き換えられるたびに、ボットがメッセージを読み上げます。WildcatTTSではAltStream上のリワードの作成や変更はできません。"
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "リストを更新"
+  },
   "cpDelete": {
     "disableDelete": "無効化して削除"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "保存"
   },
+  "cpStop": {
+    "stopUsingThisReward": "このリワードの使用を停止"
+  },
   "cpTest": {
     "testRedeem": "テスト引き換え"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>ドキュメント",
     "language": "言語",
     "pitch": "ピッチ",
+    "platform": "プラットフォーム",
     "quickLinks": "クイックリンク",
     "service": "サービス",
     "signedInAs": "ログイン中:",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "イベントを通知"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "自分のTwitchチャンネルからインポート"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Twitchからインポート"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "TwitchチャンネルのTTS設定をこのチャンネルにコピーします。コピー対象には、ボイス、スタイル、ピッチ、速度、言語、禁止ワード、読み方、チャット読み上げオプションが含まれます。OBSリンク、無視するユーザー、ミュートしたリワード、CheerやYouTubeの設定は含まれません。Twitchチャンネル自体は変更されません。WildcatTTSは本人確認のためTwitchに1度だけ問い合わせますが、Twitchのログイン情報は保持しません。"
+  },
   "loadingBar": {
     "loadingDashboardSettings": "ダッシュボード設定を読み込み中"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "デモ配信者",
       "needBroadcaster": "配信者設定にアクセスするには、配信者アカウントでログインしてください。",
-      "needSignIn": "ダッシュボードにアクセスするには、Twitchアカウントでログインしてください。"
+      "needSignIn": "ダッシュボードにアクセスするには、Twitchアカウントでログインしてください。",
+      "signInWithAltstream": "AltStreamでサインイン"
     },
     "bannedWords": {
       "addFailed": "禁止ワードを追加できません。",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Channel PointsのTTSリワードを削除しますか？",
+      "confirmStop": "このリワードの使用を停止しますか？リワード自体はAltStreamに残ります。",
       "deleteFailed": "削除に失敗しました。",
       "deleted": "リワードを削除しました。",
       "deletedTestMode": "リワードを削除しました（テストモード）。",
@@ -176,11 +197,21 @@
       "never": "なし",
       "noReward": "リワードが作成されていません",
       "noRewardTestMode": "リワードが作成されていません（テストモード）",
+      "pickReward": "先にリワードを選択してください。",
       "rewardId": "リワードID: {id}",
+      "rewardMissing": "リワード{id}（AltStreamで見つかりません）",
+      "rewardNone": "リワードが選択されていません",
+      "rewardOption": "{title}（{cost}ポイント）",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "リワードが見つかりません。AltStreamでリワードを作成してから、リストを更新してください。",
+      "rewardsFailed": "AltStreamのリワードを読み込めません。",
+      "rewardsLoaded": "AltStreamで見つかったリワード: {count}",
+      "rewardsLoading": "リワードを読み込み中…",
       "saveFailed": "Channel Pointsの設定を保存できません。",
       "saved": "Channel Pointsの設定を保存しました。",
       "savedTestMode": "Channel Pointsの設定を保存しました（テストモード）。",
       "saving": "Channel Pointsの設定を保存中…",
+      "stopped": "ボットはこのリワードを読み上げなくなりました。",
       "testCompleted": "テスト完了（{status}）。",
       "testCompletedTestMode": "テスト完了（テストモード）。",
       "testFailed": "テストに失敗しました。",
@@ -197,6 +228,20 @@
       "removeFailed": "ユーザーを無視リストから削除できません。",
       "removeFailedReason": "{label}を削除できません: {reason}",
       "removeLabel": "{label}を無視リストから削除（{source, select, self {本人がオプトアウト} other {あなたがミュート}}）"
+    },
+    "import": {
+      "alreadyImported": "このチャンネルは以前にもTwitchから設定をインポートしています。",
+      "cancelled": "インポートはキャンセルされました。何も変更されていません。",
+      "confirmReplace": "このチャンネルにはすでに設定があります。インポートにより{count}件の設定が置き換わります。続行しますか？",
+      "confirmStart": "TwitchチャンネルのTTS設定をこのチャンネルにコピーしますか？Twitchチャンネル自体は変更されません。",
+      "demo": "テストモードではインポートを利用できません。",
+      "failed": "インポートを完了できませんでした。もう一度お試しください。",
+      "invalid": "インポートリンクの有効期限が切れました。最初からやり直してください。",
+      "needsConfirmation": "このチャンネルには独自の設定があります。インポートをやり直し、置き換えを確認してください。",
+      "noSource": "TwitchチャンネルにインポートできるTTS設定がありません。",
+      "ok": "Twitchからインポートした設定: {count}",
+      "startFailed": "インポートを開始できません。もう一度お試しください。",
+      "starting": "Twitchを開いています…"
     },
     "lookup": {
       "button": "ボイスを検索",
@@ -275,6 +320,7 @@
       "expandAcronyms": "チャットの略語を展開",
       "minimumBits": "最小Bits",
       "profanityFilter": "不適切表現フィルター",
+      "readBotMessages": "ボットのメッセージを読み上げる",
       "readCheerMessages": "Cheerメッセージを読み上げる",
       "readCommandMessages": "チャットコマンドを読み上げる",
       "readFullUrls": "URLを最後まで読み上げる",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "チャット略語の展開"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "ゲームボットなど、他のボットのチャットメッセージを読み上げます。WildcatTTS自身のメッセージは読み上げません。"
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "ボットのメッセージを読み上げる"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Cheerメッセージを読み上げる"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "URLを省略せず読み上げる"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "AltStreamとの接続の有効期限が切れたか、取り消されました。AltStreamの設定で新しいボットトークンを作成し、再度サインインしてください。"
+  },
+  "reauthBtn": {
+    "signInAgain": "再度サインイン"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "リワード引き換えの通知"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTSモード</strong>",
     "ttsPermission": "<strong>TTS権限</strong>",
     "ttsReplacesProfanityWithMilder": "TTSは不適切な表現をマイルドな言葉に置き換えて読み上げます。フィルターにはチャンネル言語と視聴者言語が使用されます。言語が「自動」に設定されている場合は英語リストが適用されます。禁止ワードを含むメッセージは全体がスキップされます。",
+    "ttsReward": "TTSリワード",
     "ttsSkipsMessagesThatContain": "TTSはこれらの単語やフレーズを含むメッセージをスキップします。",
     "turnOnOrTurnOff": "音声読み上げエンジンのオン/オフを切り替える",
     "viewerPrompt": "視聴者へのプロンプト",
