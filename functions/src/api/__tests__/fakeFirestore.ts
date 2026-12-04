@@ -34,6 +34,8 @@ function clone<T>(value: T): T {
 
 function mergeInto(target: Record<string, unknown>, data: Record<string, unknown>): void {
   for (const [key, value] of Object.entries(data)) {
+    // Never merge into the prototype chain.
+    if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
     if (value === DELETE_SENTINEL) delete target[key];
     else if (isPlain(value) && isPlain(target[key])) mergeInto(target[key] as Record<string, unknown>, value);
     else if (isPlain(value)) {
