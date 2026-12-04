@@ -45,6 +45,12 @@
     "copy": "Salin",
     "copyBrowserSourceUrl": "Salin URL Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Pilih ganjaran yang anda buat di AltStream. Bot membaca mesej setiap penebusan ganjaran ini. WildcatTTS tidak boleh membuat atau menukar ganjaran di AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Muat semula senarai"
+  },
   "cpDelete": {
     "disableDelete": "Nyahdaya & Padam"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Simpan"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Berhenti menggunakan ganjaran ini"
+  },
   "cpTest": {
     "testRedeem": "Uji penebusan"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentasi",
     "language": "Bahasa",
     "pitch": "Pic",
+    "platform": "Platform",
     "quickLinks": "Pautan pantas",
     "service": "Perkhidmatan",
     "signedInAs": "Log masuk sebagai",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Umumkan Acara"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Import dari saluran Twitch saya"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Import dari Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Salin tetapan TTS saluran Twitch anda ke saluran ini. Salinan merangkumi suara, gaya, nada, kelajuan, bahasa, perkataan terlarang, sebutan dan pilihan bacaan sembang. Ia tidak merangkumi pautan OBS, pengguna diabaikan, ganjaran disenyapkan atau tetapan untuk sorakan dan YouTube anda. Saluran Twitch anda tidak berubah. WildcatTTS meminta identiti anda daripada Twitch sekali sahaja. Ia tidak menyimpan log masuk Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Memuatkan tetapan papan pemuka"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Penstrim Demo",
       "needBroadcaster": "Log masuk dengan akaun penyiar anda untuk mengakses tetapan penstrim.",
-      "needSignIn": "Log masuk dengan akaun Twitch anda untuk mengakses papan pemuka."
+      "needSignIn": "Log masuk dengan akaun Twitch anda untuk mengakses papan pemuka.",
+      "signInWithAltstream": "Log masuk dengan AltStream"
     },
     "bannedWords": {
       "addFailed": "Tidak dapat menambah perkataan disekat.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Padam ganjaran TTS Channel Points?",
+      "confirmStop": "Berhenti menggunakan ganjaran ini? Ganjaran kekal di AltStream.",
       "deleteFailed": "Gagal memadam.",
       "deleted": "Ganjaran dipadamkan.",
       "deletedTestMode": "Ganjaran dipadamkan (mod ujian).",
@@ -176,11 +197,21 @@
       "never": "tidak pernah",
       "noReward": "Tiada ganjaran dicipta",
       "noRewardTestMode": "Tiada ganjaran dicipta (mod ujian)",
+      "pickReward": "Pilih ganjaran dahulu.",
       "rewardId": "ID Ganjaran: {id}",
+      "rewardMissing": "Ganjaran {id} (tidak ditemui di AltStream)",
+      "rewardNone": "Tiada ganjaran dipilih",
+      "rewardOption": "{title} ({cost} mata)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Tiada ganjaran ditemui. Cipta ganjaran di AltStream, kemudian muat semula senarai.",
+      "rewardsFailed": "Tidak dapat memuatkan ganjaran AltStream anda.",
+      "rewardsLoaded": "Ganjaran ditemui di AltStream: {count}",
+      "rewardsLoading": "Memuatkan ganjaran anda…",
       "saveFailed": "Tidak dapat menyimpan tetapan Channel Points.",
       "saved": "Tetapan Channel Points disimpan.",
       "savedTestMode": "Tetapan Channel Points disimpan (mod ujian).",
       "saving": "Menyimpan tetapan Channel Points…",
+      "stopped": "Bot tidak lagi membaca ganjaran ini.",
       "testCompleted": "Ujian selesai ({status}).",
       "testCompletedTestMode": "Ujian selesai (mod ujian).",
       "testFailed": "Ujian gagal.",
@@ -197,6 +228,20 @@
       "removeFailed": "Tidak dapat mengalih keluar pengguna daripada senarai abai.",
       "removeFailedReason": "Tidak dapat mengalih keluar {label}: {reason}",
       "removeLabel": "Alih keluar {label} daripada senarai abai ({source, select, self {memilih keluar sendiri} other {diredam oleh anda}})"
+    },
+    "import": {
+      "alreadyImported": "Saluran ini pernah mengimport tetapan daripada Twitch sebelum ini.",
+      "cancelled": "Import dibatalkan. Tiada perubahan dibuat.",
+      "confirmReplace": "Saluran ini sudah mempunyai tetapan. Import akan menggantikan {count} daripadanya. Teruskan?",
+      "confirmStart": "Salin tetapan TTS saluran Twitch anda ke saluran ini? Saluran Twitch anda tidak berubah.",
+      "demo": "Import tidak tersedia dalam mod ujian.",
+      "failed": "Import tidak selesai. Cuba lagi.",
+      "invalid": "Pautan import telah tamat tempoh. Mulakan import semula.",
+      "needsConfirmation": "Saluran ini mempunyai tetapannya sendiri. Mulakan import semula dan sahkan penggantian.",
+      "noSource": "Saluran Twitch anda tiada tetapan TTS untuk diimport.",
+      "ok": "Tetapan diimport daripada Twitch: {count}",
+      "startFailed": "Tidak dapat memulakan import. Cuba lagi.",
+      "starting": "Membuka Twitch…"
     },
     "lookup": {
       "button": "Cari Suara",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Kembangkan Akronim Sembang",
       "minimumBits": "Bits Minimum",
       "profanityFilter": "Penapis Kata Kesat",
+      "readBotMessages": "Baca mesej bot",
       "readCheerMessages": "Baca Mesej Cheer",
       "readCommandMessages": "Baca Perintah Sembang",
       "readFullUrls": "Baca URL Penuh",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Kembangkan Akronim Sembang"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Baca dengan kuat mesej sembang bot lain, seperti bot permainan. WildcatTTS tidak pernah membaca mesejnya sendiri."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Baca Mesej Bot"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Baca Mesej Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Baca URL Penuh"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Sambungan AltStream anda telah tamat tempoh atau dibatalkan. Dalam AltStream, buka Settings, kemudian Channel Bots, dan pilih Generate Bot Token. Kemudian log masuk semula."
+  },
+  "reauthBtn": {
+    "signInAgain": "Log masuk semula"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Umumkan Penebusan Ganjaran"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Mod TTS</strong>",
     "ttsPermission": "<strong>Kebenaran TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS menggantikan kata kesat dengan perkataan yang lebih sopan sebelum bertutur. Penapis ini menggunakan bahasa saluran dan bahasa penonton. Jika bahasa ditetapkan kepada Automatik, penapis menggunakan senarai bahasa Inggeris. Kata yang dilarang tetap melangkau keseluruhan mesej.",
+    "ttsReward": "Ganjaran TTS",
     "ttsSkipsMessagesThatContain": "TTS melangkau mesej yang mengandungi perkataan atau frasa ini.",
     "turnOnOrTurnOff": "Hidupkan atau matikan enjin teks-ke-pertuturan",
     "viewerPrompt": "Prom penonton",

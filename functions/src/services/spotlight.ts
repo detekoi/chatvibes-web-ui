@@ -6,6 +6,7 @@
  */
 
 import * as ttsConfig from "./tts-config.json";
+import { isPlatform, type Platform } from "./platform";
 
 const DEFAULT_GUIDANCE_MAX = 300;
 
@@ -50,7 +51,8 @@ export interface SpotlightPick {
   reason: string;
   /** Epoch milliseconds. */
   at: number;
-  platform?: "twitch" | "youtube";
+  /** Where the message came from. Absent on a pick that an older bot wrote, which reads as Twitch. */
+  platform?: Platform;
 }
 
 /**
@@ -74,7 +76,7 @@ export function normalizeSpotlightPicks(stored: unknown): SpotlightPick[] {
       reason: typeof raw.reason === "string" ? raw.reason : "",
       at: raw.at,
     };
-    if (raw.platform === "twitch" || raw.platform === "youtube") pick.platform = raw.platform;
+    if (isPlatform(raw.platform)) pick.platform = raw.platform;
     picks.push(pick);
   }
   return picks.reverse();

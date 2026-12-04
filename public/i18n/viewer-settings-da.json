@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Indstil, hvordan dine beskeder lyder, når WildcatTTS læser dem op. Dine præferencer er globale og gælder for alle kanaler.",
+    "thisPageIsForTwitch": "Denne side er til Twitch-seere. Hvis du ser med på AltStream, skal du bruge <code>!tts</code>-chatkommandoerne i kanalens chat for at indstille din stemme.",
     "viewerSettings": "Seerindstillinger",
     "viewerTtsPreferences": "TTS-præferencer for seere"
   },

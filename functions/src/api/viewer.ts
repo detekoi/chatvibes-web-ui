@@ -8,7 +8,8 @@ import { validateSpeed, validatePitch, validateEmotion, validateLanguageBoost, n
 import { loadGlobalUserPreferences, ViewerPreferences } from "../services/preferences";
 import { canonicalVoiceId } from "../services/voices";
 import { validateStyle, styleForEmotion } from "../services/style";
-import { authenticateApiRequest, assertAuthenticated } from "../middleware/auth";
+import { authenticateApiRequest, assertAuthenticated, userPlatform } from "../middleware/auth";
+import { ignoreKey, platformOf, stripPlatform, PLATFORM_ALTSTREAM, type SessionPlatform } from "../services/platform";
 import { logger } from "../logger";
 import { getIgnoreEntry, buildIgnoreEntry, canSelfUnignore, IGNORE_SOURCE_SELF } from "../services/ignoreEntries";
 import { apiError } from "./utils";
@@ -33,14 +34,40 @@ interface PreferencesUpdate {
 const VALID_EMOTE_MODES = ["read", "skip", "describe"];
 
 
-async function getChannelIdFromName(channelName: string): Promise<string | null> {
+// A login can exist on two platforms, each with its own channel document, so
+// one name matches at most a few documents. A few is a bound, not a count to rely on.
+const CHANNEL_NAME_MATCH_LIMIT = 5;
+
+/**
+ * The document key of the channel that a URL names, as the viewer's platform
+ * sees it. The name is a bare login (Twitch) or "as:<login>" (AltStream). The
+ * stored `channelName` is the bare login on both platforms, so a query on it
+ * alone matches the Twitch channel and the AltStream channel of the same name.
+ * The document key tells them apart: bare for Twitch, "as:<id>" for AltStream.
+ *
+ * A viewer reaches only channels on their own platform. A Twitch viewer asking
+ * for "as:foo", or an AltStream viewer asking for "foo", finds nothing: the
+ * viewer's id and ignore entry are on one platform and the channel's are on
+ * the other, and answering would pair them wrongly.
+ * @param channelName - The channel param
+ * @param viewerPlatform - The platform of the signed-in viewer
+ * @return The channel document key, or null when there is no such channel
+ */
+async function getChannelIdFromName(channelName: string, viewerPlatform: SessionPlatform): Promise<string | null> {
   try {
+    const requested = channelName.toLowerCase();
+    const channelPlatform = platformOf(requested);
+    if (channelPlatform !== viewerPlatform) return null;
+
     const snapshot = await db.collection(COLLECTIONS.MANAGED_CHANNELS)
-      .where('channelName', '==', channelName.toLowerCase())
-      .limit(1)
+      .where('channelName', '==', stripPlatform(requested))
+      .limit(CHANNEL_NAME_MATCH_LIMIT)
       .get();
-    if (snapshot.empty) return null;
-    return snapshot.docs[0].data().twitchUserId || snapshot.docs[0].id;
+    const match = snapshot.docs.find((doc) => platformOf(doc.id) === channelPlatform);
+    if (!match) return null;
+    // A Twitch document names its broadcaster in twitchUserId, and falls back to
+    // its key. An AltStream document's key is the id.
+    return channelPlatform === PLATFORM_ALTSTREAM ? match.id : (match.data().twitchUserId || match.id);
   } catch (error) {
     logger.error({ error, channelName }, "Error resolving channel name to ID");
     return null;
@@ -160,7 +187,7 @@ router.get("/preferences/:channel", authenticateApiRequest, async (req: Request,
       return;
     }
 
-    const channelId = await getChannelIdFromName(channel);
+    const channelId = await getChannelIdFromName(channel, userPlatform(req.user));
     if (!channelId) {
       apiError(res, 404, "channel_not_found", "Channel not found");
       return;
@@ -196,7 +223,7 @@ router.get("/preferences/:channel", authenticateApiRequest, async (req: Request,
     // Check if user is ignored, by immutable user ID rather than by login.
     // The entry carries who imposed it, which is what tells the page whether to
     // offer the viewer a way back out or explain that a moderator set it.
-    const ttsEntry = getIgnoreEntry(channelData.ignoredUserIds, `twitch:${req.user.userId}`);
+    const ttsEntry = getIgnoreEntry(channelData.ignoredUserIds, ignoreKey(userPlatform(req.user), req.user.userId));
     const ttsIgnored = ttsEntry !== null;
 
 
@@ -257,7 +284,7 @@ router.put("/preferences/:channel", authenticateApiRequest, async (req: Request,
       return;
     }
 
-    const channelId = await getChannelIdFromName(channel);
+    const channelId = await getChannelIdFromName(channel, userPlatform(req.user));
     if (!channelId) {
       apiError(res, 404, "channel_not_found", "Channel not found");
       return;
@@ -421,7 +448,7 @@ router.post("/ignore/tts/:channel", authenticateApiRequest, async (req: Request,
       apiError(res, 400, "channel_required", "Channel is required");
       return;
     }
-    const channelId = await getChannelIdFromName(channel);
+    const channelId = await getChannelIdFromName(channel, userPlatform(req.user));
     if (!channelId) {
       apiError(res, 404, "channel_not_found", "Channel not found");
       return;
@@ -443,7 +470,7 @@ router.post("/ignore/tts/:channel", authenticateApiRequest, async (req: Request,
 
     // The viewer is authenticated, so their immutable user ID is already in hand —
     // no Helix lookup needed to key their own entry.
-    const entryKey = `twitch:${req.user.userId}`;
+    const entryKey = ignoreKey(userPlatform(req.user), req.user.userId);
     const existing = getIgnoreEntry(channelData.ignoredUserIds, entryKey);
     const target = typeof wanted === "boolean" ? wanted : !existing;
 

@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Nastavte, ako budú znieť vaše správy, keď ich číta WildcatTTS. Vaše predvoľby sú globálne a platia pre všetky kanály.",
+    "thisPageIsForTwitch": "Táto stránka je pre divákov služby Twitch. Ak sledujete na AltStream, použite chatové príkazy <code>!tts</code> v chate kanála na nastavenie svojho hlasu.",
     "viewerSettings": "Nastavenia diváka",
     "viewerTtsPreferences": "Predvoľby TTS pre diváka"
   },

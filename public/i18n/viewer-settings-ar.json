@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "حدد كيف تبدو رسائلك عندما يقرؤها WildcatTTS. تفضيلاتك عامة وتُطبق على جميع القنوات.",
+    "thisPageIsForTwitch": "هذه الصفحة مخصصة لمشاهدي Twitch. عند المشاهدة على AltStream، يمكن استخدام أوامر الدردشة <code>!tts</code> في دردشة القناة لتعيين الصوت.",
     "viewerSettings": "إعدادات المشاهد",
     "viewerTtsPreferences": "تفضيلات TTS للمشاهد"
   },

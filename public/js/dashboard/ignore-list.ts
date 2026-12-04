@@ -1,4 +1,6 @@
 import { showToast } from '../common/ui.js';
+import { reportApiFailure } from '../common/api.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
 import {
   normalizeIgnoreEntry,
@@ -47,6 +49,7 @@ export interface IgnoreListModule {
  */
 interface IgnoreListErrorResponse {
   error?: string;
+  code?: string;
 }
 
 /**
@@ -185,7 +188,7 @@ export function initIgnoreListModule(
     }
 
     try {
-      const channelName = user.login.toLowerCase();
+      const channelName = channelNameFor(user);
       const response = await fetch(`${apiPrefix}/${type}/ignore/channel/${channelName}`, {
         method: 'POST',
         headers: authHeaders(),
@@ -196,6 +199,8 @@ export function initIgnoreListModule(
         onChangeCallback?.();
       } else {
         const errorData = await response.json().catch(() => ({})) as IgnoreListErrorResponse;
+        // Shows the sign-in banner when the AltStream bot token is gone.
+        reportApiFailure(errorData);
         // A 404 means the name resolved to no Twitch account, and the message
         // already says so — prefixing it would read as a server failure.
         showToast(response.status === 404
@@ -231,7 +236,7 @@ export function initIgnoreListModule(
     }
 
     try {
-      const channelName = user.login.toLowerCase();
+      const channelName = channelNameFor(user);
       const response = await fetch(`${apiPrefix}/${type}/ignore/channel/${channelName}`, {
         method: 'DELETE',
         headers: authHeaders(),

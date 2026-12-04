@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Mesajların WildcatTTS tarafından okunduğunda nasıl duyulacağını ayarla. Tercihlerin geneldir ve tüm kanallara uygulanır.",
+    "thisPageIsForTwitch": "Bu sayfa Twitch izleyicileri içindir. AltStream'de izliyorsanız sesinizi ayarlamak için kanalın sohbetinde <code>!tts</code> sohbet komutlarını kullanın.",
     "viewerSettings": "İzleyici ayarları",
     "viewerTtsPreferences": "İzleyici TTS tercihleri"
   },

@@ -45,6 +45,12 @@
     "copy": "Copiază",
     "copyBrowserSourceUrl": "Copiază URL-ul pentru Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Alege o recompensă pe care ai creat-o pe AltStream. Botul citește mesajul fiecărei revendicări a acestei recompense. WildcatTTS nu poate crea sau modifica recompense pe AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Actualizează lista"
+  },
   "cpDelete": {
     "disableDelete": "Dezactivează și șterge"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Salvează"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Nu mai folosi această recompensă"
+  },
   "cpTest": {
     "testRedeem": "Testează revendicarea"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Documentație",
     "language": "Limbă",
     "pitch": "Tonalitate",
+    "platform": "Platformă",
     "quickLinks": "Linkuri rapide",
     "service": "Serviciu",
     "signedInAs": "Conectat ca",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Anunță evenimentele"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importă de pe canalul meu Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importă de pe Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Copiază setările TTS ale canalului tău Twitch pe acest canal. Copierea include vocea, stilul, tonalitatea, viteza, limba, cuvintele interzise, pronunțiile și opțiunile de citire a chatului. Nu include linkul OBS, utilizatorii ignorați, recompensele dezactivate sau setările pentru cheers și YouTube. Canalul tău Twitch nu se modifică. WildcatTTS întreabă Twitch cine ești o singură dată și nu păstrează conectarea Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Se încarcă setările panoului de control"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Streamer demo",
       "needBroadcaster": "Conectează-te cu contul de broadcaster pentru a accesa setările de streamer.",
-      "needSignIn": "Conectează-te cu contul de Twitch pentru a accesa panoul de control."
+      "needSignIn": "Conectează-te cu contul de Twitch pentru a accesa panoul de control.",
+      "signInWithAltstream": "Conectează-te cu AltStream"
     },
     "bannedWords": {
       "addFailed": "Nu se poate adăuga cuvântul interzis.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Ștergi recompensa TTS Channel Points?",
+      "confirmStop": "Nu mai folosești această recompensă? Recompensa rămâne pe AltStream.",
       "deleteFailed": "Ștergerea a eșuat.",
       "deleted": "Recompensă ștearsă.",
       "deletedTestMode": "Recompensă ștearsă (mod de test).",
@@ -176,11 +197,21 @@
       "never": "niciodată",
       "noReward": "Nicio recompensă creată",
       "noRewardTestMode": "Nicio recompensă creată (mod de test)",
+      "pickReward": "Alege mai întâi o recompensă.",
       "rewardId": "ID recompensă: {id}",
+      "rewardMissing": "Recompensa {id} (negăsită pe AltStream)",
+      "rewardNone": "Nicio recompensă selectată",
+      "rewardOption": "{title} ({cost} puncte)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Nu s-au găsit recompense. Creează o recompensă pe AltStream, apoi actualizează lista.",
+      "rewardsFailed": "Nu se pot încărca recompensele tale AltStream.",
+      "rewardsLoaded": "Recompense găsite pe AltStream: {count}",
+      "rewardsLoading": "Se încarcă recompensele tale…",
       "saveFailed": "Nu se pot salva setările Channel Points.",
       "saved": "Setările Channel Points au fost salvate.",
       "savedTestMode": "Setările Channel Points au fost salvate (mod de test).",
       "saving": "Se salvează setările Channel Points…",
+      "stopped": "Botul nu mai citește această recompensă.",
       "testCompleted": "Test finalizat ({status}).",
       "testCompletedTestMode": "Test finalizat (mod de test).",
       "testFailed": "Testul a eșuat.",
@@ -197,6 +228,20 @@
       "removeFailed": "Nu se poate elimina utilizatorul din lista de ignorare.",
       "removeFailedReason": "Nu se poate elimina {label}: {reason}",
       "removeLabel": "Elimină {label} din lista de ignorare ({source, select, self {a renunțat de bunăvoie} other {redus la tăcere de tine}})"
+    },
+    "import": {
+      "alreadyImported": "Acest canal a importat deja setări de pe Twitch.",
+      "cancelled": "Importul a fost anulat. Nimic nu s-a modificat.",
+      "confirmReplace": "Acest canal are deja setări. Importul înlocuiește {count} dintre ele. Continui?",
+      "confirmStart": "Copiezi setările TTS ale canalului tău Twitch pe acest canal? Canalul tău Twitch nu se modifică.",
+      "demo": "Importul nu este disponibil în modul de testare.",
+      "failed": "Importul nu s-a finalizat. Încearcă din nou.",
+      "invalid": "Linkul de import a expirat. Începe importul din nou.",
+      "needsConfirmation": "Acest canal are propriile setări. Începe importul din nou și confirmă înlocuirea.",
+      "noSource": "Canalul tău Twitch nu are setări TTS de importat.",
+      "ok": "Setări importate de pe Twitch: {count}",
+      "startFailed": "Nu se poate începe importul. Încearcă din nou.",
+      "starting": "Se deschide Twitch…"
     },
     "lookup": {
       "button": "Caută vocea",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Extinde acronimele din chat",
       "minimumBits": "Număr minim de bits",
       "profanityFilter": "Filtru de vulgaritate",
+      "readBotMessages": "Citește mesajele boților",
       "readCheerMessages": "Citește mesajele Cheer",
       "readCommandMessages": "Citește comenzile din chat",
       "readFullUrls": "Citește URL-urile complete",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Extinde acronimele din chat"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Citește cu voce tare mesajele din chat ale altor boți, cum ar fi un bot de joc. WildcatTTS nu își citește niciodată propriile mesaje."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Citește mesajele boților"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Citește mesajele Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Citește URL-urile complete"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Conexiunea ta AltStream a expirat sau a fost revocată. În AltStream, deschide Settings, apoi Channel Bots și selectează Generate Bot Token. Apoi conectează-te din nou."
+  },
+  "reauthBtn": {
+    "signInAgain": "Conectează-te din nou"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Anunță revendicările de recompense"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Mod TTS</strong>",
     "ttsPermission": "<strong>Permisiune TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS înlocuiește vulgaritățile cu cuvinte mai blânde înainte de a le rosti. Filtrul folosește limba canalului și limba spectatorului. Dacă limba este setată pe Automat, filtrul folosește lista în engleză. Cuvintele interzise vor omite în continuare întregul mesaj.",
+    "ttsReward": "Recompensă TTS",
     "ttsSkipsMessagesThatContain": "TTS omite mesajele care conțin aceste cuvinte sau fraze.",
     "turnOnOrTurnOff": "Activează sau dezactivează motorul text-to-speech",
     "viewerPrompt": "Mesaj pentru spectatori",

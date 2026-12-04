@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "יש להעתיק את הטוקן ולהדביק אותו בתיבה למטה.",
+    "createABotTokenName": "יש להקליד את שם הבוט WildcatTTS, ואז לבחור באפשרות Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">בבעלותי ערוץ AltStream</span>",
+    "openTheSettingsOfYour": "ב-AltStream, יש לפתוח את Settings ולאחר מכן את Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "טוקן בוט של AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>התחברות באמצעות AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "גישה לאסימון זה מאפשרת לפתוח את לוח הבקרה שלך. יש לשמור עליו פרטי. כדי להפסיק את הגישה, יש לפתוח את Settings, לאחר מכן את Channel Bots, ולבחור באפשרות Revoke ליד האסימון."
+  },
   "kofiClose": {
     "closeSupportDialog": "סגירת חלון התמיכה"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "ניהול בוט המרת טקסט לדיבור WildcatTTS לערוצי Twitch, לסטרימרים ולצופים."
   },
   "msg": {
+    "altstream": {
+      "failed": "לא ניתן להתחבר. יש לנסות שוב.",
+      "requestAccess": "בקשת גישה",
+      "signedIn": "ההתחברות הצליחה. לוח הבקרה שלך נפתח…",
+      "signingIn": "מתבצעת התחברות…",
+      "tokenRequired": "יש להדביק תחילה את טוקן הבוט שלך.",
+      "toggleToken": "הצגת הטוקן"
+    },
     "kofi": {
       "iframeTitle": "תמיכה ב-parfaitfair ב-Ko-fi"
     }

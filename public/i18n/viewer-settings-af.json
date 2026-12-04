@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Stel hoe jou boodskappe klink wanneer WildcatTTS dit lees. Jou voorkeure is globaal en geld vir alle kanale.",
+    "thisPageIsForTwitch": "Hierdie bladsy is vir Twitch-kykers. As jy op AltStream kyk, gebruik die <code>!tts</code>-kletsopdragte in die kanaal se klets om jou stem in te stel.",
     "viewerSettings": "Kykerinstellings",
     "viewerTtsPreferences": "Kyker-TTS-voorkeure"
   },

@@ -45,6 +45,12 @@
     "copy": "Kopiraj",
     "copyBrowserSourceUrl": "Kopiraj URL za Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Odaberi nagradu stvorenu na AltStreamu. Bot čita poruku svakog iskorištavanja ove nagrade. WildcatTTS ne može stvarati ni mijenjati nagrade na AltStreamu."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Osvježi popis"
+  },
   "cpDelete": {
     "disableDelete": "Onemogući i izbriši"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Spremi"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Prestani koristiti ovu nagradu"
+  },
   "cpTest": {
     "testRedeem": "Testiraj iskorištavanje"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentacija",
     "language": "Jezik",
     "pitch": "Visina tona",
+    "platform": "Platforma",
     "quickLinks": "Brze veze",
     "service": "Usluga",
     "signedInAs": "Prijavljeni kao",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Najavi događaje"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Uvezi s mog Twitch kanala"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Uvoz s Twitcha"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopiraj TTS postavke svog Twitch kanala na ovaj kanal. Kopiranje uključuje glas, stil, visinu tona, brzinu, jezik, zabranjene riječi, izgovore i opcije čitanja chata. Ne uključuje OBS poveznicu, ignorirane korisnike, utišane nagrade ni postavke za Cheer i YouTube. Tvoj Twitch kanal se ne mijenja. WildcatTTS jednokratno pita Twitch tko si. Ne sprema prijavu na Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Učitavanje postavki upravljačke ploče"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Streamer",
       "needBroadcaster": "Prijavi se računom emitera za pristup postavkama streamera.",
-      "needSignIn": "Prijavi se Twitch računom za pristup upravljačkoj ploči."
+      "needSignIn": "Prijavi se Twitch računom za pristup upravljačkoj ploči.",
+      "signInWithAltstream": "Prijavi se putem AltStreama"
     },
     "bannedWords": {
       "addFailed": "Nije moguće dodati zabranjenu riječ.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Izbrisati Channel Points TTS nagradu?",
+      "confirmStop": "Prestati koristiti ovu nagradu? Nagrada ostaje na AltStreamu.",
       "deleteFailed": "Brisanje nije uspjelo.",
       "deleted": "Nagrada izbrisana.",
       "deletedTestMode": "Nagrada izbrisana (testni način).",
@@ -176,11 +197,21 @@
       "never": "nikada",
       "noReward": "Nema stvorene nagrade",
       "noRewardTestMode": "Nema stvorene nagrade (testni način)",
+      "pickReward": "Prvo odaberi nagradu.",
       "rewardId": "ID nagrade: {id}",
+      "rewardMissing": "Nagrada {id} (nije pronađena na AltStreamu)",
+      "rewardNone": "Nema odabrane nagrade",
+      "rewardOption": "{title} ({cost} bod.)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Nema pronađenih nagrada. Stvori nagradu na AltStreamu pa osvježi popis.",
+      "rewardsFailed": "Nije moguće učitati tvoje AltStream nagrade.",
+      "rewardsLoaded": "Pronađene nagrade na AltStreamu: {count}",
+      "rewardsLoading": "Učitavanje tvojih nagrada…",
       "saveFailed": "Nije moguće spremiti postavke za Channel Points.",
       "saved": "Postavke za Channel Points spremljene.",
       "savedTestMode": "Postavke za Channel Points spremljene (testni način).",
       "saving": "Spremanje postavki za Channel Points…",
+      "stopped": "Bot više ne čita ovu nagradu.",
       "testCompleted": "Test dovršen ({status}).",
       "testCompletedTestMode": "Test dovršen (testni način).",
       "testFailed": "Test nije uspio.",
@@ -197,6 +228,20 @@
       "removeFailed": "Nije moguće ukloniti korisnika s popisa ignoriranih.",
       "removeFailedReason": "Nije moguće ukloniti {label}: {reason}",
       "removeLabel": "Ukloni {label} s popisa ignoriranih ({source, select, self {sami su se isključili} other {utišano s tvoje strane}})"
+    },
+    "import": {
+      "alreadyImported": "Ovaj kanal je već ranije uvezao postavke s Twitcha.",
+      "cancelled": "Uvoz je otkazan. Ništa nije promijenjeno.",
+      "confirmReplace": "Ovaj kanal već ima postavke. Uvoz zamjenjuje {count} od njih. Nastaviti?",
+      "confirmStart": "Kopirati TTS postavke tvog Twitch kanala na ovaj kanal? Tvoj Twitch kanal se ne mijenja.",
+      "demo": "Uvoz nije dostupan u testnom načinu rada.",
+      "failed": "Uvoz nije dovršen. Pokušaj ponovno.",
+      "invalid": "Poveznica za uvoz je istekla. Ponovno pokreni uvoz.",
+      "needsConfirmation": "Ovaj kanal ima vlastite postavke. Ponovno pokreni uvoz i potvrdi zamjenu.",
+      "noSource": "Tvoj Twitch kanal nema TTS postavki za uvoz.",
+      "ok": "Postavke uvezene s Twitcha: {count}",
+      "startFailed": "Nije moguće pokrenuti uvoz. Pokušaj ponovno.",
+      "starting": "Otvaranje Twitcha…"
     },
     "lookup": {
       "button": "Potraži glas",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Proširi kratice u chatu",
       "minimumBits": "Minimalno Bits",
       "profanityFilter": "Filtar vulgarnosti",
+      "readBotMessages": "Čitaj poruke botova",
       "readCheerMessages": "Čitaj Cheer poruke",
       "readCommandMessages": "Čitaj chat naredbe",
       "readFullUrls": "Čitaj cijele URL-ove",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Proširi kratice u chatu"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Čitaj naglas chat poruke drugih botova, poput bota za igru. WildcatTTS nikad ne čita vlastite poruke."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Čitanje poruka botova"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Čitaj Cheer poruke"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Čitaj cijele URL-ove"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Vaša veza s AltStreamom istekla je ili je opozvana. U AltStreamu otvorite Settings, zatim Channel Bots i odaberite Generate Bot Token. Potom se ponovno prijavite."
+  },
+  "reauthBtn": {
+    "signInAgain": "Prijavi se ponovno"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Najavi iskorištavanje nagrada"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS način rada</strong>",
     "ttsPermission": "<strong>TTS dopuštenje</strong>",
     "ttsReplacesProfanityWithMilder": "TTS zamjenjuje psovke blažim riječima prije izgovora. Filtar koristi jezik kanala i jezik gledatelja. Ako je jezik postavljen na Automatski, filtar koristi engleski popis. Zabranjene riječi i dalje preskaču cijelu poruku.",
+    "ttsReward": "TTS nagrada",
     "ttsSkipsMessagesThatContain": "TTS preskače poruke koje sadrže ove riječi ili izraze.",
     "turnOnOrTurnOff": "Uključi ili isključi mehanizam za pretvaranje teksta u govor",
     "viewerPrompt": "Tekst upita za gledatelje",

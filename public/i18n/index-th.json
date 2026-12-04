@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "คัดลอกโทเค็นแล้ววางลงในช่องด้านล่าง",
+    "createABotTokenName": "พิมพ์ชื่อบอท WildcatTTS จากนั้นเลือก Generate Bot Token",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">ฉันดูแลช่อง AltStream</span>",
+    "openTheSettingsOfYour": "ใน AltStream ให้เปิด Settings จากนั้นเลือก Channel Bots"
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "โทเค็นบอท AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>ลงชื่อเข้าใช้ด้วย AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "ใครก็ตามที่มีโทเค็นนี้สามารถเปิดแดชบอร์ดของคุณได้ เก็บไว้เป็นความลับ หากต้องการยกเลิกการเข้าถึง ให้เปิด Settings จากนั้นเลือก Channel Bots แล้วเลือก Revoke ข้างโทเค็น"
+  },
   "kofiClose": {
     "closeSupportDialog": "ปิดหน้าต่างสนับสนุน"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "การจัดการบอท Text-to-speech ของ WildcatTTS สำหรับช่อง Twitch, สตรีมเมอร์ และผู้ชม"
   },
   "msg": {
+    "altstream": {
+      "failed": "ไม่สามารถลงชื่อเข้าใช้ได้ ลองใหม่อีกครั้ง",
+      "requestAccess": "ขอสิทธิ์เข้าถึง",
+      "signedIn": "ลงชื่อเข้าใช้แล้ว กำลังเปิดแดชบอร์ดของคุณ…",
+      "signingIn": "กำลังลงชื่อเข้าใช้…",
+      "tokenRequired": "วางโทเค็นบอทของคุณก่อน",
+      "toggleToken": "แสดงโทเค็น"
+    },
     "kofi": {
       "iframeTitle": "สนับสนุน parfaitfair บน Ko-fi"
     }

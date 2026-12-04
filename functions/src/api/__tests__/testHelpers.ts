@@ -36,7 +36,8 @@ export function createTestToken(payload: {
       userId: payload.userId,
       userLogin: payload.userLogin,
       displayName: payload.displayName || payload.userLogin,
-      scope: payload.scope || 'viewer',
+      // A streamer session has no scope. Pass 'viewer' for a viewer session.
+      ...(payload.scope ? { scope: payload.scope } : {}),
     },
     secret,
     {

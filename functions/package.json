@@ -10,7 +10,7 @@
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
     "test": "firebase emulators:exec --only firestore 'jest --no-coverage --runInBand'",
-    "test:unit": "jest --testPathPatterns='services/__tests__' --no-coverage",
+    "test:unit": "jest --testPathPatterns='(services|middleware)/__tests__|auth/__tests__/altstream|api/__tests__/platform' --no-coverage",
     "test:integration": "firebase emulators:exec --only firestore 'jest --testPathPatterns=integration --no-coverage --runInBand'",
     "test:e2e": "firebase emulators:exec --only firestore 'jest --testPathPatterns=e2e --no-coverage --runInBand'",
     "test:watch": "jest --watch",

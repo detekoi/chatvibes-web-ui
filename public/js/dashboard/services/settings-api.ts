@@ -6,6 +6,7 @@ import {
     VoiceLookupResponse
 } from '../types.js';
 import { apiErrorMessage } from '../../common/i18n.js';
+import { reportApiFailure } from '../../common/api.js';
 
 export class SettingsApi {
     private apiBaseUrl: string;
@@ -82,6 +83,7 @@ export class SettingsApi {
         }
         try {
             const errorData = await response.json() as ErrorResponse;
+            reportApiFailure(errorData);
             // Synthesize a more useful error object if needed, but passing through is usually fine
             // We might want to attach status code
             return { ...errorData, error: errorData.error || `HTTP ${response.status}` };
@@ -96,6 +98,7 @@ export class SettingsApi {
         let errorText = `HTTP ${response.status}`;
         try {
             const errorData = await response.json() as ErrorResponse;
+            reportApiFailure(errorData);
             errorText = errorData.details || apiErrorMessage(errorData, 'msg.api.requestFailed');
         } catch { }
 

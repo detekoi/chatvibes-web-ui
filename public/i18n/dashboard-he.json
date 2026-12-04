@@ -45,6 +45,12 @@
     "copy": "העתק",
     "copyBrowserSourceUrl": "העתקת URL של Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "יש לבחור פרס שיצרת ב-AltStream. הבוט מקריא את ההודעה של כל מימוש של פרס זה. ל-WildcatTTS אין אפשרות ליצור או לשנות פרסים ב-AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "רענון רשימה"
+  },
   "cpDelete": {
     "disableDelete": "השבת ומחק"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "שמירה"
   },
+  "cpStop": {
+    "stopUsingThisReward": "הפסקת השימוש בפרס זה"
+  },
   "cpTest": {
     "testRedeem": "בדיקת מימוש"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>תיעוד",
     "language": "שפה",
     "pitch": "גובה צליל",
+    "platform": "פלטפורמה",
     "quickLinks": "קישורים מהירים",
     "service": "שירות",
     "signedInAs": "מחובר בתור",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "הכרז על אירועים"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "ייבוא מערוץ ה-Twitch שלי"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "ייבוא מ-Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "העתקת הגדרות ה-TTS של ערוץ ה-Twitch שלך לערוץ זה. ההעתקה כוללת קול, סגנון, גובה צליל, מהירות, שפה, מילים חסומות, הגיות ואפשרויות הקראת צ'אט. היא אינה כוללת את קישור ה-OBS שלך, משתמשים שמתעלמים מהם, פרסים מושתקים או את ההגדרות עבור cheers ו-YouTube. ערוץ ה-Twitch שלך אינו משתנה. WildcatTTS מבקש מ-Twitch לזהות אותך פעם אחת בלבד, ואינו שומר את ההתחברות ל-Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "טוען הגדרות לוח בקרה"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "סטרימר לדוגמה",
       "needBroadcaster": "התחבר באמצעות חשבון המשדר שלך כדי לגשת להגדרות הסטרימר.",
-      "needSignIn": "התחבר באמצעות חשבון ה-Twitch שלך כדי לגשת ללוח הבקרה."
+      "needSignIn": "התחבר באמצעות חשבון ה-Twitch שלך כדי לגשת ללוח הבקרה.",
+      "signInWithAltstream": "התחברות עם AltStream"
     },
     "bannedWords": {
       "addFailed": "לא ניתן להוסיף מילה חסומה.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "למחוק את פרס ה-TTS של Channel Points?",
+      "confirmStop": "להפסיק להשתמש בפרס זה? הפרס יישאר ב-AltStream.",
       "deleteFailed": "המחיקה נכשלה.",
       "deleted": "הפרס נמחק.",
       "deletedTestMode": "הפרס נמחק (מצב בדיקה).",
@@ -176,11 +197,21 @@
       "never": "מעולם לא",
       "noReward": "לא נוצר פרס",
       "noRewardTestMode": "לא נוצר פרס (מצב בדיקה)",
+      "pickReward": "יש לבחור פרס תחילה.",
       "rewardId": "מזהה פרס: {id}",
+      "rewardMissing": "פרס {id} (לא נמצא ב-AltStream)",
+      "rewardNone": "לא נבחר פרס",
+      "rewardOption": "{title} ({cost} נקודות)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "לא נמצאו פרסים. יש ליצור פרס ב-AltStream ולאחר מכן לרענן את הרשימה.",
+      "rewardsFailed": "לא ניתן לטעון את הפרסים שלך מ-AltStream.",
+      "rewardsLoaded": "פרסים שנמצאו ב-AltStream: {count}",
+      "rewardsLoading": "הפרסים שלך נטענים…",
       "saveFailed": "לא ניתן לשמור את הגדרות ה-Channel Points.",
       "saved": "הגדרות ה-Channel Points נשמרו.",
       "savedTestMode": "הגדרות ה-Channel Points נשמרו (מצב בדיקה).",
       "saving": "שומר את הגדרות ה-Channel Points…",
+      "stopped": "הבוט אינו מקריא יותר פרס זה.",
       "testCompleted": "הבדיקה הושלמה ({status}).",
       "testCompletedTestMode": "הבדיקה הושלמה (מצב בדיקה).",
       "testFailed": "הבדיקה נכשלה.",
@@ -197,6 +228,20 @@
       "removeFailed": "לא ניתן להסיר את המשתמש מרשימת ההתעלמות.",
       "removeFailedReason": "לא ניתן להסיר את {label}: {reason}",
       "removeLabel": "הסרת {label} מרשימת ההתעלמות ({source, select, self {בחר לא להשתתף בעצמו} other {הושתק על ידך}})"
+    },
+    "import": {
+      "alreadyImported": "בערוץ זה כבר יובאו הגדרות מ-Twitch בעבר.",
+      "cancelled": "הייבוא בוטל. דבר לא השתנה.",
+      "confirmReplace": "בערוץ זה כבר קיימות הגדרות. הייבוא יחליף {count} מהן. להמשיך?",
+      "confirmStart": "להעתיק את הגדרות ה-TTS של ערוץ ה-Twitch שלך לערוץ זה? ערוץ ה-Twitch שלך לא ישתנה.",
+      "demo": "הייבוא אינו זמין במצב בדיקה.",
+      "failed": "הייבוא לא הסתיים. יש לנסות שוב.",
+      "invalid": "תוקף קישור הייבוא פג. יש להתחיל את הייבוא מחדש.",
+      "needsConfirmation": "לערוץ זה יש הגדרות משלו. יש להתחיל את הייבוא מחדש ולאשר את ההחלפה.",
+      "noSource": "בערוץ ה-Twitch שלך אין הגדרות TTS לייבוא.",
+      "ok": "הגדרות שיובאו מ-Twitch: {count}",
+      "startFailed": "לא ניתן להתחיל את הייבוא. יש לנסות שוב.",
+      "starting": "פותח את Twitch…"
     },
     "lookup": {
       "button": "חיפוש קול",
@@ -275,6 +320,7 @@
       "expandAcronyms": "הרחב ראשי תיבות בצ'אט",
       "minimumBits": "מינימום Bits",
       "profanityFilter": "מסנן שפה בוטה",
+      "readBotMessages": "הקראת הודעות בוטים",
       "readCheerMessages": "הקראת הודעות Cheer",
       "readCommandMessages": "הקראת פקודות צ'אט",
       "readFullUrls": "הקרא כתובות URL מלאות",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "הרחבת ראשי תיבות בצ'אט"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "הקראת הודעות הצ'אט של בוטים אחרים, כגון בוט משחק. WildcatTTS לעולם אינו מקריא את ההודעות של עצמו."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "הקראת הודעות בוטים"
+  },
   "readCheerMessages": {
     "readCheerMessages": "הקראת הודעות Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "הקראת כתובות URL מלאות"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "תוקף החיבור ל-AltStream פג או שהוא בוטל. ב-AltStream, יש לפתוח את Settings, לאחר מכן את Channel Bots, ולבחור ב-Generate Bot Token. לאחר מכן יש להתחבר מחדש."
+  },
+  "reauthBtn": {
+    "signInAgain": "התחברות מחדש"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "הכרזה על מימוש פרסים"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>מצב TTS</strong>",
     "ttsPermission": "<strong>הרשאת TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS מחליף ניבולי פה במילים עדינות יותר לפני ההקראה. המסנן משתמש בשפת הערוץ ובשפת הצופה. אם השפה מוגדרת כאוטומטית, המסנן משתמש ברשימה באנגלית. מילים חסומות עדיין ידלגו על ההודעה כולה.",
+    "ttsReward": "פרס TTS",
     "ttsSkipsMessagesThatContain": "TTS מדלג על הודעות המכילות מילים או ביטויים אלה.",
     "turnOnOrTurnOff": "הפעלה או כיבוי של מנוע ה-text-to-speech",
     "viewerPrompt": "הנחיה לצופה",

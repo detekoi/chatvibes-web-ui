@@ -1,4 +1,4 @@
-import { fetchWithAuth } from '../common/api.js';
+import { ApiError, fetchWithAuth } from '../common/api.js';
 import { showToast } from '../common/ui.js';
 import { apiErrorMessage, getLocale, t } from '../common/i18n.js';
 import type { DashboardContext, DashboardServices } from './types.js';
@@ -25,8 +25,24 @@ interface ChannelPointsConfig {
   perStreamLimit: number;
   perUserPerStreamLimit: number;
   rewardId?: string;
+  /** AltStream: the reward that the streamer picked. */
+  altstreamTtsRewardId?: string | null;
   lastSyncedAt?: string;
   contentPolicy?: ContentPolicy;
+}
+
+/**
+ * One reward from `/api/rewards/all`. AltStream sends `cost: null` when the
+ * list does not carry a price.
+ */
+interface RewardListItem {
+  id: string;
+  title: string;
+  cost: number | null;
+}
+
+interface RewardListResponse {
+  rewards?: RewardListItem[];
 }
 
 /**
@@ -104,6 +120,15 @@ export function initChannelPointsModule(
   const cpDeleteBtn = document.getElementById('cp-delete') as HTMLButtonElement | null;
   const cpMsg = document.getElementById('cp-msg') as HTMLElement | null;
   const cpStatusLine = document.getElementById('cp-status-line') as HTMLElement | null;
+  // AltStream: the streamer picks a reward that already exists on AltStream.
+  const cpAltReward = document.getElementById('cp-altstream-reward') as HTMLSelectElement | null;
+  const cpAltRefresh = document.getElementById('cp-altstream-refresh') as HTMLButtonElement | null;
+  const cpAltStatus = document.getElementById('cp-altstream-status') as HTMLElement | null;
+  const cpStopBtn = document.getElementById('cp-stop') as HTMLButtonElement | null;
+  // The reward id that the server holds. The list may not contain it any more.
+  let storedAltstreamRewardId = '';
+
+  const isAltstream = (): boolean => services.getLoggedInUser()?.platform === 'altstream';
 
   let lastSaveAt = 0;
   let timerId: ReturnType<typeof setTimeout> | null = null;
@@ -113,6 +138,8 @@ export function initChannelPointsModule(
   if (cpSaveBtn) cpSaveBtn.addEventListener('click', () => saveChannelPointsConfig(false));
   if (cpTestBtn) cpTestBtn.addEventListener('click', testChannelPointsRedeem);
   if (cpDeleteBtn) cpDeleteBtn.addEventListener('click', deleteChannelPointsReward);
+  if (cpStopBtn) cpStopBtn.addEventListener('click', deleteChannelPointsReward);
+  if (cpAltRefresh) cpAltRefresh.addEventListener('click', () => void loadAltstreamRewards());
 
   bindAutoSave();
 
@@ -129,8 +156,67 @@ export function initChannelPointsModule(
   }
 
   return {
-    load: () => loadChannelPointsConfig(),
+    load: async () => {
+      if (isAltstream()) await loadAltstreamRewards();
+      await loadChannelPointsConfig();
+    },
   };
+
+  function setAltStatus(message: string): void {
+    if (cpAltStatus) cpAltStatus.textContent = message;
+  }
+
+  /** The text of one option: the title, with the price when AltStream gave one. */
+  function rewardLabel(reward: RewardListItem): string {
+    return reward.cost === null || reward.cost === undefined
+      ? t('msg.cp.rewardOptionNoCost', { title: reward.title })
+      : t('msg.cp.rewardOption', { title: reward.title, cost: reward.cost });
+  }
+
+  /** Fill the picker. The stored reward stays selectable even if the list lost it, so that a refresh never changes the choice. */
+  function renderAltstreamRewards(rewards: RewardListItem[]): void {
+    if (!cpAltReward) return;
+    cpAltReward.replaceChildren();
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = t('msg.cp.rewardNone');
+    cpAltReward.appendChild(none);
+    for (const reward of rewards) {
+      const option = document.createElement('option');
+      option.value = reward.id;
+      option.textContent = rewardLabel(reward);
+      cpAltReward.appendChild(option);
+    }
+    if (storedAltstreamRewardId && !rewards.some(r => r.id === storedAltstreamRewardId)) {
+      const missing = document.createElement('option');
+      missing.value = storedAltstreamRewardId;
+      missing.textContent = t('msg.cp.rewardMissing', { id: storedAltstreamRewardId });
+      cpAltReward.appendChild(missing);
+    }
+    cpAltReward.value = storedAltstreamRewardId;
+  }
+
+  async function loadAltstreamRewards(): Promise<void> {
+    if (!cpAltReward) return;
+    if (testMode) {
+      renderAltstreamRewards([{ id: 'demo-reward', title: 'Say it', cost: 100 }]);
+      return;
+    }
+    setAltStatus(t('msg.cp.rewardsLoading'));
+    cpAltReward.setAttribute('aria-busy', 'true');
+    try {
+      const res = await fetchWithAuth(`${apiBaseUrl}/api/rewards/all`, { method: 'GET' });
+      const data = await res.json() as RewardListResponse;
+      const rewards = Array.isArray(data.rewards) ? data.rewards : [];
+      renderAltstreamRewards(rewards);
+      setAltStatus(rewards.length === 0 ? t('msg.cp.rewardsEmpty') : t('msg.cp.rewardsLoaded', { count: rewards.length }));
+    } catch (error) {
+      console.warn('Failed to list AltStream rewards:', error);
+      setAltStatus(error instanceof ApiError ? apiErrorMessage(error.body, 'msg.cp.rewardsFailed') : t('msg.cp.rewardsFailed'));
+    } finally {
+      cpAltReward.removeAttribute('aria-busy');
+    }
+  }
 
   async function loadChannelPointsConfig(): Promise<void> {
     if (testMode) {
@@ -152,6 +238,19 @@ export function initChannelPointsModule(
 
       const data = await res.json() as ChannelPointsData;
       const cp = data.channelPoints || {} as ChannelPointsConfig;
+      if (isAltstream()) {
+        storedAltstreamRewardId = cp.altstreamTtsRewardId || '';
+        if (cpAltReward) {
+          // Add the stored reward if the list does not have it, then select it.
+          if (storedAltstreamRewardId && ![...cpAltReward.options].some(o => o.value === storedAltstreamRewardId)) {
+            const missing = document.createElement('option');
+            missing.value = storedAltstreamRewardId;
+            missing.textContent = t('msg.cp.rewardMissing', { id: storedAltstreamRewardId });
+            cpAltReward.appendChild(missing);
+          }
+          cpAltReward.value = storedAltstreamRewardId;
+        }
+      }
       const policy = cp.contentPolicy || {} as ContentPolicy;
       if (cpEnabled) cpEnabled.checked = !!cp.enabled;
       if (cpTitle) cpTitle.value = cp.title ?? 'Text-to-Speech Message';
@@ -166,7 +265,7 @@ export function initChannelPointsModule(
       if (cpBannedWords) cpBannedWords.value = (policy.bannedWords || []).join(', ');
       if (cpMsg) cpMsg.className = 'text-muted';
       if (cpStatusLine) {
-        cpStatusLine.textContent = renderStatusLine(cp.rewardId, cp.lastSyncedAt ?? null);
+        cpStatusLine.textContent = renderStatusLine(isAltstream() ? cp.altstreamTtsRewardId : cp.rewardId, cp.lastSyncedAt ?? null);
       }
     } catch (error) {
       console.warn('Failed to load Channel Points config:', error);
@@ -181,6 +280,11 @@ export function initChannelPointsModule(
     }
     if (!getSessionToken()) {
       showToast(t('msg.auth.required'), 'error');
+      return;
+    }
+
+    if (isAltstream()) {
+      await saveAltstreamReward(isAuto);
       return;
     }
 
@@ -230,6 +334,53 @@ export function initChannelPointsModule(
     }
   }
 
+  /**
+   * AltStream: save the reward that the streamer picked. The server checks that
+   * the reward exists on the channel. It makes and changes nothing on AltStream.
+   */
+  async function saveAltstreamReward(isAuto: boolean): Promise<void> {
+    const rewardId = cpAltReward?.value || '';
+    let enabled = !!cpEnabled?.checked;
+    if (enabled && !rewardId) {
+      // No reward to use. Switch back off and say why.
+      if (cpEnabled) cpEnabled.checked = false;
+      showToast(t('msg.cp.pickReward'), 'warning');
+      // Nothing is stored yet, so there is nothing to save.
+      if (!storedAltstreamRewardId) return;
+      // The server still uses the stored reward. Save the switch-off, so that
+      // the form and the server agree.
+      enabled = false;
+    }
+    const payload = {
+      enabled,
+      altstreamRewardId: rewardId || undefined,
+      skipQueue: !!cpSkipQueue?.checked,
+      contentPolicy: {
+        blockLinks: !!cpBlockLinks?.checked,
+        bannedWords: (cpBannedWords?.value || '')
+          .split(',')
+          .map(word => word.trim())
+          .filter(Boolean),
+      },
+    };
+    if (!isAuto) showToast(t('msg.cp.saving'), 'info');
+    try {
+      await fetchWithAuth(`${apiBaseUrl}/api/rewards/tts`, {
+        method: 'PUT',
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+      showToast(t('msg.cp.saved'), 'success');
+      await loadChannelPointsConfig();
+      await onSettingsRefresh?.();
+    } catch (error) {
+      console.error('Failed to save the AltStream reward:', error);
+      showToast(error instanceof ApiError ? apiErrorMessage(error.body, 'msg.cp.saveFailed') : t('msg.cp.saveFailed'), 'error');
+      // The save did not happen. Show what the server has, not the unsaved form.
+      await loadChannelPointsConfig().catch(() => undefined);
+    }
+  }
+
   async function testChannelPointsRedeem(): Promise<void> {
     if (testMode) {
       const text = prompt(t('msg.cp.testPrompt'));
@@ -271,7 +422,7 @@ export function initChannelPointsModule(
       showToast(t('msg.auth.required'), 'error');
       return;
     }
-    if (!confirm(t('msg.cp.confirmDelete'))) return;
+    if (!confirm(t(isAltstream() ? 'msg.cp.confirmStop' : 'msg.cp.confirmDelete'))) return;
     try {
       showToast(t('msg.cp.deleting'), 'info');
       const res = await fetchWithAuth(`${apiBaseUrl}/api/rewards/tts`, {
@@ -285,7 +436,8 @@ export function initChannelPointsModule(
       }
       if (cpEnabled) cpEnabled.checked = false;
       if (cpStatusLine) cpStatusLine.textContent = renderStatusLine();
-      showToast(t('msg.cp.deleted'), 'success');
+      showToast(t(isAltstream() ? 'msg.cp.stopped' : 'msg.cp.deleted'), 'success');
+      if (isAltstream()) storedAltstreamRewardId = '';
       await loadChannelPointsConfig();
       await onSettingsRefresh?.();
     } catch (e) {
@@ -300,6 +452,7 @@ export function initChannelPointsModule(
     };
 
     bind(cpEnabled, ['change']);
+    bind(cpAltReward, ['change']);
     bind(cpTitle);
     bind(cpCost);
     bind(cpPrompt);

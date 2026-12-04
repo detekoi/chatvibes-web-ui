@@ -43,6 +43,19 @@ export class ApiError extends Error {
   }
 }
 
+/** Fired on `window` when the API says that the platform sign-in must be repeated. */
+export const REAUTH_EVENT = 'wildcat:reauth-required';
+
+/**
+ * Tell the page that a platform sign-in has expired. The dashboard shows one
+ * banner for it, so no module needs its own copy of the message.
+ */
+export function reportApiFailure(body: { code?: string } | undefined): void {
+  if (body?.code === 'platform_reauth_required') {
+    window.dispatchEvent(new CustomEvent(REAUTH_EVENT));
+  }
+}
+
 export async function fetchWithAuth(url: string, options: RequestInit = {}): Promise<Response> {
   const appSessionToken = localStorage.getItem('app_session_token');
   if (!appSessionToken) {
@@ -70,6 +83,7 @@ export async function fetchWithAuth(url: string, options: RequestInit = {}): Pro
     try {
       body = await response.json() as ApiErrorBody;
       errorMessage = apiErrorMessage(body, 'msg.api.requestFailed');
+      reportApiFailure(body);
     } catch (_) {
       // Ignore JSON parse errors and fall back to statusText.
     }

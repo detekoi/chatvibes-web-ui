@@ -6,7 +6,9 @@
  * pronunciation.ts is for the same reason.
  *
  * Entries on the channel config's `ignoredUserIds` map are keyed by immutable
- * account ID ("<platform>:<accountId>") and hold a record of who imposed them:
+ * account ID ("<platform>:<accountId>", where the platform is twitch, youtube or
+ * altstream; build the key with ignoreKey() in platform.ts) and hold a record of
+ * who imposed them:
  *
  *   label   Display text only; nothing matches on it, and it goes stale on rename.
  *   source  "self" or "moderator" — decides who may lift the entry. A viewer may

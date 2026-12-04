@@ -1,4 +1,5 @@
 import { showToast } from '../common/ui.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
 
 export interface BannedWordsModule {
@@ -69,7 +70,7 @@ export function initBannedWordsModule(
         }
 
         try {
-            const response = await fetch(`${apiPrefix}/tts/banned-words/channel/${user.login}`, {
+            const response = await fetch(`${apiPrefix}/tts/banned-words/channel/${channelNameFor(user)}`, {
                 method: 'POST',
                 headers: authHeaders(),
                 body: JSON.stringify({ word })
@@ -98,7 +99,7 @@ export function initBannedWordsModule(
         }
 
         try {
-            const response = await fetch(`${apiPrefix}/tts/banned-words/channel/${user.login}`, {
+            const response = await fetch(`${apiPrefix}/tts/banned-words/channel/${channelNameFor(user)}`, {
                 method: 'DELETE',
                 headers: authHeaders(),
                 body: JSON.stringify({ word })

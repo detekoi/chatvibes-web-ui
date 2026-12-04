@@ -45,6 +45,12 @@
     "copy": "Kopyala",
     "copyBrowserSourceUrl": "Browser Source URL'sini kopyala"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "AltStream'de oluşturduğun bir ödülü seç. Bot bu ödülün her kullanımındaki mesajı okur. WildcatTTS, AltStream'de ödül oluşturamaz veya değiştiremez."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Listeyi yenile"
+  },
   "cpDelete": {
     "disableDelete": "Devre Dışı Bırak ve Sil"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Kaydet"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Bu ödülü kullanmayı durdur"
+  },
   "cpTest": {
     "testRedeem": "Kullanımı test et"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokümantasyon",
     "language": "Dil",
     "pitch": "Perde",
+    "platform": "Platform",
     "quickLinks": "Hızlı bağlantılar",
     "service": "Hizmet",
     "signedInAs": "Şu hesapla oturum açıldı:",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Etkinlikleri Duyur"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Twitch kanalımdan içe aktar"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Twitch'ten içe aktar"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Twitch kanalının TTS ayarlarını bu kanala kopyala. Kopyalama; ses, stil, perde, hız, dil, yasaklı kelimeler, telaffuzlar ve sohbet okuma seçeneklerini içerir. OBS bağlantını, yoksayılan kullanıcıları, sessize alınan ödülleri veya cheer ve YouTube ayarlarını içermez. Twitch kanalın değişmez. WildcatTTS, Twitch'e kim olduğunu bir kez sorar. Twitch oturumunu saklamaz."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Panel ayarları yükleniyor"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Yayıncı",
       "needBroadcaster": "Yayıncı ayarlarına erişmek için yayıncı hesabınızla giriş yapın.",
-      "needSignIn": "Panele erişmek için Twitch hesabınızla giriş yapın."
+      "needSignIn": "Panele erişmek için Twitch hesabınızla giriş yapın.",
+      "signInWithAltstream": "AltStream ile giriş yap"
     },
     "bannedWords": {
       "addFailed": "Yasaklı kelime eklenemiyor.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Channel Points TTS ödülü silinsin mi?",
+      "confirmStop": "Bu ödülü kullanmayı durdurmak istiyor musun? Ödül AltStream'de kalır.",
       "deleteFailed": "Silme başarısız.",
       "deleted": "Ödül silindi.",
       "deletedTestMode": "Ödül silindi (test modu).",
@@ -176,11 +197,21 @@
       "never": "hiçbir zaman",
       "noReward": "Ödül oluşturulmadı",
       "noRewardTestMode": "Ödül oluşturulmadı (test modu)",
+      "pickReward": "Önce bir ödül seç.",
       "rewardId": "Ödül Kimliği: {id}",
+      "rewardMissing": "Ödül {id} (AltStream'de bulunamadı)",
+      "rewardNone": "Ödül seçilmedi",
+      "rewardOption": "{title} ({cost} puan)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Ödül bulunamadı. AltStream'de bir ödül oluştur ve listeyi yenile.",
+      "rewardsFailed": "AltStream ödüllerin yüklenemiyor.",
+      "rewardsLoaded": "AltStream'de bulunan ödüller: {count}",
+      "rewardsLoading": "Ödüllerin yükleniyor…",
       "saveFailed": "Channel Points ayarları kaydedilemedi.",
       "saved": "Channel Points ayarları kaydedildi.",
       "savedTestMode": "Channel Points ayarları kaydedildi (test modu).",
       "saving": "Channel Points ayarları kaydediliyor…",
+      "stopped": "Bot artık bu ödülü okumuyor.",
       "testCompleted": "Test tamamlandı ({status}).",
       "testCompletedTestMode": "Test tamamlandı (test modu).",
       "testFailed": "Test başarısız.",
@@ -197,6 +228,20 @@
       "removeFailed": "Kullanıcı yoksayılanlar listesinden kaldırılamadı.",
       "removeFailedReason": "{label} kaldırılamadı: {reason}",
       "removeLabel": "{label} adlı kullanıcıyı yoksayılanlar listesinden kaldır ({source, select, self {kendisi devre dışı bıraktı} other {sizin tarafınızdan susturuldu}})"
+    },
+    "import": {
+      "alreadyImported": "Bu kanal daha önce Twitch'ten ayarları içe aktardı.",
+      "cancelled": "İçe aktarma iptal edildi. Hiçbir şey değişmedi.",
+      "confirmReplace": "Bu kanalda zaten ayarlar var. İçe aktarma bunların {count} tanesini değiştirecek. Devam edilsin mi?",
+      "confirmStart": "Twitch kanalının TTS ayarları bu kanala kopyalansın mı? Twitch kanalın değişmez.",
+      "demo": "İçe aktarma test modunda kullanılamaz.",
+      "failed": "İçe aktarma tamamlanamadı. Tekrar dene.",
+      "invalid": "İçe aktarma bağlantısının süresi doldu. İçe aktarmayı tekrar başlat.",
+      "needsConfirmation": "Bu kanalın kendi ayarları var. İçe aktarmayı tekrar başlat ve değiştirmeyi onayla.",
+      "noSource": "Twitch kanalında içe aktarılacak TTS ayarı yok.",
+      "ok": "Twitch'ten içe aktarılan ayarlar: {count}",
+      "startFailed": "İçe aktarma başlatılamıyor. Tekrar dene.",
+      "starting": "Twitch açılıyor…"
     },
     "lookup": {
       "button": "Sesi Ara",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Sohbet Kısaltmalarını Aç",
       "minimumBits": "Minimum Bits",
       "profanityFilter": "Küfür Filtresi",
+      "readBotMessages": "Bot mesajlarını oku",
       "readCheerMessages": "Cheer Mesajlarını Oku",
       "readCommandMessages": "Sohbet Komutlarını Oku",
       "readFullUrls": "URL'lerin Tamamını Oku",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Sohbet Kısaltmalarını Aç"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Oyun botu gibi diğer botların sohbet mesajlarını sesli oku. WildcatTTS kendi mesajlarını asla okumaz."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Bot Mesajlarını Oku"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Cheer Mesajlarını Oku"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Tam URL'leri Oku"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "AltStream bağlantınızın süresi doldu veya iptal edildi. AltStream'de Settings'i, ardından Channel Bots'u açın ve Generate Bot Token'ı seçin. Ardından tekrar giriş yapın."
+  },
+  "reauthBtn": {
+    "signInAgain": "Tekrar giriş yap"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Ödül Kullanımlarını Duyur"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS Modu</strong>",
     "ttsPermission": "<strong>TTS İzni</strong>",
     "ttsReplacesProfanityWithMilder": "TTS küfürleri seslendirmeden önce daha hafif kelimelerle değiştirir. Filtre, kanal dilini ve izleyici dilini kullanır. Dil Otomatik olarak ayarlanmışsa filtre İngilizce listeyi kullanır. Yasaklı kelimeler yine de mesajın tamamını atlar.",
+    "ttsReward": "TTS ödülü",
     "ttsSkipsMessagesThatContain": "TTS bu kelimeleri veya ifadeleri içeren mesajları atlar.",
     "turnOnOrTurnOff": "Metin okuma motorunu açın veya kapatın",
     "viewerPrompt": "İzleyici istemi",

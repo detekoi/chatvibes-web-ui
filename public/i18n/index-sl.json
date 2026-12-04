@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Kopiraj žeton in ga prilepi v spodnje polje.",
+    "createABotTokenName": "Vnesite ime bota WildcatTTS, nato izberite Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Vodim kanal AltStream</span>",
+    "openTheSettingsOfYour": "V storitvi AltStream odprite Settings in nato Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Žeton za bota AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Prijava z računom AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Kdorkoli ima ta žeton, lahko odpre vašo nadzorno ploščo. Naj ostane zaseben. Za prekinitev dostopa odprite Settings, nato Channel Bots in ob žetonu izberite Revoke."
+  },
   "kofiClose": {
     "closeSupportDialog": "Zapri pogovorno okno za podporo"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Upravljanje bota WildcatTTS za pretvorbo besedila v govor za kanale Twitch, ustvarjalce in gledalce."
   },
   "msg": {
+    "altstream": {
+      "failed": "Prijava ni uspela. Poskusi znova.",
+      "requestAccess": "Zahtevaj dostop",
+      "signedIn": "Prijava uspešna. Odpiram tvojo nadzorno ploščo…",
+      "signingIn": "Prijavljanje…",
+      "tokenRequired": "Najprej prilepi svoj žeton za bota.",
+      "toggleToken": "Prikaži žeton"
+    },
     "kofi": {
       "iframeTitle": "Podpri parfaitfair na Ko-fi"
     }

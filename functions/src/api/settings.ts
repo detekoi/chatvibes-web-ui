@@ -4,9 +4,13 @@
 
 import express, { Response, Router, RequestHandler } from "express";
 import { db, COLLECTIONS, FieldValue, FieldPath } from "../services/firestore";
-import { authenticateApiRequest, authorizeChannelAccess, AuthenticatedRequest } from "../middleware/auth";
+import { authenticateApiRequest, authorizeChannelAccess, userPlatform, AuthenticatedRequest } from "../middleware/auth";
 import { logger } from "../logger";
-import { apiError } from "./utils";
+import { apiError, platformUnsupported } from "./utils";
+import { ignoreKey, PLATFORM_ALTSTREAM } from "../services/platform";
+import { platformAllowsSetting } from "../services/settingCapabilities";
+import { checkChannelCredential, clearAltstreamCredentialCache, getStoredAltstreamToken } from "../services/credentials";
+import { AltstreamError, getUser as getAltstreamUser } from "../services/altstream";
 import { validateSpeed, validatePitch, validateEmotion, validateLanguageBoost } from "../services/utils";
 import { canonicalVoiceId } from "../services/voices";
 import { validateStyle, validateDisabledSoundTags, styleForEmotion } from "../services/style";
@@ -40,7 +44,11 @@ const BOOLEAN_SETTINGS = [
     "pronunciationEnabled",
     "profanityFilterEnabled",
     "spotlightCard",
+    // The bot skips a message whose author is a bot unless this is true. It
+    // defaults to false. The dashboard shows it for AltStream only, for now.
+    "readBotMessages",
 ];
+
 
 // Settings of the previous TTS provider. A dashboard cached from before the
 // change can still send them, so they are accepted and not stored.
@@ -206,6 +214,14 @@ router.put("/tts/settings/channel/:channelName", authenticateApiRequest, authori
         return;
     }
 
+    // A setting that needs a capability the platform lacks is refused, not
+    // dropped silently, so the dashboard can say why.
+    const platform = userPlatform(req.user);
+    if (!platformAllowsSetting(platform, key, value)) {
+        platformUnsupported(res, platform, "twitch_setting");
+        return;
+    }
+
     const prepared = prepareTtsSetting(key, value);
     if (!prepared.ok) {
         logger.warn({ channelName, key, value }, "Rejected invalid TTS setting");
@@ -245,17 +261,76 @@ router.get("/tts/spotlight/picks/:channelName", authenticateApiRequest, authoriz
 // TTS IGNORE LIST MANAGEMENT
 // ==========================================
 //
-// Entries are keyed by immutable Twitch user ID ("twitch:<id>") rather than by
-// login, so renaming an account does not shed its entry and reclaiming a
+// Entries are keyed by immutable account ID ("<platform>:<id>", such as
+// "twitch:4242") rather than by login, so renaming an account does not shed its entry and reclaiming a
 // released login does not inherit one. The stored value is a record of who
 // imposed the entry, with a display name kept only so the list has something
 // readable to render. The bot writes the same map; see src/lib/ignoreList.js in
 // the tts-twitch repo for the format, mirrored here in services/ignoreEntries.ts.
 //
 // Everything added through here is moderator-imposed: authorizeChannelAccess
-// requires req.user.userLogin to equal the channel name, so the caller is always
-// the broadcaster acting on someone else. That is what stops the target lifting
+// requires req.user.userLogin and platform to match the channel name, so the
+// caller is always the broadcaster acting on someone else. The channel's own
+// viewers are on the channel's platform, so the entry's platform is the session's. That is what stops the target lifting
 // it themselves from the viewer settings page.
+
+/**
+ * Add an AltStream viewer to the ignore list, by name. The name is resolved to
+ * the account id first, as on Twitch, and the entry is "altstream:<id>" with the
+ * login as its label.
+ * @param req - The authenticated request
+ * @param res - Express response object
+ * @param username - The lowercase login that the streamer typed
+ */
+async function addAltstreamIgnore(req: AuthenticatedRequest, res: Response, username: string): Promise<void> {
+    const { userId } = req.user;
+    const credential = await checkChannelCredential(PLATFORM_ALTSTREAM, userId, secrets);
+    const botToken = credential.ok ? await getStoredAltstreamToken(userId) : null;
+    if (!credential.ok || !botToken) {
+        apiError(res, 403, "platform_reauth_required",
+            "Your AltStream connection is missing or expired. Please sign in again.", undefined, { needsReAuth: true });
+        return;
+    }
+
+    let account;
+    try {
+        account = await getAltstreamUser(username, botToken);
+    } catch (error) {
+        // AltStream refused the token after the cached check passed: the token
+        // was revoked in between. Drop the cached answer and ask for a sign-in.
+        if (error instanceof AltstreamError && error.code === "unauthorized") {
+            clearAltstreamCredentialCache(userId);
+            apiError(res, 403, "platform_reauth_required",
+                "Your AltStream connection is missing or expired. Please sign in again.", undefined, { needsReAuth: true });
+            return;
+        }
+        logger.warn({ code: (error as AltstreamError).code }, "AltStream user lookup failed");
+        apiError(res, 502, "altstream_unavailable", "AltStream did not answer. Please try again in a moment.");
+        return;
+    }
+    if (!account) {
+        apiError(res, 404, "altstream_user_not_found", `No AltStream account named "${username}" exists`, { username });
+        return;
+    }
+
+    const entryKey = ignoreKey(PLATFORM_ALTSTREAM, account.id);
+    await db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(userId).set({
+        ignoredUserIds: {
+            [entryKey]: buildIgnoreEntry({
+                label: username,
+                source: IGNORE_SOURCE_MODERATOR,
+                by: ignoreKey(PLATFORM_ALTSTREAM, userId),
+            }),
+        },
+    }, { merge: true });
+
+    logger.info({ channelName: req.params.channelName, username }, "Added user to TTS ignore list");
+    res.json({
+        success: true,
+        message: "User added to ignore list",
+        entry: { key: entryKey, label: username },
+    });
+}
 
 // POST /tts/ignore/channel/:channelName - Add user to ignore list
 router.post("/tts/ignore/channel/:channelName", authenticateApiRequest, authorizeChannelAccess, (async (req: AuthenticatedRequest, res: Response): Promise<void> => {
@@ -273,7 +348,16 @@ router.post("/tts/ignore/channel/:channelName", authenticateApiRequest, authoriz
         return;
     }
 
+    const platform = userPlatform(req.user);
+
     try {
+        // AltStream resolves a name with the channel's own bot token: the user
+        // lookup answers relative to the token's channel, so it gives the viewer's id.
+        if (platform === PLATFORM_ALTSTREAM) {
+            await addAltstreamIgnore(req, res, normalizedUsername);
+            return;
+        }
+
         // Resolving here is what makes the entry durable. A name that does not
         // resolve is rejected outright rather than stored — a stored name that
         // matches no account would sit in the list looking effective forever.
@@ -284,14 +368,15 @@ router.post("/tts/ignore/channel/:channelName", authenticateApiRequest, authoriz
         }
 
         const docRef = db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId);
+        const entryKey = ignoreKey(platform, account.id);
         // merge:true deep-merges nested maps key by key, so this touches only
         // the one entry and leaves the rest of the list alone.
         await docRef.set({
             ignoredUserIds: {
-                [`twitch:${account.id}`]: buildIgnoreEntry({
+                [entryKey]: buildIgnoreEntry({
                     label: account.displayName,
                     source: IGNORE_SOURCE_MODERATOR,
-                    by: `twitch:${req.user.userId}`,
+                    by: ignoreKey(platform, req.user.userId),
                 }),
             },
         }, { merge: true });
@@ -300,7 +385,7 @@ router.post("/tts/ignore/channel/:channelName", authenticateApiRequest, authoriz
         res.json({
             success: true,
             message: "User added to ignore list",
-            entry: { key: `twitch:${account.id}`, label: account.displayName },
+            entry: { key: entryKey, label: account.displayName },
         });
     } catch (error) {
         logger.error({ error, channelName, username }, "Error adding user to ignore list");
@@ -362,7 +447,7 @@ router.post("/tts/muted-rewards/channel/:channelName", authenticateApiRequest, a
 
     try {
         const docRef = db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId);
-        const entry = buildMutedRewardEntry({ title, by: `twitch:${req.user.userId}` });
+        const entry = buildMutedRewardEntry({ title, by: ignoreKey(userPlatform(req.user), req.user.userId) });
         await docRef.set({ mutedRewardIds: { [rewardId]: entry } }, { merge: true });
 
         logger.info({ channelName, rewardId, title: entry.title }, "Muted reward announcements");

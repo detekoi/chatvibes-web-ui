@@ -4,8 +4,9 @@
  */
 
 import rateLimit, { ipKeyGenerator, type Options } from "express-rate-limit";
-import type { Request } from "express";
+import type { Request, Response } from "express";
 import { bearerToken, verifySessionToken } from "./auth";
+import { apiError } from "../api/utils";
 
 // The key for a request without a known user. ipKeyGenerator groups an IPv6
 // address into its /56 network: one client can have many addresses in it, and
@@ -86,4 +87,40 @@ export const ttsTestLimiter = rateLimit({
         if (userId) return userId;
         return defaultIpKey(req, res);
     },
+});
+
+/** AltStream sign-ins for one address in a minute. */
+export const ALTSTREAM_LOGIN_PER_IP = 5;
+/**
+ * AltStream sign-ins for the whole service in a minute. Each sign-in makes two
+ * calls to AltStream, which allows 60 a minute for each IP address, and all
+ * instances share few addresses. 20 sign-ins use at most 40 of those calls.
+ */
+export const ALTSTREAM_LOGIN_GLOBAL = 20;
+
+const loginRefused = (_req: Request, res: Response): void => {
+    apiError(res, 429, "rate_limited", "Too many sign-in attempts. Please wait a minute and try again.");
+};
+
+/**
+ * Rate limiter for POST /auth/altstream/token, per address. A pasted token is
+ * a credential, so guessing must be slow. The state is per instance.
+ */
+export const altstreamLoginIpLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: ALTSTREAM_LOGIN_PER_IP,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req, res) => `altstream-login:${defaultIpKey(req, res)}`,
+    handler: loginRefused,
+});
+
+/** A cap on AltStream sign-ins across all addresses, so many addresses cannot use up the AltStream allowance. */
+export const altstreamLoginGlobalLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: ALTSTREAM_LOGIN_GLOBAL,
+    standardHeaders: false,
+    legacyHeaders: false,
+    keyGenerator: () => "altstream-login-global",
+    handler: loginRefused,
 });

@@ -5,8 +5,9 @@
 import express, {Request, Response, Router} from "express";
 import {randomBytes} from "crypto";
 import {db, FieldValue, COLLECTIONS} from "../services/firestore";
-import {getValidTwitchTokenForUser} from "../services/twitch";
-import {authenticateApiRequest, assertAuthenticated} from "../middleware/auth";
+import {checkChannelCredential} from "../services/credentials";
+import {PLATFORM_TWITCH} from "../services/platform";
+import {authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName, requireBroadcasterSession } from "../middleware/auth";
 import {secrets, config} from "../config";
 import {logger} from "../logger";
 import {apiError} from "./utils";
@@ -29,13 +30,53 @@ function fail(
   apiError(res, status, code, message, undefined, {...extra, message});
 }
 
+/**
+ * The browser-source URL for OBS. `channel` is the channel name as the bot
+ * knows it: the bare login on Twitch, "as:<login>" on AltStream, where the
+ * colon is URL-encoded.
+ * @param channelName - The channel name, from userChannelName
+ * @param token - The OBS socket token
+ * @return The URL to paste into OBS
+ */
+export function obsBrowserSourceUrl(channelName: string, token: string): string {
+  return `${config.OBS_BROWSER_BASE_URL}/?channel=${encodeURIComponent(channelName)}&token=${token}`;
+}
+
+/**
+ * Check that the channel is connected on its own platform, and answer the
+ * request when it is not. These routes read and write only a Firestore
+ * document, so they need the channel connected, not Twitch.
+ * @param req - The authenticated request
+ * @param res - Express response object
+ * @param log - Request logger
+ * @return True when the route may go on
+ */
+async function requireConnectedChannel(req: Request, res: Response, log: typeof logger): Promise<boolean> {
+  assertAuthenticated(req);
+  const platform = userPlatform(req.user);
+  const check = await checkChannelCredential(platform, req.user.userId, secrets);
+  if (check.ok) return true;
+
+  log.error({platform, reason: check.reason, error: check.message}, "Token validation failed");
+  if (platform === PLATFORM_TWITCH) {
+    fail(res, 403, "twitch_reauth_required",
+      "Your Twitch authentication has expired. Please reconnect your account.",
+      {needsReAuth: true});
+  } else {
+    fail(res, 403, "platform_reauth_required",
+      "Your AltStream connection is missing or expired. Please sign in again.",
+      {needsReAuth: true});
+  }
+  return false;
+}
+
 const router: Router = express.Router();
 
 // Route: /api/obs/getToken
-router.get("/getToken", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/getToken", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
-  const channelLogin = req.user.userLogin;
+  const channelLogin = userChannelName(req.user);
   const log = logger.child({endpoint: "/api/obs/getToken", channelLogin});
   log.info("OBS token retrieval requested");
 
@@ -46,18 +87,8 @@ router.get("/getToken", authenticateApiRequest, async (req: Request, res: Respon
   }
 
   try {
-    // Check if user has valid Twitch tokens
-    try {
-      await getValidTwitchTokenForUser(req.user.userId, secrets);
-      log.debug("Verified valid Twitch token");
-    } catch (tokenError) {
-      const err = tokenError as Error;
-      log.error({error: err.message}, "Token validation failed");
-      fail(res, 403, "twitch_reauth_required",
-        "Your Twitch authentication has expired. Please reconnect your account.",
-        {needsReAuth: true});
-      return;
-    }
+    // The channel must be connected on its own platform.
+    if (!(await requireConnectedChannel(req, res, log))) return;
 
     // Try to read existing OBS token from Firestore
     const ttsDocRef = db.collection(COLLECTIONS.TTS_CHANNEL_CONFIGS).doc(req.user.userId);
@@ -70,7 +101,7 @@ router.get("/getToken", authenticateApiRequest, async (req: Request, res: Respon
       res.json({
         success: true,
         token: ttsData.obsSocketToken,
-        browserSourceUrl: `${config.OBS_BROWSER_BASE_URL}/?channel=${encodeURIComponent(channelLogin)}&token=${ttsData.obsSocketToken}`,
+        browserSourceUrl: obsBrowserSourceUrl(channelLogin, ttsData.obsSocketToken),
       });
       return;
     }
@@ -92,7 +123,7 @@ router.get("/getToken", authenticateApiRequest, async (req: Request, res: Respon
       res.json({
         success: true,
         token: obsToken,
-        browserSourceUrl: `${config.OBS_BROWSER_BASE_URL}/?channel=${encodeURIComponent(channelLogin)}&token=${obsToken}`,
+        browserSourceUrl: obsBrowserSourceUrl(channelLogin, obsToken),
       });
     } catch (error) {
       const err = error as Error;
@@ -107,10 +138,10 @@ router.get("/getToken", authenticateApiRequest, async (req: Request, res: Respon
 });
 
 // Route: /api/obs/generateToken
-router.post("/generateToken", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/generateToken", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
-  const channelLogin = req.user.userLogin;
+  const channelLogin = userChannelName(req.user);
   const log = logger.child({endpoint: "/api/obs/generateToken", channelLogin});
   log.info("OBS token generation requested");
 
@@ -121,15 +152,8 @@ router.post("/generateToken", authenticateApiRequest, async (req: Request, res: 
   }
 
   try {
-    // Verify valid Twitch token
-    try {
-      await getValidTwitchTokenForUser(req.user.userId, secrets);
-    } catch (tokenError) {
-      fail(res, 403, "twitch_reauth_required",
-        "Your Twitch authentication has expired. Please reconnect your account.",
-        {needsReAuth: true});
-      return;
-    }
+    // The channel must be connected on its own platform.
+    if (!(await requireConnectedChannel(req, res, log))) return;
 
     // Generate new OBS token
     const obsToken = randomBytes(32).toString("hex");
@@ -147,7 +171,7 @@ router.post("/generateToken", authenticateApiRequest, async (req: Request, res: 
     res.json({
       success: true,
       token: obsToken,
-      browserSourceUrl: `${config.OBS_BROWSER_BASE_URL}/?channel=${encodeURIComponent(channelLogin)}&token=${obsToken}`,
+      browserSourceUrl: obsBrowserSourceUrl(channelLogin, obsToken),
       message: "New OBS token generated successfully",
     });
   } catch (error) {

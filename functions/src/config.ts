@@ -21,6 +21,12 @@ interface Secrets {
   TWITCH_CLIENT_SECRET: string;
   JWT_SECRET: string; // Internal name, loaded from JWT_SECRET_KEY env var
   GEMINI_API_KEY: string;
+  /**
+   * The admin secret of the AltStream chat proxy (header X-Wildcat-Admin-Secret).
+   * Optional: when it or ALTSTREAM_PROXY_URL is empty, the proxy calls are
+   * skipped with a warning, as in local development.
+   */
+  ALTSTREAM_PROXY_ADMIN_SECRET: string;
 }
 
 interface Config {
@@ -28,6 +34,10 @@ interface Config {
   FRONTEND_URL: string | undefined;
   OBS_BROWSER_BASE_URL: string;
   GCLOUD_PROJECT: string | undefined;
+  /** Base URL of the AltStream API. */
+  ALTSTREAM_API_BASE: string;
+  /** Base URL of the chat proxy that holds the AltStream subscriptions. Empty means not set. */
+  ALTSTREAM_PROXY_URL: string;
   TWITCH_BOT_USERNAME: string;
   TTS_BOT_URL: string;
 }
@@ -39,6 +49,7 @@ const secrets: Secrets = {
   TWITCH_CLIENT_SECRET: process.env.TWITCH_CLIENT_SECRET || "",
   JWT_SECRET: process.env.JWT_SECRET_KEY || process.env.JWT_SECRET || "", // Support both names for compatibility
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || "",
+  ALTSTREAM_PROXY_ADMIN_SECRET: process.env.ALTSTREAM_PROXY_ADMIN_SECRET || "",
 };
 
 // Configuration variables (not secrets)
@@ -47,6 +58,8 @@ const config: Config = {
   FRONTEND_URL: process.env.FRONTEND_URL,
   OBS_BROWSER_BASE_URL: process.env.OBS_BROWSER_BASE_URL || "https://tts.wildcat.chat",
   GCLOUD_PROJECT: process.env.GCLOUD_PROJECT,
+  ALTSTREAM_API_BASE: process.env.ALTSTREAM_API_BASE || "https://altstream.online",
+  ALTSTREAM_PROXY_URL: process.env.ALTSTREAM_PROXY_URL || "",
   TWITCH_BOT_USERNAME: process.env.TWITCH_BOT_USERNAME || "",
   TTS_BOT_URL: process.env.TTS_BOT_URL || "https://chatvibes-tts-service-h7kj56ct4q-uc.a.run.app",
 };

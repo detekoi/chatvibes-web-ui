@@ -45,6 +45,12 @@
     "copy": "复制",
     "copyBrowserSourceUrl": "复制 Browser Source URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "选择你在 AltStream 上创建的奖励。机器人会朗读每次兑换此奖励时附带的消息。WildcatTTS 无法在 AltStream 上创建或更改奖励。"
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "刷新列表"
+  },
   "cpDelete": {
     "disableDelete": "禁用并删除"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "保存"
   },
+  "cpStop": {
+    "stopUsingThisReward": "停止使用此奖励"
+  },
   "cpTest": {
     "testRedeem": "测试兑换"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>文档",
     "language": "语言",
     "pitch": "音调",
+    "platform": "平台",
     "quickLinks": "快捷链接",
     "service": "服务",
     "signedInAs": "登录身份为",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "播报事件"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "从我的 Twitch 频道导入"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "从 Twitch 导入"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "将你 Twitch 频道的 TTS 设置复制到此频道。复制的内容包括语音、风格、音调、语速、语言、违禁词、发音和聊天朗读选项。不包括你的 OBS 链接、已忽略用户、静音的奖励，以及 Cheer 和 YouTube 的设置。你的 Twitch 频道不会发生任何改变。WildcatTTS 仅向 Twitch 请求一次你的身份验证，不会保存你的 Twitch 登录状态。"
+  },
   "loadingBar": {
     "loadingDashboardSettings": "正在加载控制面板设置"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "演示主播",
       "needBroadcaster": "请使用主播账号登录以访问主播设置。",
-      "needSignIn": "请使用 Twitch 账号登录以访问控制面板。"
+      "needSignIn": "请使用 Twitch 账号登录以访问控制面板。",
+      "signInWithAltstream": "使用 AltStream 登录"
     },
     "bannedWords": {
       "addFailed": "无法添加违禁词。",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "删除 Channel Points TTS 奖励？",
+      "confirmStop": "确定停止使用此奖励？该奖励仍会保留在 AltStream 上。",
       "deleteFailed": "删除失败。",
       "deleted": "奖励已删除。",
       "deletedTestMode": "奖励已删除（测试模式）。",
@@ -176,11 +197,21 @@
       "never": "从未",
       "noReward": "未创建奖励",
       "noRewardTestMode": "未创建奖励（测试模式）",
+      "pickReward": "请先选择一个奖励。",
       "rewardId": "奖励 ID：{id}",
+      "rewardMissing": "奖励 {id}（在 AltStream 上未找到）",
+      "rewardNone": "未选择奖励",
+      "rewardOption": "{title}（{cost} 积分）",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "未找到奖励。请在 AltStream 上创建一个奖励，然后刷新列表。",
+      "rewardsFailed": "无法加载你的 AltStream 奖励。",
+      "rewardsLoaded": "在 AltStream 上找到的奖励：{count}",
+      "rewardsLoading": "正在加载你的奖励…",
       "saveFailed": "无法保存 Channel Points 设置。",
       "saved": "Channel Points 设置已保存。",
       "savedTestMode": "Channel Points 设置已保存（测试模式）。",
       "saving": "正在保存 Channel Points 设置…",
+      "stopped": "机器人不再朗读此奖励。",
       "testCompleted": "测试完成（{status}）。",
       "testCompletedTestMode": "测试完成（测试模式）。",
       "testFailed": "测试失败。",
@@ -197,6 +228,20 @@
       "removeFailed": "无法从忽略列表中移除用户。",
       "removeFailedReason": "无法移除 {label}：{reason}",
       "removeLabel": "将 {label} 从忽略列表中移除（{source, select, self {自行停用} other {被你静音}}）"
+    },
+    "import": {
+      "alreadyImported": "此频道之前已从 Twitch 导入过设置。",
+      "cancelled": "导入已取消，未做任何更改。",
+      "confirmReplace": "此频道已有设置，本次导入将替换其中 {count} 项设置。是否继续？",
+      "confirmStart": "要将你 Twitch 频道的 TTS 设置复制到此频道吗？你的 Twitch 频道不会受到任何影响。",
+      "demo": "测试模式下无法使用导入功能。",
+      "failed": "导入未完成，请重试。",
+      "invalid": "导入链接已过期，请重新开始导入。",
+      "needsConfirmation": "此频道已有自己的设置。请重新开始导入并确认替换。",
+      "noSource": "你的 Twitch 频道没有可导入的 TTS 设置。",
+      "ok": "已从 Twitch 导入设置：{count}",
+      "startFailed": "无法开始导入，请重试。",
+      "starting": "正在打开 Twitch…"
     },
     "lookup": {
       "button": "查询声音",
@@ -275,6 +320,7 @@
       "expandAcronyms": "展开聊天缩写",
       "minimumBits": "最低 bits",
       "profanityFilter": "不当用语过滤",
+      "readBotMessages": "朗读机器人消息",
       "readCheerMessages": "朗读 Cheer 消息",
       "readCommandMessages": "朗读聊天指令",
       "readFullUrls": "朗读完整 URL",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "展开聊天缩略词"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "朗读其他机器人（例如游戏机器人）发送的聊天消息。WildcatTTS 绝不会朗读自己的消息。"
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "朗读机器人消息"
+  },
   "readCheerMessages": {
     "readCheerMessages": "朗读 Cheer 消息"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "朗读完整 URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "你的 AltStream 连接已过期或已被撤销。请在 AltStream 中打开“Settings”，再打开“Channel Bots”，选择“Generate Bot Token”，然后重新登录。"
+  },
+  "reauthBtn": {
+    "signInAgain": "重新登录"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "播报奖励兑换"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS 模式</strong>",
     "ttsPermission": "<strong>TTS 权限</strong>",
     "ttsReplacesProfanityWithMilder": "TTS 会在朗读前将脏话替换为更温和的词语。过滤器使用频道语言和观众语言。若语言设为“自动”，则使用英文词库。违禁词仍会跳过整条消息。",
+    "ttsReward": "TTS 奖励",
     "ttsSkipsMessagesThatContain": "TTS 会跳过包含这些词语或短语的消息。",
     "turnOnOrTurnOff": "开启或关闭文本转语音引擎",
     "viewerPrompt": "观众提示",

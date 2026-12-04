@@ -45,6 +45,12 @@
     "copy": "Copy",
     "copyBrowserSourceUrl": "Copy browser source URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Pick a reward that you made on AltStream. The bot reads the message of each redemption of this reward. WildcatTTS cannot make or change rewards on AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Refresh list"
+  },
   "cpDelete": {
     "disableDelete": "Disable & Delete"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Save"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Stop using this reward"
+  },
   "cpTest": {
     "testRedeem": "Test redeem"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Documentation",
     "language": "Language",
     "pitch": "Pitch",
+    "platform": "Platform",
     "quickLinks": "Quick links",
     "service": "Service",
     "signedInAs": "Signed in as",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Announce Events"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Import from my Twitch channel"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Import from Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Copy the TTS settings of your Twitch channel to this channel. The copy includes voice, style, pitch, speed, language, banned words, pronunciations, and chat reading options. It does not include your OBS link, ignored users, muted rewards, or the settings for cheers and YouTube. Your Twitch channel does not change. WildcatTTS asks Twitch who you are one time. It does not keep the Twitch sign-in."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Loading dashboard settings"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Streamer",
       "needBroadcaster": "Sign in with your broadcaster account to access streamer settings.",
-      "needSignIn": "Sign in with your Twitch account to access the dashboard."
+      "needSignIn": "Sign in with your Twitch account to access the dashboard.",
+      "signInWithAltstream": "Sign in with AltStream"
     },
     "bannedWords": {
       "addFailed": "Cannot add banned word.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Delete the Channel Points TTS reward?",
+      "confirmStop": "Stop using this reward? The reward stays on AltStream.",
       "deleteFailed": "Delete failed.",
       "deleted": "Reward deleted.",
       "deletedTestMode": "Reward deleted (test mode).",
@@ -176,11 +197,21 @@
       "never": "never",
       "noReward": "No reward created",
       "noRewardTestMode": "No reward created (test mode)",
+      "pickReward": "Pick a reward first.",
       "rewardId": "Reward ID: {id}",
+      "rewardMissing": "Reward {id} (not found on AltStream)",
+      "rewardNone": "No reward selected",
+      "rewardOption": "{title} ({cost} points)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "No rewards found. Create a reward on AltStream, then refresh the list.",
+      "rewardsFailed": "Cannot load your AltStream rewards.",
+      "rewardsLoaded": "Rewards found on AltStream: {count}",
+      "rewardsLoading": "Loading your rewards…",
       "saveFailed": "Cannot save Channel Points settings.",
       "saved": "Channel Points settings saved.",
       "savedTestMode": "Channel Points settings saved (test mode).",
       "saving": "Saving Channel Points settings…",
+      "stopped": "The bot no longer reads this reward.",
       "testCompleted": "Test completed ({status}).",
       "testCompletedTestMode": "Test completed (test mode).",
       "testFailed": "Test failed.",
@@ -197,6 +228,20 @@
       "removeFailed": "Cannot remove user from ignore list.",
       "removeFailedReason": "Cannot remove {label}: {reason}",
       "removeLabel": "Remove {label} from the ignore list ({source, select, self {opted out themselves} other {muted by you}})"
+    },
+    "import": {
+      "alreadyImported": "This channel imported settings from Twitch before.",
+      "cancelled": "The import was cancelled. Nothing changed.",
+      "confirmReplace": "This channel already has settings. The import replaces {count} of them. Continue?",
+      "confirmStart": "Copy the TTS settings of your Twitch channel to this channel? Your Twitch channel does not change.",
+      "demo": "The import is not available in test mode.",
+      "failed": "The import did not finish. Try again.",
+      "invalid": "The import link expired. Start the import again.",
+      "needsConfirmation": "This channel has settings of its own. Start the import again and confirm the replacement.",
+      "noSource": "Your Twitch channel has no TTS settings to import.",
+      "ok": "Settings imported from Twitch: {count}",
+      "startFailed": "Cannot start the import. Try again.",
+      "starting": "Opening Twitch…"
     },
     "lookup": {
       "button": "Lookup Voice",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Expand Chat Acronyms",
       "minimumBits": "Minimum Bits",
       "profanityFilter": "Profanity Filter",
+      "readBotMessages": "Read bot messages",
       "readCheerMessages": "Read Cheer Messages",
       "readCommandMessages": "Read Chat Commands",
       "readFullUrls": "Read Full URLs",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Expand Chat Acronyms"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Read aloud the chat messages of other bots, such as a game bot. WildcatTTS never reads its own messages."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Read Bot Messages"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Read Cheer Messages"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Read Full URLs"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Your AltStream connection expired or was revoked. In AltStream, open Settings, then Channel Bots, and select Generate Bot Token. Then sign in again."
+  },
+  "reauthBtn": {
+    "signInAgain": "Sign in again"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Announce Reward Redeems"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS Mode</strong>",
     "ttsPermission": "<strong>TTS Permission</strong>",
     "ttsReplacesProfanityWithMilder": "TTS replaces profanity with milder words before speaking. The filter uses the channel language and the viewer language. If language is set to Automatic, the filter uses the English list. Banned words still skip the full message.",
+    "ttsReward": "TTS reward",
     "ttsSkipsMessagesThatContain": "TTS skips messages that contain these words or phrases.",
     "turnOnOrTurnOff": "Turn on or turn off the text-to-speech engine",
     "viewerPrompt": "Viewer prompt",

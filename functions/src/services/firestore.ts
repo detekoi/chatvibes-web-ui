@@ -26,6 +26,10 @@ const COLLECTIONS = {
   TTS_USER_PREFS: "ttsUserPreferences",
   // One document per channel, written only by the bot.
   TTS_SPOTLIGHT_LOG: "ttsSpotlightLog",
+  // The AltStream allow-list. One document per login (lowercase); the document
+  // existing means the channel is approved. An administrator creates it before
+  // the channel signs in for the first time, when its AltStream id is not yet known.
+  ALTSTREAM_APPROVALS: "altstreamApprovals",
 } as const;
 
 export {

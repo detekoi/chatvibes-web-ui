@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "设置 WildcatTTS 朗读你的消息时的声音效果。你的偏好设置为全局设置，适用于所有频道。",
+    "thisPageIsForTwitch": "本页面面向 Twitch 观众。如果你在 AltStream 上观看，请在频道聊天中使用 <code>!tts</code> 聊天指令来设置你的语音。",
     "viewerSettings": "观众设置",
     "viewerTtsPreferences": "观众 TTS 偏好设置"
   },

@@ -41,13 +41,14 @@ WildcatTTS TTS bot management web application with:
   - Main pages: `index.html`, `dashboard.html`, `auth-complete.html`, `auth-error.html`
   - TypeScript compiles to JavaScript (edit `.ts` only!)
 
-- **Backend**: `/functions/index.js` - Express.js app as Cloud Function (Node.js 22)
-  - JWT sessions + Twitch OAuth with token refresh
+- **Backend**: `/functions/index.ts` (compiled to `functions/lib/index.js`, with routes in `functions/src/`) - Express.js app as Cloud Function (Node.js 24)
+  - JWT sessions + Twitch OAuth with token refresh, or AltStream sign-in with a bot token
   - Routes: `/auth/*`, `/api/bot/*`, `/api/auth/*`
 
 - **Database**: Firestore collections
   - `managedChannels` - Bot status, OAuth tokens (managed by this app)
   - `ttsChannelConfigs` - TTS settings (managed by main TTS app)
+  - Both are keyed by the broadcaster's ID: the Twitch user ID, or `as:<id>` for an AltStream channel
 
 ## CSS Architecture (shared with chatsage-web-ui)
 
@@ -103,9 +104,59 @@ Rules:
 - Bind the OAuth `state` to the browser with the one-use `__session` cookie set
   in `functions/src/auth/state.ts`. The cookie is not signed and needs no key.
   It holds an opaque nonce compared in constant time, plus the routing payload
-  (`t`, `c`) that previously traveled in `state`. It must stay host-only with no
+  (`t`, `c`) that previously traveled in `state`. A client can send any cookie,
+  so do not put a value in the payload that grants access. The import flow
+  puts a signed ticket (`k`) there, and the callback verifies the ticket again
+  before it writes to a channel. The cookie must stay host-only with no
   `Domain`. Keep `CALLBACK_URL` on the Hosting origin so that the cookie
   returns. Firebase Hosting drops every cookie except `__session`.
+
+## Platforms (Twitch and AltStream)
+
+- `functions/src/services/platform.ts` is a hand mirror of `tts-twitch/src/lib/platform.js`. Change
+  both together, and the other repos that use the same scheme. Twitch keys stay bare. AltStream keys
+  have the prefix `as:`: channel document key `as:<id>`, channel name `as:<login>`, viewer ID
+  `as:<id>`, and ignore-list key `altstream:<id>`. A `managedChannels` document carries `platform`
+  and `platformUserId`, and `channelName` stays the bare login. Use `platformOf`, `withPlatform`,
+  `stripPlatform`, `ignoreKey`, and `hasCapability`, not a test on the digits of an ID.
+- The session JWT carries a `platform` claim only for AltStream. A token with no claim is Twitch.
+  Only `auth/session.ts` signs a session. Each platform has an auth provider (`auth/providers.ts`).
+- AltStream signs in at `POST /auth/altstream/token` (`auth/altstreamLogin.ts`) with a pasted bot
+  token. The provider has AltStream look up the token. The token must not be revoked, and the owner
+  of the channel must have the `broadcaster` role. A first sign-in needs the document
+  `altstreamApprovals/{login}` (`tts-twitch/scripts/approve-altstream-channel.js` writes it). Then it
+  creates `managedChannels/as:<id>`, deletes the approval, and seeds `ttsChannelConfigs`, all in one
+  transaction. An approval works one time. To remove a channel, delete its `managedChannels`
+  document. To let it in again, approve it again. The token goes to
+  `users/{as:<id>}/private/altstream`. Never log it. The limits are 5 a minute for each IP and 20 a
+  minute for the whole service.
+- The viewer sign-in issues a session with `scope: "viewer"`. It skips the allow-list, so it must not
+  manage a channel. `authorizeChannelAccess` refuses it, and each other streamer route has
+  `requireBroadcasterSession` after `authenticateApiRequest`. The answer is `403` with
+  `code: "broadcaster_session_required"`. Add `requireBroadcasterSession` to each new streamer route.
+  The viewer routes (`/api/viewer/*`, `/api/auth/status`, `/api/shortlink`, `/api/tts/test`) accept
+  both sessions.
+- `/api/auth/status` returns `platform` and `capabilities`. For AltStream it also checks the stored
+  token with AltStream (cached five minutes) and returns `credentialStatus`. The page shows what a
+  platform has with `data-requires="<capability>"` and `data-platform-only` (`public/js/dashboard/platform.ts`).
+- A route that needs a Twitch feature calls `platformUnsupported` (`api/utils.ts`). It answers 400, not 401
+  or 403, with `code: "platform_unsupported"`, so the client does not sign the user out or read a mute.
+  `services/settingCapabilities.ts` lists the settings that need a capability. The settings route and
+  the Twitch import both use it.
+- `POST /api/bot/add` and `/remove` for AltStream register or remove the proxy subscription (consumer
+  `tts`) in `services/altstreamProxy.ts`. Add registers first, then sets `isActive`. Remove removes the
+  subscription first. If the proxy refuses, the answer is 502 `altstream_proxy_failed` and `isActive` does
+  not change. An AltStream channel picks its TTS reward in AltStream. The dashboard stores it as
+  `altstreamTtsRewardId`.
+- Import from Twitch (`POST /api/auth/twitch-import/start`, `services/twitchImport.ts`) copies a fixed list of
+  `ttsChannelConfigs` fields (`IMPORT_FIELDS`) after the owner signs in with Twitch with no scopes. It never
+  copies these: the OBS token, the ignore list, muted rewards, channel point rewards, viewer preferences,
+  and the YouTube fields. It also skips a setting that needs a capability AltStream lacks. If the channel already has
+  settings, the route answers 409 `import_needs_confirmation` until the body has `overwrite: true`.
+- AltStream settings are `ALTSTREAM_API_BASE`, `ALTSTREAM_PROXY_URL`, and `ALTSTREAM_PROXY_ADMIN_SECRET`.
+  The last one comes from the Secret Manager secret `altstream-proxy-admin-secret`, which
+  `firebase.json` maps in `secretEnvironmentVariables`. Create that secret before you deploy. Without the
+  URL or the secret, the proxy calls are skipped with a warning.
 
 ## Internationalization (`public/i18n/`, `public/js/common/i18n.ts`)
 

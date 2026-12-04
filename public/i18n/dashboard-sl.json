@@ -45,6 +45,12 @@
     "copy": "Kopiraj",
     "copyBrowserSourceUrl": "Kopiraj URL za Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Izberite nagrado, ustvarjeno na AltStreamu. Bot prebere sporočilo ob vsakem unovčenju te nagrade. WildcatTTS na AltStreamu ne more ustvarjati ali spreminjati nagrad."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Osvežite seznam"
+  },
   "cpDelete": {
     "disableDelete": "Onemogoči in izbriši"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Shrani"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Prenehajte uporabljati to nagrado"
+  },
   "cpTest": {
     "testRedeem": "Preizkusi vnovčitev"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentacija",
     "language": "Jezik",
     "pitch": "Višina glasu",
+    "platform": "Platforma",
     "quickLinks": "Hitre povezave",
     "service": "Storitev",
     "signedInAs": "Prijavljen kot",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Naznani dogodke"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Uvoz z mojega kanala Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Uvoz s Twitcha"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopirajte nastavitve TTS svojega kanala Twitch v ta kanal. Kopija vključuje glas, slog, višino glasu, hitrost, jezik, prepovedane besede, izgovorjave in možnosti branja klepeta. Ne vključuje vaše povezave za OBS, prezrtih uporabnikov, utišanih nagrad ali nastavitev za navijanja in YouTube. Vaš kanal Twitch se ne spremeni. WildcatTTS enkrat vpraša Twitch, kdo ste. Prijave v Twitch ne shrani."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Nalaganje nastavitev nadzorne plošče"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo pretakalec",
       "needBroadcaster": "Za dostop do nastavitev za streamerje se prijavite s svojim računom pretakalca.",
-      "needSignIn": "Za dostop do nadzorne plošče se prijavite s svojim računom Twitch."
+      "needSignIn": "Za dostop do nadzorne plošče se prijavite s svojim računom Twitch.",
+      "signInWithAltstream": "Prijavite se z AltStreamom"
     },
     "bannedWords": {
       "addFailed": "Prepovedane besede ni mogoče dodati.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Izbrišem nagrado Channel Points TTS?",
+      "confirmStop": "Želite prenehati uporabljati to nagrado? Nagrada ostane na AltStreamu.",
       "deleteFailed": "Brisanje ni uspelo.",
       "deleted": "Nagrada izbrisana.",
       "deletedTestMode": "Nagrada izbrisana (preizkusni način).",
@@ -176,11 +197,21 @@
       "never": "nikoli",
       "noReward": "Nagrada ni ustvarjena",
       "noRewardTestMode": "Nagrada ni ustvarjena (preizkusni način)",
+      "pickReward": "Najprej izberite nagrado.",
       "rewardId": "ID nagrade: {id}",
+      "rewardMissing": "Nagrada {id} (ni najdena na AltStreamu)",
+      "rewardNone": "Nobena nagrada ni izbrana",
+      "rewardOption": "{title} ({cost} točk)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Ni najdenih nagrad. Ustvarite nagrado na AltStreamu in nato osvežite seznam.",
+      "rewardsFailed": "Vaših nagrad z AltStreama ni mogoče naložiti.",
+      "rewardsLoaded": "Najdene nagrade na AltStreamu: {count}",
+      "rewardsLoading": "Nalaganje vaših nagrad …",
       "saveFailed": "Nastavitev za Channel Points ni mogoče shraniti.",
       "saved": "Nastavitve za Channel Points shranjene.",
       "savedTestMode": "Nastavitve za Channel Points shranjene (preizkusni način).",
       "saving": "Shranjevanje nastavitev za Channel Points…",
+      "stopped": "Bot ne bere več te nagrade.",
       "testCompleted": "Preizkus zaključen ({status}).",
       "testCompletedTestMode": "Preizkus zaključen (preizkusni način).",
       "testFailed": "Preizkus ni uspel.",
@@ -197,6 +228,20 @@
       "removeFailed": "Uporabnika ni mogoče odstraniti s seznama prezrtih.",
       "removeFailedReason": "{label} ni mogoče odstraniti: {reason}",
       "removeLabel": "Odstrani {label} s seznama prezrtih ({source, select, self {lastna odjava} other {utišal/a si ti}})"
+    },
+    "import": {
+      "alreadyImported": "Ta kanal je že uvozil nastavitve s Twitcha.",
+      "cancelled": "Uvoz je bil preklican. Nič se ni spremenilo.",
+      "confirmReplace": "Ta kanal že ima nastavitve. Uvoz zamenja {count} od njih. Želite nadaljevati?",
+      "confirmStart": "Želite kopirati nastavitve TTS svojega kanala Twitch v ta kanal? Vaš kanal Twitch se ne spremeni.",
+      "demo": "Uvoz ni na voljo v preizkusnem načinu.",
+      "failed": "Uvoz se ni dokončal. Poskusite znova.",
+      "invalid": "Povezava za uvoz je potekla. Znova zaženite uvoz.",
+      "needsConfirmation": "Ta kanal ima lastne nastavitve. Znova zaženite uvoz in potrdite zamenjavo.",
+      "noSource": "Vaš kanal Twitch nima nastavitev TTS za uvoz.",
+      "ok": "Nastavitve, uvožene s Twitcha: {count}",
+      "startFailed": "Uvoza ni mogoče zagnati. Poskusite znova.",
+      "starting": "Odpiranje Twitcha …"
     },
     "lookup": {
       "button": "Poišči glas",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Razširi kratice v klepetu",
       "minimumBits": "Najmanjše število bits",
       "profanityFilter": "Filter kletvic",
+      "readBotMessages": "Branje sporočil botov",
       "readCheerMessages": "Preberi sporočila ob cheerih",
       "readCommandMessages": "Beri ukaze v klepetu",
       "readFullUrls": "Preberi celotne URL-je",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Razširi kratice v klepetu"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Na glas prebere sporočila drugih botov v klepetu, na primer bota za igre. WildcatTTS nikoli ne prebere lastnih sporočil."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Branje sporočil botov"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Preberi sporočila ob cheerih"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Preberi celotne naslove URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Vaša povezava s storitvijo AltStream je potekla ali je bila preklicana. V storitvi AltStream odprite Settings, nato Channel Bots in izberite Generate Bot Token. Nato se znova prijavite."
+  },
+  "reauthBtn": {
+    "signInAgain": "Prijavite se znova"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Napovej unovčitve nagrad"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Način TTS</strong>",
     "ttsPermission": "<strong>Dovoljenje za TTS</strong>",
     "ttsReplacesProfanityWithMilder": "TTS pred izgovorjavo nadomesti kletvice z blažjimi besedami. Filter uporablja jezik kanala in jezik gledalca. Če je jezik nastavljen na Samodejno, filter uporabi angleški seznam. Prepovedane besede še vedno preskočijo celotno sporočilo.",
+    "ttsReward": "Nagrada TTS",
     "ttsSkipsMessagesThatContain": "TTS preskoči sporočila, ki vsebujejo te besede ali fraze.",
     "turnOnOrTurnOff": "Vklopi ali izklopi pogon za pretvorbo besedila v govor",
     "viewerPrompt": "Poziv za gledalca",

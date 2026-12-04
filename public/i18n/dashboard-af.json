@@ -45,6 +45,12 @@
     "copy": "Kopieer",
     "copyBrowserSourceUrl": "Kopieer Browser Source-URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Kies 'n beloning wat jy op AltStream gemaak het. Die bot lees die boodskap van elke inwisseling van hierdie beloning. WildcatTTS kan nie belonings op AltStream maak of verander nie."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Verfris lys"
+  },
   "cpDelete": {
     "disableDelete": "Deaktiveer en skrap"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Stoor"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Hou op om hierdie beloning te gebruik"
+  },
   "cpTest": {
     "testRedeem": "Toets inruiling"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentasie",
     "language": "Taal",
     "pitch": "Toonhoogte",
+    "platform": "Platform",
     "quickLinks": "Vinnige skakels",
     "service": "Diens",
     "signedInAs": "Aangemeld as",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Kondig gebeure aan"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Voer in vanaf my Twitch-kanaal"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Voer in vanaf Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopieer die TTS-instellings van jou Twitch-kanaal na hierdie kanaal. Die kopie sluit stem, styl, toonhoogte, spoed, taal, verbode woorde, uitsprake en kletsleesopsies in. Dit sluit nie jou OBS-skakel, geïgnoreerde gebruikers, gedempte belonings of die instellings vir cheers en YouTube in nie. Jou Twitch-kanaal verander nie. WildcatTTS vra Twitch een keer wie jy is. Dit behou nie die Twitch-aanmelding nie."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Laai kontroleskerminstellings"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo-streamer",
       "needBroadcaster": "Meld aan met jou uitsaaierrekening om toegang tot stroominstellings te kry.",
-      "needSignIn": "Meld aan met jou Twitch-rekening om toegang tot die kontroleskerm te kry."
+      "needSignIn": "Meld aan met jou Twitch-rekening om toegang tot die kontroleskerm te kry.",
+      "signInWithAltstream": "Meld aan met AltStream"
     },
     "bannedWords": {
       "addFailed": "Kan nie verbode woord byvoeg nie.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Skrap die Channel Points-TTS-beloning?",
+      "confirmStop": "Hou op om hierdie beloning te gebruik? Die beloning bly op AltStream.",
       "deleteFailed": "Skrap het misluk.",
       "deleted": "Beloning geskrap.",
       "deletedTestMode": "Beloning geskrap (toetsmodus).",
@@ -176,11 +197,21 @@
       "never": "nooit",
       "noReward": "Geen beloning geskep nie",
       "noRewardTestMode": "Geen beloning geskep nie (toetsmodus)",
+      "pickReward": "Kies eers 'n beloning.",
       "rewardId": "Beloning-ID: {id}",
+      "rewardMissing": "Beloning {id} (nie op AltStream gevind nie)",
+      "rewardNone": "Geen beloning gekies nie",
+      "rewardOption": "{title} ({cost} punte)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Geen belonings gevind nie. Skep 'n beloning op AltStream en verfris dan die lys.",
+      "rewardsFailed": "Kan nie jou AltStream-belonings laai nie.",
+      "rewardsLoaded": "Belonings op AltStream gevind: {count}",
+      "rewardsLoading": "Laai tans jou belonings…",
       "saveFailed": "Kan nie Channel Points-instellings stoor nie.",
       "saved": "Channel Points-instellings gestoor.",
       "savedTestMode": "Channel Points-instellings gestoor (toetsmodus).",
       "saving": "Stoor tans Channel Points-instellings…",
+      "stopped": "Die bot lees nie meer hierdie beloning nie.",
       "testCompleted": "Toets voltooi ({status}).",
       "testCompletedTestMode": "Toets voltooi (toetsmodus).",
       "testFailed": "Toets het misluk.",
@@ -197,6 +228,20 @@
       "removeFailed": "Kan nie gebruiker van ignoreerlys verwyder nie.",
       "removeFailedReason": "Kan nie {label} verwyder nie: {reason}",
       "removeLabel": "Verwyder {label} van die ignoreerlys ({source, select, self {het self onttrek} other {gedemp deur jou}})"
+    },
+    "import": {
+      "alreadyImported": "Hierdie kanaal het voorheen instellings vanaf Twitch ingevoer.",
+      "cancelled": "Die invoer is gekanselleer. Niks het verander nie.",
+      "confirmReplace": "Hierdie kanaal het reeds instellings. Die invoer vervang {count} daarvan. Gaan voort?",
+      "confirmStart": "Kopieer die TTS-instellings van jou Twitch-kanaal na hierdie kanaal? Jou Twitch-kanaal verander nie.",
+      "demo": "Die invoer is nie in toetsmodus beskikbaar nie.",
+      "failed": "Die invoer het nie voltooi nie. Probeer weer.",
+      "invalid": "Die invoerskakel het verval. Begin die invoer weer.",
+      "needsConfirmation": "Hierdie kanaal het sy eie instellings. Begin die invoer weer en bevestig die vervanging.",
+      "noSource": "Jou Twitch-kanaal het geen TTS-instellings om in te voer nie.",
+      "ok": "Instellings vanaf Twitch ingevoer: {count}",
+      "startFailed": "Kan nie die invoer begin nie. Probeer weer.",
+      "starting": "Maak tans Twitch oop…"
     },
     "lookup": {
       "button": "Soek stem",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Brei kletsakronieme uit",
       "minimumBits": "Minimum bits",
       "profanityFilter": "Vloektaalfilter",
+      "readBotMessages": "Lees botboodskappe",
       "readCheerMessages": "Lees cheer-boodskappe",
       "readCommandMessages": "Lees kletsopdragte",
       "readFullUrls": "Lees volledige URL's",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Brei kletsakronieme uit"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Lees die kletsboodskappe van ander bots, soos 'n speletjiebot, hardop voor. WildcatTTS lees nooit sy eie boodskappe nie."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Lees botboodskappe"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Lees cheer-boodskappe"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Lees volledige URL's"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Jou AltStream-verbinding het verval of is ingetrek. Maak Settings in AltStream oop, dan Channel Bots, en kies Generate Bot Token. Meld dan weer aan."
+  },
+  "reauthBtn": {
+    "signInAgain": "Meld weer aan"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Kondig beloning-inlossings aan"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS-modus</strong>",
     "ttsPermission": "<strong>TTS-toestemming</strong>",
     "ttsReplacesProfanityWithMilder": "TTS vervang kru taal met sagter woorde voor dit praat. Die filter gebruik die kanaaltaal en die kykerstaal. As taal op Outomaties gestel is, gebruik die filter die Engelse lys. Verbode woorde slaan steeds die hele boodskap oor.",
+    "ttsReward": "TTS-beloning",
     "ttsSkipsMessagesThatContain": "TTS slaan boodskappe oor wat hierdie woorde of frases bevat.",
     "turnOnOrTurnOff": "Skakel die teks-na-spraak-enjin aan of af",
     "viewerPrompt": "Kykersopdrag",

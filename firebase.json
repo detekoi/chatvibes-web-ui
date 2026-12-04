@@ -31,6 +31,10 @@
         {
           "key": "GEMINI_API_KEY",
           "secret": "GEMINI_API_KEY"
+        },
+        {
+          "key": "ALTSTREAM_PROXY_ADMIN_SECRET",
+          "secret": "altstream-proxy-admin-secret"
         }
       ],
       "ignore": [

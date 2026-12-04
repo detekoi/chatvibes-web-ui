@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Kopyahin ang token at i-paste ito sa kahon sa ibaba.",
+    "createABotTokenName": "I-type ang pangalan ng bot na WildcatTTS, pagkatapos ay piliin ang Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Nagpapatakbo ako ng AltStream channel</span>",
+    "openTheSettingsOfYour": "Sa AltStream, buksan ang Settings, pagkatapos ay Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream bot token"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Mag-sign in gamit ang AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Sinumang may hawak ng token na ito ay maaaring magbukas ng iyong dashboard. Panatilihin itong pribado. Upang tapusin ang access, buksan ang Settings, pagkatapos ay Channel Bots, at piliin ang Revoke sa tabi ng token."
+  },
   "kofiClose": {
     "closeSupportDialog": "Isara ang dialog ng suporta"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Pamamahala ng WildcatTTS text-to-speech bot para sa mga Twitch channel, streamer, at viewer."
   },
   "msg": {
+    "altstream": {
+      "failed": "Hindi ka mai-sign in. Subukan ulit.",
+      "requestAccess": "Humiling ng access",
+      "signedIn": "Naka-sign in na. Binubuksan ang iyong dashboard…",
+      "signingIn": "Nagsa-sign in…",
+      "tokenRequired": "I-paste muna ang iyong bot token.",
+      "toggleToken": "Ipakita ang token"
+    },
     "kofi": {
       "iframeTitle": "Suportahan si parfaitfair sa Ko-fi"
     }

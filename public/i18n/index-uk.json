@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Скопіюйте токен і вставте його в поле нижче.",
+    "createABotTokenName": "Введіть ім'я бота WildcatTTS, а потім виберіть «Generate Bot Token».",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Я веду канал на AltStream</span>",
+    "openTheSettingsOfYour": "В AltStream відкрийте «Settings», потім — «Channel Bots»."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Токен бота AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Увійти через AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Будь-хто, хто має цей токен, може відкрити вашу панель керування. Зберігайте його в таємниці. Щоб припинити доступ, відкрийте «Settings», потім — «Channel Bots», і виберіть «Revoke» поруч із токеном."
+  },
   "kofiClose": {
     "closeSupportDialog": "Закрити вікно підтримки"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Керування ботом озвучення тексту WildcatTTS для Twitch-каналів, стрімерів і глядачів."
   },
   "msg": {
+    "altstream": {
+      "failed": "Не вдається увійти. Спробуйте ще раз.",
+      "requestAccess": "Запитати доступ",
+      "signedIn": "Вхід виконано. Відкриваємо панель керування…",
+      "signingIn": "Виконується вхід…",
+      "tokenRequired": "Спочатку вставте токен бота.",
+      "toggleToken": "Показати токен"
+    },
     "kofi": {
       "iframeTitle": "Підтримати parfaitfair на Ko-fi"
     }

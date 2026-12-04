@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Vel korleis meldingane dine skal høyrast ut når WildcatTTS les dei. Innstillingane dine er globale og gjeld for alle kanalar.",
+    "thisPageIsForTwitch": "Denne sida er for Twitch-sjåarar. Om du ser på AltStream, bruk <code>!tts</code>-chatkommandoane i chatten til kanalen for å stille inn stemma di.",
     "viewerSettings": "Sjåarinnstillingar",
     "viewerTtsPreferences": "TTS-innstillingar for sjåarar"
   },

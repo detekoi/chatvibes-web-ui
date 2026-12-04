@@ -1,6 +1,7 @@
 import { fetchWithAuth } from '../common/api.js';
 import { copyToClipboard, showToast } from '../common/ui.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
+import { channelNameFor } from '../common/auth.js';
 
 /**
  * OBS module elements
@@ -26,7 +27,7 @@ interface ObsContext {
  * OBS module services
  */
 interface ObsServices {
-  getLoggedInUser: () => { login: string; id: string; displayName: string } | null;
+  getLoggedInUser: () => { login: string; id: string; displayName: string; platform?: 'twitch' | 'altstream' } | null;
 }
 
 /**
@@ -60,7 +61,7 @@ export function initObsModule(
   async function loadExistingTtsUrl(userLoginName: string): Promise<void> {
     if (!ttsUrlField) return;
     if (testMode) {
-      ttsUrlField.value = `https://example.com/tts/test?channel=${encodeURIComponent(userLoginName || 'demo')}`;
+      ttsUrlField.value = `https://example.com/tts/test?channel=${encodeURIComponent(channelNameFor(getLoggedInUser()) || userLoginName || 'demo')}`;
       ttsUrlField.placeholder = t('msg.obs.testModeUrl');
       return;
     }
@@ -92,7 +93,7 @@ export function initObsModule(
   async function updateTtsUrl(userLoginName: string): Promise<void> {
     if (!ttsUrlField) return;
     if (testMode) {
-      ttsUrlField.value = `https://example.com/tts/new-test-url?channel=${encodeURIComponent(userLoginName || 'demo')}`;
+      ttsUrlField.value = `https://example.com/tts/new-test-url?channel=${encodeURIComponent(channelNameFor(getLoggedInUser()) || userLoginName || 'demo')}`;
       ttsUrlField.placeholder = t('msg.obs.testModeUrl');
       showToast(t('msg.obs.urlGeneratedTestMode'), 'success');
       return;

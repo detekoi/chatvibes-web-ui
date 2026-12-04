@@ -1,4 +1,5 @@
 import { showToast } from '../common/ui.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
 
 export interface PronunciationsModule {
@@ -126,7 +127,7 @@ export function initPronunciationsModule(
         }
 
         try {
-            const response = await fetch(`${apiPrefix}/tts/pronunciations/channel/${user.login}`, {
+            const response = await fetch(`${apiPrefix}/tts/pronunciations/channel/${channelNameFor(user)}`, {
                 method: 'POST',
                 headers: authHeaders(),
                 body: JSON.stringify({ match, say })
@@ -157,7 +158,7 @@ export function initPronunciationsModule(
         }
 
         try {
-            const response = await fetch(`${apiPrefix}/tts/pronunciations/channel/${user.login}`, {
+            const response = await fetch(`${apiPrefix}/tts/pronunciations/channel/${channelNameFor(user)}`, {
                 method: 'DELETE',
                 headers: authHeaders(),
                 body: JSON.stringify({ match })

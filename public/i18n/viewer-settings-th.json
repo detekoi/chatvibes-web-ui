@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "กำหนดเสียงข้อความของคุณเมื่อ WildcatTTS อ่านออกเสียง การตั้งค่าของคุณเป็นแบบสากลและมีผลกับทุกช่อง",
+    "thisPageIsForTwitch": "หน้านี้สำหรับผู้ชม Twitch หากคุณรับชมบน AltStream ให้ใช้คำสั่งแชท <code>!tts</code> ในแชทของช่องเพื่อตั้งค่าเสียงของคุณ",
     "viewerSettings": "การตั้งค่าผู้ชม",
     "viewerTtsPreferences": "การตั้งค่า TTS ของผู้ชม"
   },

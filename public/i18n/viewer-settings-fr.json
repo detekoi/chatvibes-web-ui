@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Configurez la voix de vos messages lorsqu'ils sont lus par WildcatTTS. Vos préférences sont globales et s'appliquent à toutes les chaînes.",
+    "thisPageIsForTwitch": "Cette page est destinée aux spectateurs Twitch. Si vous regardez sur AltStream, utilisez les commandes <code>!tts</code> dans le chat de la chaîne pour définir votre voix.",
     "viewerSettings": "Paramètres spectateur",
     "viewerTtsPreferences": "Préférences TTS spectateur"
   },

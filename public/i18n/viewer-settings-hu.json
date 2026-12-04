@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Állítsd be, hogyan hangzanak az üzeneteid, amikor a WildcatTTS felolvassa őket. A beállításaid globálisak, és minden csatornára érvényesek.",
+    "thisPageIsForTwitch": "Ez az oldal a Twitch-nézőknek szól. Ha AltStreamen nézed a közvetítést, használd a <code>!tts</code> chatparancsokat a csatorna chatjében a hangod beállításához.",
     "viewerSettings": "Nézői beállítások",
     "viewerTtsPreferences": "Nézői TTS-beállítások"
   },

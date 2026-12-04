@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Copia il token e incollalo nella casella qui sotto.",
+    "createABotTokenName": "Digita il nome del bot WildcatTTS, poi seleziona Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Gestisco un canale AltStream</span>",
+    "openTheSettingsOfYour": "Su AltStream, apri Settings, poi Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Token bot AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Accedi con AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Chiunque abbia questo token può aprire la tua dashboard. Mantienilo privato. Per terminare l'accesso, apri Settings, poi Channel Bots, e seleziona Revoke accanto al token."
+  },
   "kofiClose": {
     "closeSupportDialog": "Chiudi finestra di supporto"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Gestione bot text-to-speech WildcatTTS per canali Twitch, streamer e spettatori."
   },
   "msg": {
+    "altstream": {
+      "failed": "Impossibile effettuare l'accesso. Riprova.",
+      "requestAccess": "Richiedi accesso",
+      "signedIn": "Accesso effettuato. Apertura della dashboard…",
+      "signingIn": "Accesso in corso…",
+      "tokenRequired": "Incolla prima il token del bot.",
+      "toggleToken": "Mostra token"
+    },
     "kofi": {
       "iframeTitle": "Supporta parfaitfair su Ko-fi"
     }

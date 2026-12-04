@@ -45,6 +45,12 @@
     "copy": "कॉपी करें",
     "copyBrowserSourceUrl": "Browser Source URL कॉपी करें"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "AltStream पर बनाया गया कोई रिवॉर्ड चुनें। बॉट इस रिवॉर्ड के हर रिडेम्पशन का संदेश पढ़ता है। WildcatTTS AltStream पर रिवॉर्ड बना या बदल नहीं सकता।"
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "सूची रीफ़्रेश करें"
+  },
   "cpDelete": {
     "disableDelete": "अक्षम करें और हटाएं"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "सहेजें"
   },
+  "cpStop": {
+    "stopUsingThisReward": "इस रिवॉर्ड का उपयोग बंद करें"
+  },
   "cpTest": {
     "testRedeem": "टेस्ट रिडीम"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>दस्तावेज़",
     "language": "भाषा",
     "pitch": "पिच",
+    "platform": "प्लेटफ़ॉर्म",
     "quickLinks": "त्वरित लिंक",
     "service": "सेवा",
     "signedInAs": "के रूप में साइन इन हैं",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "इवेंट्स की घोषणा करें"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "मेरे Twitch चैनल से इम्पोर्ट करें"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Twitch से इम्पोर्ट करें"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "अपने Twitch चैनल की TTS सेटिंग्स इस चैनल पर कॉपी करें। इस कॉपी में वॉइस, शैली, पिच, गति, भाषा, प्रतिबंधित शब्द, उच्चारण और चैट पढ़ने के विकल्प शामिल हैं। इसमें आपका OBS लिंक, अनदेखे किए गए उपयोगकर्ता, म्यूट किए गए रिवॉर्ड, या चीयर्स और YouTube की सेटिंग्स शामिल नहीं हैं। आपका Twitch चैनल नहीं बदलता। WildcatTTS एक बार Twitch से आपकी पहचान पूछता है और Twitch साइन-इन सहेजकर नहीं रखता।"
+  },
   "loadingBar": {
     "loadingDashboardSettings": "डैशबोर्ड सेटिंग्स लोड हो रही हैं"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "डेमो स्ट्रीमर",
       "needBroadcaster": "स्ट्रीमर सेटिंग्स ऐक्सेस करने के लिए अपने ब्रॉडकास्टर खाते से साइन इन करें।",
-      "needSignIn": "डैशबोर्ड ऐक्सेस करने के लिए अपने Twitch खाते से साइन इन करें।"
+      "needSignIn": "डैशबोर्ड ऐक्सेस करने के लिए अपने Twitch खाते से साइन इन करें।",
+      "signInWithAltstream": "AltStream से साइन इन करें"
     },
     "bannedWords": {
       "addFailed": "प्रतिबंधित शब्द नहीं जोड़ा जा सका।",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Channel Points TTS रिवॉर्ड हटाएं?",
+      "confirmStop": "इस रिवॉर्ड का उपयोग बंद करें? रिवॉर्ड AltStream पर बना रहेगा।",
       "deleteFailed": "हटाना विफल रहा।",
       "deleted": "रिवॉर्ड हटा दिया गया।",
       "deletedTestMode": "रिवॉर्ड हटा दिया गया (टेस्ट मोड)।",
@@ -176,11 +197,21 @@
       "never": "कभी नहीं",
       "noReward": "कोई रिवॉर्ड नहीं बनाया गया",
       "noRewardTestMode": "कोई रिवॉर्ड नहीं बनाया गया (टेस्ट मोड)",
+      "pickReward": "पहले एक रिवॉर्ड चुनें।",
       "rewardId": "रिवॉर्ड ID: {id}",
+      "rewardMissing": "रिवॉर्ड {id} (AltStream पर नहीं मिला)",
+      "rewardNone": "कोई रिवॉर्ड नहीं चुना गया",
+      "rewardOption": "{title} ({cost} पॉइंट्स)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "कोई रिवॉर्ड नहीं मिला। AltStream पर एक रिवॉर्ड बनाएं, फिर सूची रीफ़्रेश करें।",
+      "rewardsFailed": "आपके AltStream रिवॉर्ड लोड नहीं हो सके।",
+      "rewardsLoaded": "AltStream पर मिले रिवॉर्ड: {count}",
+      "rewardsLoading": "आपके रिवॉर्ड लोड हो रहे हैं…",
       "saveFailed": "Channel Points सेटिंग्स सहेजी नहीं जा सकीं।",
       "saved": "Channel Points सेटिंग्स सहेजी गईं।",
       "savedTestMode": "Channel Points सेटिंग्स सहेजी गईं (टेस्ट मोड)।",
       "saving": "Channel Points सेटिंग्स सहेजी जा रही हैं…",
+      "stopped": "बॉट अब इस रिवॉर्ड को नहीं पढ़ता।",
       "testCompleted": "टेस्ट पूरा हुआ ({status})।",
       "testCompletedTestMode": "टेस्ट पूरा हुआ (टेस्ट मोड)।",
       "testFailed": "टेस्ट विफल रहा।",
@@ -197,6 +228,20 @@
       "removeFailed": "उपयोगकर्ता को अनदेखा सूची से नहीं हटाया जा सका।",
       "removeFailedReason": "{label} को हटाया नहीं जा सका: {reason}",
       "removeLabel": "{label} को अनदेखा सूची से हटाएं ({source, select, self {खुद ऑप्ट आउट किया} other {आपके द्वारा म्यूट किया गया}})"
+    },
+    "import": {
+      "alreadyImported": "इस चैनल ने पहले भी Twitch से सेटिंग्स इम्पोर्ट की हैं।",
+      "cancelled": "इम्पोर्ट रद्द कर दिया गया। कुछ भी नहीं बदला।",
+      "confirmReplace": "इस चैनल में पहले से सेटिंग्स मौजूद हैं। इम्पोर्ट करने पर इनमें से {count} सेटिंग्स बदल जाएंगी। जारी रखें?",
+      "confirmStart": "अपने Twitch चैनल की TTS सेटिंग्स इस चैनल पर कॉपी करें? आपका Twitch चैनल नहीं बदलेगा।",
+      "demo": "टेस्ट मोड में इम्पोर्ट उपलब्ध नहीं है।",
+      "failed": "इम्पोर्ट पूरा नहीं हो सका। फिर से प्रयास करें।",
+      "invalid": "इम्पोर्ट लिंक की समय-सीमा समाप्त हो गई। इम्पोर्ट फिर से शुरू करें।",
+      "needsConfirmation": "इस चैनल की अपनी सेटिंग्स हैं। इम्पोर्ट फिर से शुरू करें और बदलाव की पुष्टि करें।",
+      "noSource": "आपके Twitch चैनल में इम्पोर्ट करने के लिए कोई TTS सेटिंग नहीं है।",
+      "ok": "Twitch से इम्पोर्ट की गई सेटिंग्स: {count}",
+      "startFailed": "इम्पोर्ट शुरू नहीं हो सका। फिर से प्रयास करें।",
+      "starting": "Twitch खुल रहा है…"
     },
     "lookup": {
       "button": "Voice खोजें",
@@ -275,6 +320,7 @@
       "expandAcronyms": "चैट संक्षिप्त रूप विस्तृत करें",
       "minimumBits": "न्यूनतम Bits",
       "profanityFilter": "अपशब्द फ़िल्टर",
+      "readBotMessages": "बॉट संदेश पढ़ें",
       "readCheerMessages": "Cheer संदेश पढ़ें",
       "readCommandMessages": "चैट कमांड पढ़ें",
       "readFullUrls": "पूरे URLs पढ़ें",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "चैट Acronyms का विस्तार करें"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "अन्य बॉट्स, जैसे गेम बॉट के चैट संदेश ज़ोर से पढ़ें। WildcatTTS कभी अपने संदेश नहीं पढ़ता।"
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "बॉट संदेश पढ़ें"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Cheer संदेश पढ़ें"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "पूरे URL पढ़ें"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "आपका AltStream कनेक्शन समाप्त हो गया है या रद्द कर दिया गया है। AltStream में, Settings खोलें, फिर Channel Bots पर जाएँ और Generate Bot Token चुनें। फिर से साइन इन करें।"
+  },
+  "reauthBtn": {
+    "signInAgain": "दोबारा साइन इन करें"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "इनाम रिडीम की घोषणा करें"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS मोड</strong>",
     "ttsPermission": "<strong>TTS अनुमति</strong>",
     "ttsReplacesProfanityWithMilder": "TTS बोलने से पहले अपशब्दों को सौम्य शब्दों से बदल देता है। यह फ़िल्टर चैनल की भाषा और दर्शक की भाषा का उपयोग करता है। यदि भाषा 'ऑटोमैटिक' पर सेट है, तो फ़िल्टर अंग्रेज़ी सूची का उपयोग करता है। प्रतिबंधित शब्दों वाले पूरे संदेश को छोड़ दिया जाएगा।",
+    "ttsReward": "TTS रिवॉर्ड",
     "ttsSkipsMessagesThatContain": "TTS उन संदेशों को छोड़ देता है जिनमें ये शब्द या वाक्यांश होते हैं।",
     "turnOnOrTurnOff": "टेक्स्ट-टू-स्पीच इंजन चालू या बंद करें",
     "viewerPrompt": "दर्शक प्रॉम्प्ट",

@@ -12,6 +12,8 @@ export interface UserInfo {
   login: string;
   id: string;
   displayName: string;
+  /** Absent reads as Twitch. */
+  platform?: 'twitch' | 'altstream';
 }
 
 /**
@@ -48,6 +50,8 @@ export interface TtsSettings {
   readFullUrls?: boolean;
   readCheerMessages?: boolean;
   readCommandMessages?: boolean;
+  /** AltStream: read the chat messages of other bots. Absent reads as false. */
+  readBotMessages?: boolean;
   bitsMinimumAmount?: number;
   voiceId?: string;
   emotion?: string;
@@ -72,7 +76,7 @@ export interface TtsSettings {
    */
   mutedRewardIds?: Record<string, StoredMutedRewardValue>;
   /** The TTS reward the dashboard manages; it is never in the announcement list. */
-  channelPoints?: { rewardId?: string | null; enabled?: boolean };
+  channelPoints?: { rewardId?: string | null; altstreamTtsRewardId?: string | null; enabled?: boolean };
   bannedWords?: string[];
   voiceVolumes?: Record<string, number>;
   youtubeEnabled?: boolean;

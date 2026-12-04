@@ -1,4 +1,5 @@
 import { showToast } from '../common/ui.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, t } from '../common/i18n.js';
 
 /**
@@ -356,7 +357,7 @@ export function initMutedRewardsModule(
       return;
     }
     try {
-      const response = await fetch(`${apiPrefix}/tts/muted-rewards/channel/${user.login.toLowerCase()}`, {
+      const response = await fetch(`${apiPrefix}/tts/muted-rewards/channel/${channelNameFor(user)}`, {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ rewardId: reward.id, title: reward.title }),
@@ -403,7 +404,7 @@ export function initMutedRewardsModule(
       return;
     }
     try {
-      const response = await fetch(`${apiPrefix}/tts/muted-rewards/channel/${user.login.toLowerCase()}`, {
+      const response = await fetch(`${apiPrefix}/tts/muted-rewards/channel/${channelNameFor(user)}`, {
         method: 'DELETE',
         headers: authHeaders(),
         body: JSON.stringify({ rewardId }),

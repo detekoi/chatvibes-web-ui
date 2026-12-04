@@ -45,6 +45,12 @@
     "copy": "Kopyahin",
     "copyBrowserSourceUrl": "Kopyahin ang Browser Source URL"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Pumili ng reward na ginawa mo sa AltStream. Babasahin ng bot ang mensahe ng bawat pag-redeem sa reward na ito. Hindi makakagawa o makakapagbago ng mga reward ang WildcatTTS sa AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "I-refresh ang listahan"
+  },
   "cpDelete": {
     "disableDelete": "I-disable at I-delete"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "I-save"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Ihinto ang paggamit ng reward na ito"
+  },
   "cpTest": {
     "testRedeem": "Subukan ang redeem"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Dokumentasyon",
     "language": "Wika",
     "pitch": "Pitch",
+    "platform": "Platform",
     "quickLinks": "Mga quick link",
     "service": "Serbisyo",
     "signedInAs": "Naka-sign in bilang",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "I-anunsyo ang mga Kaganapan"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "I-import mula sa aking Twitch channel"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "I-import mula sa Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Kopyahin ang mga setting ng TTS ng Twitch channel mo sa channel na ito. Kasama sa kopya ang boses, istilo, pitch, bilis, wika, mga bawal na salita, mga pagbigkas, at mga opsyon sa pagbabasa ng chat. Hindi kasama rito ang link mo sa OBS, mga binalewalang user, mga naka-mute na reward, o ang mga setting para sa cheers at YouTube. Hindi magbabago ang Twitch channel mo. Minsan lang tatanungin ng WildcatTTS ang Twitch kung sino ka. Hindi nito pinapanatili ang sign-in sa Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "Nilo-load ang mga setting ng dashboard"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Demo Streamer",
       "needBroadcaster": "Mag-sign in gamit ang iyong broadcaster account para ma-access ang mga setting ng streamer.",
-      "needSignIn": "Mag-sign in gamit ang iyong Twitch account para ma-access ang dashboard."
+      "needSignIn": "Mag-sign in gamit ang iyong Twitch account para ma-access ang dashboard.",
+      "signInWithAltstream": "Mag-sign in gamit ang AltStream"
     },
     "bannedWords": {
       "addFailed": "Hindi maidagdag ang bawal na salita.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "I-delete ang Channel Points TTS reward?",
+      "confirmStop": "Ihinto ang paggamit sa reward na ito? Mananatili ang reward sa AltStream.",
       "deleteFailed": "Nabigo ang pag-delete.",
       "deleted": "Na-delete ang reward.",
       "deletedTestMode": "Na-delete ang reward (test mode).",
@@ -176,11 +197,21 @@
       "never": "kailanman",
       "noReward": "Walang ginawang reward",
       "noRewardTestMode": "Walang ginawang reward (test mode)",
+      "pickReward": "Pumili muna ng reward.",
       "rewardId": "Reward ID: {id}",
+      "rewardMissing": "Reward {id} (hindi mahanap sa AltStream)",
+      "rewardNone": "Walang napiling reward",
+      "rewardOption": "{title} ({cost} puntos)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "Walang nahanap na reward. Gumawa ng reward sa AltStream, pagkatapos ay i-refresh ang listahan.",
+      "rewardsFailed": "Hindi ma-load ang mga reward mo sa AltStream.",
+      "rewardsLoaded": "Mga nahanap na reward sa AltStream: {count}",
+      "rewardsLoading": "Nilo-load ang mga reward mo…",
       "saveFailed": "Hindi mai-save ang mga setting ng Channel Points.",
       "saved": "Na-save ang mga setting ng Channel Points.",
       "savedTestMode": "Na-save ang mga setting ng Channel Points (test mode).",
       "saving": "Sini-save ang mga setting ng Channel Points…",
+      "stopped": "Hindi na binabasa ng bot ang reward na ito.",
       "testCompleted": "Nakumpleto ang test ({status}).",
       "testCompletedTestMode": "Nakumpleto ang test (test mode).",
       "testFailed": "Nabigo ang test.",
@@ -197,6 +228,20 @@
       "removeFailed": "Hindi maalis ang user mula sa ignore list.",
       "removeFailedReason": "Hindi maalis ang {label}: {reason}",
       "removeLabel": "Alisin ang {label} mula sa ignore list ({source, select, self {nag-opt out mismo} other {na-mute mo}})"
+    },
+    "import": {
+      "alreadyImported": "Nag-import na dati ang channel na ito ng mga setting mula sa Twitch.",
+      "cancelled": "Kinansela ang pag-import. Walang nagbago.",
+      "confirmReplace": "May mga setting na ang channel na ito. Papalitan ng pag-import ang {count} sa mga ito. Magpatuloy?",
+      "confirmStart": "Kopyahin ang mga setting ng TTS ng Twitch channel mo sa channel na ito? Hindi magbabago ang Twitch channel mo.",
+      "demo": "Hindi available ang pag-import sa test mode.",
+      "failed": "Hindi natapos ang pag-import. Subukan ulit.",
+      "invalid": "Nag-expire ang link sa pag-import. Simulan ulit ang pag-import.",
+      "needsConfirmation": "May sariling mga setting ang channel na ito. Simulan ulit ang pag-import at kumpirmahin ang pagpapalit.",
+      "noSource": "Walang mga setting ng TTS sa Twitch channel mo na mai-import.",
+      "ok": "Mga na-import na setting mula sa Twitch: {count}",
+      "startFailed": "Hindi masimulan ang pag-import. Subukan ulit.",
+      "starting": "Binubuksan ang Twitch…"
     },
     "lookup": {
       "button": "Hanapin ang Voice",
@@ -275,6 +320,7 @@
       "expandAcronyms": "I-expand ang mga Chat Acronym",
       "minimumBits": "Minimum na Bits",
       "profanityFilter": "Filter ng Pagmumura",
+      "readBotMessages": "Basahin ang mga mensahe ng bot",
       "readCheerMessages": "Basahin ang mga Mensahe ng Cheer",
       "readCommandMessages": "Basahin ang mga Chat Command",
       "readFullUrls": "Basahin ang Buong mga URL",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "I-expand ang mga Chat Acronym"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Basahin nang malakas ang mga mensahe sa chat ng ibang bot, gaya ng game bot. Hindi kailanman binabasa ng WildcatTTS ang sarili nitong mga mensahe."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Basahin ang mga Mensahe ng Bot"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Basahin ang mga Mensahe ng Cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Basahin ang Buong mga URL"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "Nag-expire o binawi ang iyong koneksyon sa AltStream. Sa AltStream, buksan ang Settings, pagkatapos ay ang Channel Bots, at piliin ang Generate Bot Token. Pagkatapos ay mag-sign in muli."
+  },
+  "reauthBtn": {
+    "signInAgain": "Mag-sign in ulit"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "I-anunsyo ang Pag-redeem ng Reward"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Mode ng TTS</strong>",
     "ttsPermission": "<strong>Permiso sa TTS</strong>",
     "ttsReplacesProfanityWithMilder": "Pinapalitan ng TTS ang kabastusan ng mas banayad na mga salita bago magsalita. Ginagamit ng filter ang wika ng channel at wika ng viewer. Kung nakatakda ang wika sa Automatic, gagamitin ng filter ang listahan sa English. Lalaktawan pa rin ng mga na-ban na salita ang buong mensahe.",
+    "ttsReward": "Reward sa TTS",
     "ttsSkipsMessagesThatContain": "Nilalaktawan ng TTS ang mga mensaheng naglalaman ng mga salita o pariralang ito.",
     "turnOnOrTurnOff": "I-on o i-off ang text-to-speech engine",
     "viewerPrompt": "Prompt para sa viewer",

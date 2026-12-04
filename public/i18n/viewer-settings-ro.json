@@ -119,6 +119,7 @@
   },
   "page": {
     "setHowYourMessagesSound": "Setează cum se aud mesajele tale când le citește WildcatTTS. Preferințele tale sunt globale și se aplică pe toate canalele.",
+    "thisPageIsForTwitch": "Această pagină este pentru spectatorii Twitch. Dacă urmărești pe AltStream, folosește comenzile <code>!tts</code> în chatul canalului pentru a-ți seta vocea.",
     "viewerSettings": "Setări spectator",
     "viewerTtsPreferences": "Preferințe TTS spectator"
   },

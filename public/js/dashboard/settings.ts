@@ -1,4 +1,5 @@
 import { showToast } from '../common/ui.js';
+import { channelNameFor } from '../common/auth.js';
 import { apiErrorMessage, displayError, fillLanguageSelect, getLocale, languageBoostOptions, t } from '../common/i18n.js';
 import { debounce } from '../common/utils.js';
 import { performVoiceTest, TTSPayload, PlayerElements, HintElements } from '../common/voice-preview.js';
@@ -80,6 +81,7 @@ export function initSettingsModule(
   const readCommandMessagesModeNote = document.getElementById('read-command-messages-mode-note') as HTMLElement | null;
   let lastStoredReadCommandMessages = true;
   const anonymizeFollowersCheckbox = document.getElementById('anonymize-followers') as HTMLInputElement | null;
+  const readBotMessagesCheckbox = document.getElementById('read-bot-messages') as HTMLInputElement | null;
 
   // Spotlight group, shown only while the mode is Spotlight
   const spotlightGroup = document.getElementById('spotlight-settings') as HTMLElement | null;
@@ -151,7 +153,7 @@ export function initSettingsModule(
   }
 
   function getChannelName(): string | undefined {
-    return getLoggedInUser()?.login?.toLowerCase();
+    return channelNameFor(getLoggedInUser());
   }
 
   /** Save one setting. A failure ends in a toast. Resolves to true when the server holds the value. */
@@ -432,6 +434,7 @@ export function initSettingsModule(
     if (announceUnfulfilledCheckbox) announceUnfulfilledCheckbox.addEventListener('change', () => saveSettingWrapper('announceUnfulfilledRedemptions', !!announceUnfulfilledCheckbox.checked, t('msg.setting.announceQueuedRedeems')));
     const watchStreakEventsEnabledCheckbox = document.getElementById('watch-streak-events-enabled') as HTMLInputElement | null;
     if (watchStreakEventsEnabledCheckbox) watchStreakEventsEnabledCheckbox.addEventListener('change', () => saveSettingWrapper('speakWatchStreakEvents', !!watchStreakEventsEnabledCheckbox.checked, t('msg.setting.watchStreakAnnouncements')));
+    if (readBotMessagesCheckbox) readBotMessagesCheckbox.addEventListener('change', () => saveSettingWrapper('readBotMessages', !!readBotMessagesCheckbox.checked, t('msg.setting.readBotMessages')));
     if (anonymizeFollowersCheckbox) anonymizeFollowersCheckbox.addEventListener('change', () => saveSettingWrapper('anonymizeFollowers', anonymizeFollowersCheckbox.checked !== false, t('msg.setting.anonymizeFollowers')));
     if (allowViewerPreferencesCheckbox) allowViewerPreferencesCheckbox.addEventListener('change', () => saveSettingWrapper('allowViewerPreferences', !!allowViewerPreferencesCheckbox.checked, t('msg.setting.allowViewerPreferences')));
     if (readFullUrlsCheckbox) readFullUrlsCheckbox.addEventListener('change', () => saveSettingWrapper('readFullUrls', !!readFullUrlsCheckbox.checked, t('msg.setting.readFullUrls')));
@@ -903,7 +906,7 @@ export function initSettingsModule(
       return;
     }
 
-    const response = await api.getSettings(user.login);
+    const response = await api.getSettings(channelNameFor(user) as string);
     if ('error' in response && response.error) {
       showToast(apiErrorMessage(response, 'msg.settings.loadFailed'), 'error');
       return;
@@ -914,7 +917,7 @@ export function initSettingsModule(
       displayIgnoreList('tts', response.settings?.ignoredUserIds || {});
       dependencies.displayBannedWords(response.settings?.bannedWords || []);
       dependencies.displayPronunciations(response.settings?.pronunciations || {});
-      dependencies.displayMutedRewards(response.settings?.mutedRewardIds || {}, response.settings?.channelPoints?.rewardId || null);
+      dependencies.displayMutedRewards(response.settings?.mutedRewardIds || {}, response.settings?.channelPoints?.rewardId || response.settings?.channelPoints?.altstreamTtsRewardId || null);
     }
   }
 
@@ -952,6 +955,8 @@ export function initSettingsModule(
       watchStreakEventsEnabledCheckbox.checked = settings.speakWatchStreakEvents !== undefined ? settings.speakWatchStreakEvents : defaultWatchStreakState;
     }
     if (anonymizeFollowersCheckbox) anonymizeFollowersCheckbox.checked = settings.anonymizeFollowers !== false;
+    // Off unless the channel turned it on, matching the bot's default.
+    if (readBotMessagesCheckbox) readBotMessagesCheckbox.checked = settings.readBotMessages === true;
     if (allowViewerPreferencesCheckbox) allowViewerPreferencesCheckbox.checked = settings.allowViewerPreferences !== false;
     if (readFullUrlsCheckbox) readFullUrlsCheckbox.checked = settings.readFullUrls || false;
     // Acronym expansion defaults ON, the profanity filter defaults OFF, so the

@@ -45,6 +45,12 @@
     "copy": "நகலெடு",
     "copyBrowserSourceUrl": "Browser Source URL-ஐ நகலெடு"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "AltStream-இல் நீங்கள் உருவாக்கிய வெகுமதியைத் தேர்ந்தெடுக்கவும். இந்த வெகுமதியின் ஒவ்வொரு மீட்பின் செய்தியையும் பாட் படிக்கும். WildcatTTS-ஆல் AltStream-இல் வெகுமதிகளை உருவாக்கவோ மாற்றவோ முடியாது."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "பட்டியலைப் புதுப்பிக்கவும்"
+  },
   "cpDelete": {
     "disableDelete": "முடக்கு & நீக்கு"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "சேமி"
   },
+  "cpStop": {
+    "stopUsingThisReward": "இந்த வெகுமதியைப் பயன்படுத்துவதை நிறுத்தவும்"
+  },
   "cpTest": {
     "testRedeem": "மீட்பைச் சோதி"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>ஆவணங்கள்",
     "language": "மொழி",
     "pitch": "சுருதி",
+    "platform": "தளம்",
     "quickLinks": "விரைவு இணைப்புகள்",
     "service": "சேவை",
     "signedInAs": "உள்நுழைந்துள்ள கணக்கு",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "நிகழ்வுகளை அறிவிக்கவும்"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "என் Twitch சேனலிலிருந்து இறக்குமதி செய்"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Twitch-இலிருந்து இறக்குமதி செய்"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "உங்கள் Twitch சேனலின் TTS அமைப்புகளை இந்தச் சேனலுக்கு நகலெடுக்கவும். இந்த நகலில் குரல், பாணி, சுருதி, வேகம், மொழி, தடைசெய்யப்பட்ட சொற்கள், உச்சரிப்புகள் மற்றும் அரட்டை வாசிப்பு விருப்பங்கள் ஆகியவை அடங்கும். இதில் உங்கள் OBS இணைப்பு, புறக்கணிக்கப்பட்ட பயனர்கள், ஒலியடக்கப்பட்ட வெகுமதிகள் அல்லது Cheers மற்றும் YouTube அமைப்புகள் ஆகியவை அடங்காது. உங்கள் Twitch சேனல் மாறாது. நீங்கள் யார் என்பதை WildcatTTS ஒருமுறை Twitch-இடம் கேட்கும். அது Twitch உள்நுழைவைச் சேமிக்காது."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "டாஷ்போர்டு அமைப்புகள் ஏற்றப்படுகின்றன"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "டெமோ ஸ்ட்ரீமர்",
       "needBroadcaster": "ஸ்ட்ரீமர் அமைப்புகளை அணுக உங்கள் ஒளிபரப்பாளர் கணக்கு மூலம் உள்நுழையவும்.",
-      "needSignIn": "டாஷ்போர்டை அணுக உங்கள் Twitch கணக்கு மூலம் உள்நுழையவும்."
+      "needSignIn": "டாஷ்போர்டை அணுக உங்கள் Twitch கணக்கு மூலம் உள்நுழையவும்.",
+      "signInWithAltstream": "AltStream மூலம் உள்நுழையவும்"
     },
     "bannedWords": {
       "addFailed": "தடைசெய்யப்பட்ட சொல்லைச் சேர்க்க முடியவில்லை.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Channel Points TTS வெகுமதியை நீக்கவா?",
+      "confirmStop": "இந்த வெகுமதியைப் பயன்படுத்துவதை நிறுத்தவா? வெகுமதி AltStream-இல் அப்படியே இருக்கும்.",
       "deleteFailed": "நீக்குதல் தோல்வியடைந்தது.",
       "deleted": "வெகுமதி நீக்கப்பட்டது.",
       "deletedTestMode": "வெகுமதி நீக்கப்பட்டது (சோதனை முறை).",
@@ -176,11 +197,21 @@
       "never": "எப்போதுமில்லை",
       "noReward": "வெகுமதி எதுவும் உருவாக்கப்படவில்லை",
       "noRewardTestMode": "வெகுமதி எதுவும் உருவாக்கப்படவில்லை (சோதனை முறை)",
+      "pickReward": "முதலில் ஒரு வெகுமதியைத் தேர்ந்தெடுக்கவும்.",
       "rewardId": "வெகுமதி ID: {id}",
+      "rewardMissing": "வெகுமதி {id} (AltStream-இல் காணப்படவில்லை)",
+      "rewardNone": "வெகுமதி எதுவும் தேர்ந்தெடுக்கப்படவில்லை",
+      "rewardOption": "{title} ({cost} புள்ளிகள்)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "வெகுமதிகள் எதுவும் இல்லை. AltStream-இல் ஒரு வெகுமதியை உருவாக்கி, பின்னர் பட்டியலைப் புதுப்பிக்கவும்.",
+      "rewardsFailed": "உங்கள் AltStream வெகுமதிகளை ஏற்ற முடியவில்லை.",
+      "rewardsLoaded": "AltStream-இல் கண்டறியப்பட்ட வெகுமதிகள்: {count}",
+      "rewardsLoading": "உங்கள் வெகுமதிகள் ஏற்றப்படுகின்றன…",
       "saveFailed": "Channel Points அமைப்புகளைச் சேமிக்க முடியவில்லை.",
       "saved": "Channel Points அமைப்புகள் சேமிக்கப்பட்டன.",
       "savedTestMode": "Channel Points அமைப்புகள் சேமிக்கப்பட்டன (சோதனை முறை).",
       "saving": "Channel Points அமைப்புகளைச் சேமிக்கிறது…",
+      "stopped": "பாட் இனி இந்த வெகுமதியைப் படிக்காது.",
       "testCompleted": "சோதனை முடிந்தது ({status}).",
       "testCompletedTestMode": "சோதனை முடிந்தது (சோதனை முறை).",
       "testFailed": "சோதனை தோல்வியடைந்தது.",
@@ -197,6 +228,20 @@
       "removeFailed": "புறக்கணிப்புப் பட்டியலில் இருந்து பயனரை நீக்க முடியவில்லை.",
       "removeFailedReason": "{label} ஐ நீக்க முடியவில்லை: {reason}",
       "removeLabel": "புறக்கணிப்புப் பட்டியலில் இருந்து {label} ஐ நீக்கு ({source, select, self {அவர்களே விலகியுள்ளனர்} other {உங்களால் முடக்கப்பட்டது}})"
+    },
+    "import": {
+      "alreadyImported": "இந்தச் சேனல் ஏற்கனவே Twitch-இலிருந்து அமைப்புகளை இறக்குமதி செய்துள்ளது.",
+      "cancelled": "இறக்குமதி ரத்து செய்யப்பட்டது. எதுவும் மாறவில்லை.",
+      "confirmReplace": "இந்தச் சேனலில் ஏற்கனவே அமைப்புகள் உள்ளன. இறக்குமதி அவற்றில் {count} அமைப்புகளை மாற்றும். தொடரவா?",
+      "confirmStart": "உங்கள் Twitch சேனலின் TTS அமைப்புகளை இந்தச் சேனலுக்கு நகலெடுக்கவா? உங்கள் Twitch சேனல் மாறாது.",
+      "demo": "சோதனைப் பயன்முறையில் இறக்குமதி கிடைக்காது.",
+      "failed": "இறக்குமதி முடிவடையவில்லை. மீண்டும் முயற்சிக்கவும்.",
+      "invalid": "இறக்குமதி இணைப்பு காலாவதியாகிவிட்டது. இறக்குமதியை மீண்டும் தொடங்கவும்.",
+      "needsConfirmation": "இந்தச் சேனலுக்குத் தனிப்பட்ட அமைப்புகள் உள்ளன. இறக்குமதியை மீண்டும் தொடங்கி மாற்றத்தை உறுதிப்படுத்தவும்.",
+      "noSource": "இறக்குமதி செய்ய உங்கள் Twitch சேனலில் TTS அமைப்புகள் எதுவும் இல்லை.",
+      "ok": "Twitch-இலிருந்து இறக்குமதி செய்யப்பட்ட அமைப்புகள்: {count}",
+      "startFailed": "இறக்குமதியைத் தொடங்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+      "starting": "Twitch திறக்கப்படுகிறது…"
     },
     "lookup": {
       "button": "குரலைத் தேடு",
@@ -275,6 +320,7 @@
       "expandAcronyms": "சாட் சுருக்கப்பெயர்களை விரிவாக்கு",
       "minimumBits": "குறைந்தபட்ச Bits",
       "profanityFilter": "முறையற்ற சொல் வடிகட்டி",
+      "readBotMessages": "பாட் செய்திகளைப் படிக்கவும்",
       "readCheerMessages": "Cheer செய்திகளைப் படிக்கவும்",
       "readCommandMessages": "அரட்டை கட்டளைகளை வாசி",
       "readFullUrls": "முழு URL-களையும் வாசி",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "சாட் சுருக்கப்பெயர்களை விரிவாக்கு"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "கேம் பாட் போன்ற பிற பாட்களின் அரட்டைச் செய்திகளைச் சத்தமாகப் படிக்கவும். WildcatTTS ஒருபோதும் தன் சொந்தச் செய்திகளைப் படிக்காது."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "பாட் செய்திகளைப் படி"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Cheer செய்திகளைப் படிக்கவும்"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "முழு URL-களையும் படி"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "உங்கள் AltStream இணைப்பு காலாவதியாகிவிட்டது அல்லது ரத்து செய்யப்பட்டது. AltStream-இல் Settings என்பதைத் திறந்து, பின்னர் Channel Bots என்பதற்குச் சென்று, Generate Bot Token என்பதைத் தேர்ந்தெடுக்கவும். பிறகு மீண்டும் உள்நுழையவும்."
+  },
+  "reauthBtn": {
+    "signInAgain": "மீண்டும் உள்நுழையவும்"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "ரிவார்டு ரீடீம்களை அறிவி"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>TTS முறை</strong>",
     "ttsPermission": "<strong>TTS அனுமதி</strong>",
     "ttsReplacesProfanityWithMilder": "TTS பேசுவதற்கு முன் முறையற்ற சொற்களை மென்மையான சொற்களாக மாற்றும். இந்த வடிகட்டி சேனல் மொழி மற்றும் பார்வையாளர் மொழியைப் பயன்படுத்துகிறது. மொழி Automatic என அமைக்கப்பட்டால், வடிகட்டி ஆங்கிலப் பட்டியலைப் பயன்படுத்தும். தடைசெய்யப்பட்ட சொற்கள் முழு செய்தியையும் தவிர்க்கச் செய்யும்.",
+    "ttsReward": "TTS வெகுமதி",
     "ttsSkipsMessagesThatContain": "இந்தச் சொற்கள் அல்லது சொற்றொடர்களைக் கொண்ட செய்திகளை TTS தவிர்க்கும்.",
     "turnOnOrTurnOff": "உரையிலிருந்து பேச்சு எஞ்சினை இயக்கவும் அல்லது முடக்கவும்",
     "viewerPrompt": "பார்வையாளர் குறிப்பு",

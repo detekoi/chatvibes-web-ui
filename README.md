@@ -13,6 +13,7 @@ The WildcatTTS web UI is hosted at [https://tts.wildcat.chat/](https://tts.wildc
 ## Features
 
 * **Twitch Authentication:** Users can sign in securely with their Twitch account.
+* **AltStream Support:** Streamers can sign in with an AltStream bot token. The dashboard hides the cards that AltStream does not support. An AltStream channel can copy its TTS configuration from the Twitch channel of the same owner.
 * **Service Management:** Activate or deactivate the WildcatTTS service on approved Twitch channels.
 * **Service Status:** View the active or inactive status of the TTS service for your channel.
 * **Dynamic Background:** Animated background for the user interface.
@@ -33,6 +34,7 @@ The WildcatTTS web UI is hosted at [https://tts.wildcat.chat/](https://tts.wildc
     * Firebase Hosting
 * **Authentication:**
     * Twitch API (OAuth 2.0)
+    * AltStream bot token
     * JWT (JSON Web Tokens)
 * **Database:**
     * Google Cloud Firestore
@@ -97,6 +99,8 @@ Viewers who sign in to set personal TTS preferences require no special OAuth sco
 3. **Environment Variables:**
    * **For Local Development (Firebase Emulator):** Copy `.env.example` to `.env` (or `.env.local` / `.env.<YOUR_PROJECT_ID>` in `functions/`) and update with your local configuration values.
    * **For Deployed Functions:** In production, sensitive secrets (`TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `JWT_SECRET_KEY`, `GEMINI_API_KEY`) are mounted from Google Cloud Secret Manager as specified in `firebase.json`. Non-secret config can be set in Google Cloud Console under runtime environment variables.
+   * **AltStream (optional):** `ALTSTREAM_API_BASE` is the address of the AltStream API. The default is `https://altstream.online`. `ALTSTREAM_PROXY_URL` is the address of the chat proxy. The proxy admin secret `ALTSTREAM_PROXY_ADMIN_SECRET` comes from the Secret Manager secret `altstream-proxy-admin-secret`. Create that secret before you deploy. Without the URL or the secret, the dashboard skips the proxy calls and logs a warning.
+   * **AltStream approval:** A channel can sign in with AltStream for the first time only after an admin approves it. Run `node scripts/approve-altstream-channel.js <login>` in the `tts-twitch` repository. The script writes `altstreamApprovals/{login}`. The first sign-in uses the approval and deletes it. To remove a channel, delete its `managedChannels` document. To let the channel in again, run the script again.
 4. **Install Dependencies:**
    * Open the `functions/` directory in your terminal.
    * Run `npm install` to install backend dependencies.

@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Salin token dan tampal ke dalam kotak di bawah.",
+    "createABotTokenName": "Taip nama bot WildcatTTS, kemudian pilih Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Saya mengendalikan saluran AltStream</span>",
+    "openTheSettingsOfYour": "Dalam AltStream, buka Settings, kemudian Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Token bot AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Log masuk dengan AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Sesiapa yang mempunyai token ini boleh membuka papan pemuka anda. Pastikan ia peribadi. Untuk menamatkan akses, buka Settings, kemudian Channel Bots, dan pilih Revoke di sebelah token."
+  },
   "kofiClose": {
     "closeSupportDialog": "Tutup dialog sokongan"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Pengurusan bot teks-ke-ucapan WildcatTTS untuk saluran Twitch, penstrim dan penonton."
   },
   "msg": {
+    "altstream": {
+      "failed": "Tidak dapat log masuk. Cuba lagi.",
+      "requestAccess": "Minta akses",
+      "signedIn": "Berjaya log masuk. Membuka papan pemuka anda…",
+      "signingIn": "Sedang log masuk…",
+      "tokenRequired": "Tampal token bot anda dahulu.",
+      "toggleToken": "Tunjukkan token"
+    },
     "kofi": {
       "iframeTitle": "Sokong parfaitfair di Ko-fi"
     }

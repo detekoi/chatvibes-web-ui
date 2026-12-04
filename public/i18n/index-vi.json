@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Sao chép token và dán vào ô bên dưới.",
+    "createABotTokenName": "Nhập tên bot WildcatTTS, rồi chọn Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Tôi điều hành một kênh AltStream</span>",
+    "openTheSettingsOfYour": "Trong AltStream, mở Settings, rồi chọn Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Token bot AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Đăng nhập bằng AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Bất kỳ ai có token này đều có thể mở bảng điều khiển của bạn. Hãy giữ bí mật. Để ngừng quyền truy cập, hãy mở Settings, chọn Channel Bots, rồi chọn Revoke bên cạnh token."
+  },
   "kofiClose": {
     "closeSupportDialog": "Đóng hộp thoại ủng hộ"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Quản lý bot chuyển văn bản thành giọng nói WildcatTTS cho kênh Twitch, streamer và người xem."
   },
   "msg": {
+    "altstream": {
+      "failed": "Không thể đăng nhập. Hãy thử lại.",
+      "requestAccess": "Yêu cầu quyền truy cập",
+      "signedIn": "Đã đăng nhập. Đang mở bảng điều khiển của bạn…",
+      "signingIn": "Đang đăng nhập…",
+      "tokenRequired": "Hãy dán token bot của bạn trước.",
+      "toggleToken": "Hiện token"
+    },
     "kofi": {
       "iframeTitle": "Ủng hộ parfaitfair trên Ko-fi"
     }

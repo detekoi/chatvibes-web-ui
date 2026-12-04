@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "複製token，再貼落下面個輸入框。",
+    "createABotTokenName": "輸入機械人名稱 WildcatTTS，然後揀「Generate Bot Token」。",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">我有經營 AltStream 頻道</span>",
+    "openTheSettingsOfYour": "喺 AltStream 打開「Settings」，然後揀「Channel Bots」。"
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream 機械人token"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>用 AltStream 登入"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "任何有呢個token嘅人都可以打開你嘅Dashboard。記得保密。想終止存取權限，打開「Settings」，再揀「Channel Bots」，然後喺token隔離揀「Revoke」。"
+  },
   "kofiClose": {
     "closeSupportDialog": "關閉贊助對話框"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "專為 Twitch 頻道、實況主同觀眾而設嘅 WildcatTTS 語音 Bot 管理。"
   },
   "msg": {
+    "altstream": {
+      "failed": "登入唔到。請再試一次。",
+      "requestAccess": "申請存取權",
+      "signedIn": "已登入。正在打開你嘅Dashboard…",
+      "signingIn": "正在登入…",
+      "tokenRequired": "請先貼上你嘅機械人token。",
+      "toggleToken": "顯示token"
+    },
     "kofi": {
       "iframeTitle": "喺 Ko-fi 支持 parfaitfair"
     }

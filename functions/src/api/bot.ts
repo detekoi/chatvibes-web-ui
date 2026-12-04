@@ -5,18 +5,136 @@
 import express, { Request, Response, Router } from "express";
 import { db, COLLECTIONS } from "../services/firestore";
 import { getValidTwitchTokenForUser, getUserIdFromUsername, addModerator } from "../services/twitch";
-import { authenticateApiRequest, assertAuthenticated } from "../middleware/auth";
+import { checkChannelCredential, getStoredAltstreamToken } from "../services/credentials";
+import { registerSubscription, removeSubscription } from "../services/altstreamProxy";
+import { PLATFORM_TWITCH, withPlatform } from "../services/platform";
+import { authenticateApiRequest, assertAuthenticated, userPlatform, userChannelName, requireBroadcasterSession } from "../middleware/auth";
 import { secrets, config, secretsLoadedPromise } from "../config";
 import { logger } from "../logger";
 import { apiError } from "./utils";
 
 const router: Router = express.Router();
 
+const NOT_AUTHORIZED_MESSAGE = "Your channel is not authorized to use this bot. Contact me for access.";
+const CONTACT_PARAMS = { contactUrl: "https://parfaitfair.com/#contact" };
+
+/**
+ * Activate an AltStream channel: subscribe the TTS bot to its chat on the
+ * proxy, then mark the channel active. The order is the point. A channel is
+ * marked active only after the subscription exists, and a failed write after
+ * the subscription removes it again, so the channel is never left half active.
+ * @param req - The authenticated request
+ * @param res - Express response object
+ */
+async function addAltstreamChannel(req: Request, res: Response): Promise<void> {
+  assertAuthenticated(req);
+  const { userId, userLogin: login, displayName } = req.user;
+  const log = logger.child({ endpoint: "/api/bot/add", channelLogin: login, platform: "altstream" });
+
+  const docRef = db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(userId);
+  try {
+    const existing = await docRef.get();
+    if (!existing.exists) {
+      log.warn("Channel not approved in Firestore");
+      apiError(res, 403, "channel_not_authorized", NOT_AUTHORIZED_MESSAGE, CONTACT_PARAMS);
+      return;
+    }
+
+    const credential = await checkChannelCredential("altstream", userId, secrets);
+    const botToken = credential.ok ? await getStoredAltstreamToken(userId) : null;
+    if (!credential.ok || !botToken) {
+      apiError(res, 403, "platform_reauth_required",
+        "Your AltStream connection is missing or expired. Please sign in again.",
+        undefined, { needsReAuth: true });
+      return;
+    }
+
+    try {
+      await registerSubscription(login, botToken);
+    } catch {
+      apiError(res, 502, "altstream_proxy_failed",
+        "Could not connect the bot to your AltStream chat. Please try again in a moment.");
+      return;
+    }
+
+    try {
+      await docRef.set({
+        isActive: true,
+        channelName: login,
+        platformUserLogin: login,
+        platformDisplayName: displayName,
+        addedAt: new Date(),
+      }, { merge: true });
+    } catch (writeError) {
+      log.error({ error: (writeError as Error).message }, "Could not mark the channel active; removing the subscription");
+      try {
+        await removeSubscription(login);
+      } catch {
+        log.error("Could not remove the subscription either");
+      }
+      apiError(res, 500, "bot_add_failed", "Failed to add bot to your channel. Please try again.");
+      return;
+    }
+
+    log.info("Bot added to the AltStream channel");
+    res.json({
+      success: true,
+      message: "Bot added to your channel successfully!",
+      platform: "altstream",
+      channelName: userChannelName(req.user),
+    });
+  } catch (error) {
+    log.error({ error: (error as Error).message }, "Error adding bot");
+    apiError(res, 500, "bot_add_failed", "Failed to add bot to your channel. Please try again.");
+  }
+}
+
+/**
+ * Deactivate an AltStream channel. The subscription is removed first. If that
+ * fails the channel stays active and the error is returned, so a retry works
+ * and the proxy never keeps a subscription for an inactive channel.
+ * @param req - The authenticated request
+ * @param res - Express response object
+ */
+async function removeAltstreamChannel(req: Request, res: Response): Promise<void> {
+  assertAuthenticated(req);
+  const { userId, userLogin: login } = req.user;
+  const log = logger.child({ endpoint: "/api/bot/remove", channelLogin: login, platform: "altstream" });
+
+  try {
+    try {
+      await removeSubscription(login);
+    } catch {
+      apiError(res, 502, "altstream_proxy_failed",
+        "Could not disconnect the bot from your AltStream chat. Please try again in a moment.");
+      return;
+    }
+
+    await db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(userId).update({
+      isActive: false,
+      removedAt: new Date(),
+    });
+
+    log.info("Bot removed from the AltStream channel");
+    res.json({
+      success: true,
+      message: "Bot removed from your channel successfully!",
+      platform: "altstream",
+      channelName: userChannelName(req.user),
+    });
+  } catch (error) {
+    log.error({ error: (error as Error).message }, "Error removing bot");
+    apiError(res, 500, "bot_remove_failed", "Failed to remove bot from your channel. Please try again.");
+  }
+}
+
 // Route: /api/bot/status
-router.get("/status", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.get("/status", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
-  const channelLogin = req.user.userLogin;
+  // The channel name as the dashboard addresses it: bare on Twitch, "as:<login>" on AltStream.
+  const platform = userPlatform(req.user);
+  const channelLogin = userChannelName(req.user);
   const log = logger.child({ endpoint: "/api/bot/status", channelLogin });
 
   if (!db) {
@@ -26,14 +144,11 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
   }
 
   try {
-    // Ensure we have a valid Twitch token for this user
-    try {
-      await getValidTwitchTokenForUser(req.user.userId, secrets);
-      // Token is valid - proceed
-    } catch (tokenError) {
-      // Token refresh failed, but we can still check bot status
-      const err = tokenError as Error;
-      log.warn({ error: err.message }, "Token validation failed, but continuing");
+    // Ensure the channel's credential is usable. A failure does not stop the
+    // status check: the page still shows whether the bot is active.
+    const credential = await checkChannelCredential(platform, req.user.userId, secrets);
+    if (!credential.ok) {
+      log.warn({ platform, reason: credential.reason, error: credential.message }, "Token validation failed, but continuing");
     }
 
     const docRef = db.collection(COLLECTIONS.MANAGED_CHANNELS).doc(req.user.userId);
@@ -44,13 +159,15 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
       res.json({
         success: true,
         isActive: true,
-        channelName: data.channelName || channelLogin,
+        platform,
+        channelName: withPlatform(platform, data.channelName || req.user.userLogin),
         needsReAuth: data.needsTwitchReAuth === true,
       });
     } else {
       res.json({
         success: true,
         isActive: false,
+        platform,
         channelName: channelLogin,
         needsReAuth: docSnap.exists && data?.needsTwitchReAuth === true,
       });
@@ -63,11 +180,18 @@ router.get("/status", authenticateApiRequest, async (req: Request, res: Response
 });
 
 // Route: /api/bot/add
-router.post("/add", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/add", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   // Ensure secrets are loaded before accessing config
   await secretsLoadedPromise;
 
   assertAuthenticated(req);
+
+  // On Twitch, adding the bot sets up EventSub and makes the bot a moderator.
+  // AltStream has neither: its chat subscription lives on the proxy.
+  if (userPlatform(req.user) !== PLATFORM_TWITCH) {
+    await addAltstreamChannel(req, res);
+    return;
+  }
 
   const { userId: twitchUserId, userLogin: channelLogin, displayName } = req.user;
   const log = logger.child({ endpoint: "/api/bot/add", channelLogin, twitchUserId });
@@ -165,10 +289,17 @@ router.post("/add", authenticateApiRequest, async (req: Request, res: Response):
 });
 
 // Route: /api/bot/remove
-router.post("/remove", authenticateApiRequest, async (req: Request, res: Response): Promise<void> => {
+router.post("/remove", authenticateApiRequest, requireBroadcasterSession, async (req: Request, res: Response): Promise<void> => {
   assertAuthenticated(req);
 
-  const { userId: twitchUserId, userLogin: channelLogin } = req.user;
+  if (userPlatform(req.user) !== PLATFORM_TWITCH) {
+    await removeAltstreamChannel(req, res);
+    return;
+  }
+
+  // The session's userId is the document key.
+  const { userId: twitchUserId } = req.user;
+  const channelLogin = userChannelName(req.user);
   const log = logger.child({ endpoint: "/api/bot/remove", channelLogin, twitchUserId });
 
   if (!db) {

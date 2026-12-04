@@ -45,6 +45,12 @@
     "copy": "Copia",
     "copyBrowserSourceUrl": "Copia l'URL del Browser Source"
   },
+  "cpAltstreamHelp": {
+    "pickARewardThatYou": "Tria una recompensa que hagis creat a AltStream. El bot llegirà el missatge de cada bescanvi d'aquesta recompensa. WildcatTTS no pot crear ni modificar recompenses a AltStream."
+  },
+  "cpAltstreamRefresh": {
+    "refreshList": "Actualitza la llista"
+  },
   "cpDelete": {
     "disableDelete": "Desactiva i elimina"
   },
@@ -60,6 +66,9 @@
   "cpSave": {
     "save": "Desa"
   },
+  "cpStop": {
+    "stopUsingThisReward": "Deixa d'usar aquesta recompensa"
+  },
   "cpTest": {
     "testRedeem": "Prova el bescanvi"
   },
@@ -71,6 +80,7 @@
     "documentation": "<i data-lucide=\"book\" aria-hidden=\"true\"></i>Documentació",
     "language": "Idioma",
     "pitch": "To",
+    "platform": "Plataforma",
     "quickLinks": "Enllaços ràpids",
     "service": "Servei",
     "signedInAs": "Sessió iniciada com a",
@@ -110,6 +120,15 @@
   "eventsEnabled": {
     "announceEvents": "Anuncia esdeveniments"
   },
+  "importTwitchBtn": {
+    "importFromMyTwitchChannel": "Importa del meu canal de Twitch"
+  },
+  "importTwitchCard": {
+    "importFromTwitch": "Importa de Twitch"
+  },
+  "importTwitchDesc": {
+    "copyTheTtsSettingsOf": "Copia la configuració de TTS del teu canal de Twitch a aquest canal. La còpia inclou la veu, l'estil, el to, la velocitat, l'idioma, les paraules prohibides, les pronunciacions i les opcions de lectura del xat. No inclou l'enllaç d'OBS, els usuaris ignorats, les recompenses silenciades ni la configuració de cheers i YouTube. El teu canal de Twitch no canviarà. WildcatTTS pregunta a Twitch qui ets una sola vegada. No desa l'inici de sessió de Twitch."
+  },
   "loadingBar": {
     "loadingDashboardSettings": "S'està carregant la configuració del tauler"
   },
@@ -130,7 +149,8 @@
     "auth": {
       "demoStreamer": "Streamer de demostració",
       "needBroadcaster": "Inicia sessió amb el teu compte de transmissor per accedir a la configuració de streamer.",
-      "needSignIn": "Inicia sessió amb el teu compte de Twitch per accedir al tauler."
+      "needSignIn": "Inicia sessió amb el teu compte de Twitch per accedir al tauler.",
+      "signInWithAltstream": "Inicia la sessió amb AltStream"
     },
     "bannedWords": {
       "addFailed": "No s'ha pogut afegir la paraula prohibida.",
@@ -168,6 +188,7 @@
     },
     "cp": {
       "confirmDelete": "Vols suprimir la recompensa de TTS de Channel Points?",
+      "confirmStop": "Vols deixar d'usar aquesta recompensa? La recompensa es mantindrà a AltStream.",
       "deleteFailed": "No s'ha pogut suprimir.",
       "deleted": "S'ha suprimit la recompensa.",
       "deletedTestMode": "S'ha suprimit la recompensa (mode de prova).",
@@ -176,11 +197,21 @@
       "never": "mai",
       "noReward": "No s'ha creat cap recompensa",
       "noRewardTestMode": "No s'ha creat cap recompensa (mode de prova)",
+      "pickReward": "Primer tria una recompensa.",
       "rewardId": "ID de la recompensa: {id}",
+      "rewardMissing": "Recompensa {id} (no s'ha trobat a AltStream)",
+      "rewardNone": "Cap recompensa seleccionada",
+      "rewardOption": "{title} ({cost} punts)",
+      "rewardOptionNoCost": "{title}",
+      "rewardsEmpty": "No s'ha trobat cap recompensa. Crea una recompensa a AltStream i després actualitza la llista.",
+      "rewardsFailed": "No es poden carregar les teves recompenses d'AltStream.",
+      "rewardsLoaded": "Recompenses trobades a AltStream: {count}",
+      "rewardsLoading": "S'estan carregant les teves recompenses…",
       "saveFailed": "No es pot desar la configuració de Channel Points.",
       "saved": "S'ha desat la configuració de Channel Points.",
       "savedTestMode": "S'ha desat la configuració de Channel Points (mode de prova).",
       "saving": "Desant la configuració de Channel Points…",
+      "stopped": "El bot ja no llegeix aquesta recompensa.",
       "testCompleted": "Prova completada ({status}).",
       "testCompletedTestMode": "Prova completada (mode de prova).",
       "testFailed": "La prova ha fallat.",
@@ -197,6 +228,20 @@
       "removeFailed": "No es pot suprimir l'usuari de la llista d'ignorats.",
       "removeFailedReason": "No es pot suprimir {label}: {reason}",
       "removeLabel": "Suprimeix {label} de la llista d'ignorats ({source, select, self {s'ha exclòs voluntàriament} other {silenciat per tu}})"
+    },
+    "import": {
+      "alreadyImported": "Aquest canal ja havia importat la configuració de Twitch abans.",
+      "cancelled": "La importació s'ha cancel·lat. No ha canviat res.",
+      "confirmReplace": "Aquest canal ja té paràmetres. La importació en substituirà {count}. Vols continuar?",
+      "confirmStart": "Vols copiar la configuració de TTS del teu canal de Twitch a aquest canal? El teu canal de Twitch no canviarà.",
+      "demo": "La importació no està disponible en mode de prova.",
+      "failed": "La importació no s'ha completat. Torna-ho a provar.",
+      "invalid": "L'enllaç d'importació ha caducat. Torna a iniciar la importació.",
+      "needsConfirmation": "Aquest canal té paràmetres propis. Torna a iniciar la importació i confirma la substitució.",
+      "noSource": "El teu canal de Twitch no té cap configuració de TTS per importar.",
+      "ok": "Paràmetres importats de Twitch: {count}",
+      "startFailed": "No es pot iniciar la importació. Torna-ho a provar.",
+      "starting": "S'està obrint Twitch…"
     },
     "lookup": {
       "button": "Cerca la veu",
@@ -275,6 +320,7 @@
       "expandAcronyms": "Desplega els acrònims del xat",
       "minimumBits": "Bits mínims",
       "profanityFilter": "Filtre de vulgaritats",
+      "readBotMessages": "Llegeix missatges de bots",
       "readCheerMessages": "Llegir missatges de cheer",
       "readCommandMessages": "Llegeix les ordres del xat",
       "readFullUrls": "Llegeix els URL sencers",
@@ -358,6 +404,12 @@
   "pronunciationEnabled": {
     "expandChatAcronyms": "Expandeix els acrònims del xat"
   },
+  "readBotMessagesHelp": {
+    "readAloudTheChatMessages": "Llegeix en veu alta els missatges de xat d'altres bots, com ara un bot de joc. WildcatTTS no llegeix mai els seus propis missatges."
+  },
+  "readBotMessagesLabel": {
+    "readBotMessages": "Llegeix missatges de bots"
+  },
   "readCheerMessages": {
     "readCheerMessages": "Llegir missatges de cheer"
   },
@@ -372,6 +424,12 @@
   },
   "readFullUrls": {
     "readFullUrls": "Llegeix els URL complets"
+  },
+  "reauthBanner": {
+    "yourAltstreamConnectionHasExpired": "La teva connexió amb AltStream ha caducat o s'ha revocat. A AltStream, obre Settings, després Channel Bots i selecciona Generate Bot Token. Tot seguit, torna a iniciar sessió."
+  },
+  "reauthBtn": {
+    "signInAgain": "Torna a iniciar la sessió"
   },
   "redemptionEventsEnabled": {
     "announceRewardRedeems": "Anuncia els bescanvis de recompenses"
@@ -478,6 +536,7 @@
     "ttsMode": "<strong>Mode de TTS</strong>",
     "ttsPermission": "<strong>Permís de TTS</strong>",
     "ttsReplacesProfanityWithMilder": "El TTS substitueix les paraules vulgars per altres de més suaus abans de parlar. El filtre utilitza l'idioma del canal i el de l'espectador. Si l'idioma està definit com a automàtic, el filtre utilitza la llista en anglès. Les paraules vetades continuen ometent tot el missatge.",
+    "ttsReward": "Recompensa de TTS",
     "ttsSkipsMessagesThatContain": "El TTS omet els missatges que contenen aquestes paraules o frases.",
     "turnOnOrTurnOff": "Activa o desactiva el motor de conversió de text a veu",
     "viewerPrompt": "Indicador per a l'espectador",

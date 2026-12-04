@@ -1,4 +1,5 @@
 import { Response } from "express";
+import { platformDisplayName, type Platform } from "../services/platform";
 
 /**
  * A failure the client can act on, carrying a stable code as well as prose.
@@ -33,3 +34,40 @@ export function apiError(
   });
 }
 
+
+/** The error code for a route that the session's platform cannot use. */
+export const PLATFORM_UNSUPPORTED = "platform_unsupported";
+
+/**
+ * What a refused route was for. The client gets the token in `params.feature`
+ * and translates it, so the English here is only the fallback prose.
+ */
+const UNSUPPORTED_FEATURES = {
+  channel_rewards: "Channel point rewards",
+  username_lookup: "Looking up a viewer by name",
+  twitch_setting: "This setting",
+  twitch_import: "Importing from Twitch",
+} as const;
+
+export type UnsupportedFeature = keyof typeof UNSUPPORTED_FEATURES;
+
+/**
+ * Refuse a route that needs a feature the session's platform does not have,
+ * before anything is read, written or sent to Twitch. It answers 400 rather
+ * than 401 or 403: the session is valid and the account is allowed, so a
+ * client that signs the user out on 401, or reads 403 as a moderator mute,
+ * must not react to it. The `code` is what the client branches on.
+ * @param res - Express response object
+ * @param platform - The session's platform
+ * @param feature - What was asked for
+ */
+export function platformUnsupported(res: Response, platform: Platform, feature: UnsupportedFeature): void {
+  const platformName = platformDisplayName(platform);
+  apiError(
+    res,
+    400,
+    PLATFORM_UNSUPPORTED,
+    `${UNSUPPORTED_FEATURES[feature]} is not available for ${platformName} channels.`,
+    { platform, platformName, feature },
+  );
+}

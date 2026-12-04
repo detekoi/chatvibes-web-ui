@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "டோக்கனை நகலெடுத்து கீழே உள்ள பெட்டியில் ஒட்டவும்.",
+    "createABotTokenName": "WildcatTTS என்ற பாட் பெயரைத் தட்டச்சு செய்து, Generate Bot Token என்பதைத் தேர்ந்தெடுக்கவும்.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">நான் ஒரு AltStream சேனலை நடத்துகிறேன்</span>",
+    "openTheSettingsOfYour": "AltStream-இல், Settings, பின்னர் Channel Bots என்பதைத் திறக்கவும்."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "AltStream பாட் டோக்கன்"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>AltStream மூலம் உள்நுழையவும்"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "இந்த டோக்கனை வைத்திருப்பவர் யாரும் உங்கள் டாஷ்போர்டைத் திறக்க முடியும். இதை ரகசியமாக வைத்திருக்கவும். அணுகலை நிறுத்த, Settings, பின்னர் Channel Bots என்பதைத் திறந்து, டோக்கனுக்கு அருகிலுள்ள Revoke என்பதைத் தேர்ந்தெடுக்கவும்."
+  },
   "kofiClose": {
     "closeSupportDialog": "ஆதரவு சாளரத்தை மூடு"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Twitch சேனல்கள், ஸ்ட்ரீமர்கள் மற்றும் பார்வையாளர்களுக்கான WildcatTTS டெக்ஸ்ட்-டு-ஸ்பீச் போட் நிர்வாகம்."
   },
   "msg": {
+    "altstream": {
+      "failed": "உள்நுழைய முடியவில்லை. மீண்டும் முயலவும்.",
+      "requestAccess": "அணுகல் கோரவும்",
+      "signedIn": "உள்நுழைந்துவிட்டீர்கள். உங்கள் டாஷ்போர்டு திறக்கப்படுகிறது…",
+      "signingIn": "உள்நுழைகிறது…",
+      "tokenRequired": "முதலில் உங்கள் பாட் டோக்கனை ஒட்டவும்.",
+      "toggleToken": "டோக்கனைக் காட்டு"
+    },
     "kofi": {
       "iframeTitle": "Ko-fi இல் parfaitfair-க்கு ஆதரவளிக்கவும்"
     }

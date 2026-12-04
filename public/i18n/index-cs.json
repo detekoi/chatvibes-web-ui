@@ -1,4 +1,19 @@
 {
+  "altstreamAction": {
+    "copyTheTokenAndPaste": "Zkopírujte token a vložte ho do pole níže.",
+    "createABotTokenName": "Zadejte název bota WildcatTTS a poté vyberte Generate Bot Token.",
+    "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Provozuji kanál na AltStreamu</span>",
+    "openTheSettingsOfYour": "V AltStreamu otevřete Settings a poté Channel Bots."
+  },
+  "altstreamForm": {
+    "altstreamBotToken": "Token bota AltStream"
+  },
+  "altstreamSubmit": {
+    "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Přihlásit se přes AltStream"
+  },
+  "altstreamTokenHelp": {
+    "anyoneWhoHasThisToken": "Kdokoli s tímto tokenem může otevřít váš ovládací panel. Uchovávejte ho v soukromí. Pro ukončení přístupu otevřete Settings, poté Channel Bots a vedle tokenu vyberte Revoke."
+  },
   "kofiClose": {
     "closeSupportDialog": "Zavřít okno podpory"
   },
@@ -28,6 +43,14 @@
     "wildcatttsTextToSpeechBot": "Správa text-to-speech bota WildcatTTS pro kanály Twitch, streamery i diváky."
   },
   "msg": {
+    "altstream": {
+      "failed": "Nelze vás přihlásit. Zkuste to znovu.",
+      "requestAccess": "Požádat o přístup",
+      "signedIn": "Přihlášeno. Otevírá se váš panel…",
+      "signingIn": "Přihlašování…",
+      "tokenRequired": "Nejprve vložte token bota.",
+      "toggleToken": "Zobrazit token"
+    },
     "kofi": {
       "iframeTitle": "Podpořte parfaitfair na Ko-fi"
     }

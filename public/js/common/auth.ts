@@ -6,7 +6,16 @@ const STORAGE_KEYS = {
   login: 'twitch_user_login',
   userId: 'twitch_user_id',
   sessionToken: 'app_session_token',
+  // Absent means Twitch. The first two keys keep their old names so that a
+  // Twitch session that was stored before AltStream existed still reads.
+  platform: 'wildcat_platform',
 } as const;
+
+/** The streaming services that can hold a dashboard session. */
+export type SessionPlatform = 'twitch' | 'altstream';
+
+/** Prefix that marks an AltStream channel name. Same rule as functions/src/services/platform.ts. */
+const ALTSTREAM_PREFIX = 'as:';
 
 /**
  * Decode a JWT's payload.
@@ -56,6 +65,18 @@ export interface StoredUser {
   login: string;
   id: string;
   displayName: string;
+  /** Absent reads as Twitch, so a user object from before AltStream still works. */
+  platform?: SessionPlatform;
+}
+
+/**
+ * The channel name that the API expects in a `:channelName` path.
+ * A Twitch name is the bare login. An AltStream name is "as:<login>".
+ */
+export function channelNameFor(user: { login: string; platform?: SessionPlatform } | null | undefined): string | undefined {
+  const login = user?.login?.toLowerCase();
+  if (!login) return undefined;
+  return user?.platform === 'altstream' ? `${ALTSTREAM_PREFIX}${login}` : login;
 }
 
 /**
@@ -69,7 +90,18 @@ export function getStoredUser(): StoredUser | null {
     login,
     id,
     displayName: login,
+    platform: getStoredPlatform(),
   };
+}
+
+/** The platform of the stored session. A missing or unknown value is Twitch. */
+export function getStoredPlatform(): SessionPlatform {
+  return localStorage.getItem(STORAGE_KEYS.platform) === 'altstream' ? 'altstream' : 'twitch';
+}
+
+/** Forget the platform, so that the next session reads as Twitch. */
+export function clearStoredPlatform(): void {
+  localStorage.removeItem(STORAGE_KEYS.platform);
 }
 
 /**
@@ -79,12 +111,17 @@ export interface SessionData {
   login?: string;
   id?: string;
   sessionToken?: string;
+  /** Pass "twitch" to clear a platform that an earlier session left behind. */
+  platform?: SessionPlatform;
+  displayName?: string;
 }
 
 /**
- * Persist Twitch user information and session token to localStorage.
+ * Persist user information and session token to localStorage.
  */
-export function storeSessionData({ login, id, sessionToken }: SessionData): void {
+export function storeSessionData({ login, id, sessionToken, platform }: SessionData): void {
+  if (platform === 'altstream') localStorage.setItem(STORAGE_KEYS.platform, platform);
+  else if (platform === 'twitch') clearStoredPlatform();
   if (login) localStorage.setItem(STORAGE_KEYS.login, login);
   if (id) localStorage.setItem(STORAGE_KEYS.userId, id);
   if (sessionToken) localStorage.setItem(STORAGE_KEYS.sessionToken, sessionToken);
