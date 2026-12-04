@@ -21,6 +21,16 @@ describe("buildImportUpdate", () => {
     expect(buildImportUpdate({ mode: "spotlight", ttsPermissionLevel: "mods" }).update).toEqual({ mode: "spotlight", ttsPermissionLevel: "mods" });
   });
 
+  it("copies the redemption settings, which AltStream also has", () => {
+    const { update, copied } = buildImportUpdate({ speakRedemptionEvents: false, announceUnfulfilledRedemptions: true });
+    expect(update).toEqual({ speakRedemptionEvents: false, announceUnfulfilledRedemptions: true });
+    expect(copied.sort()).toEqual(["announceUnfulfilledRedemptions", "speakRedemptionEvents"]);
+    expect(platformAllowsSetting("altstream", "speakRedemptionEvents", true)).toBe(true);
+    expect(platformAllowsSetting("altstream", "announceUnfulfilledRedemptions", true)).toBe(true);
+    expect(IMPORT_FIELDS).toContain("speakRedemptionEvents");
+    expect(IMPORT_FIELDS).toContain("announceUnfulfilledRedemptions");
+  });
+
   it("skips fields that are unset, and never lists a forbidden field", () => {
     expect(buildImportUpdate({ voiceId: null, speed: undefined }).update).toEqual({});
     for (const forbidden of ["obsSocketToken", "ignoredUserIds", "mutedRewardIds", "channelPoints", "youtubeEnabled", "youtubeHandle", "speakCheerEvents"]) {
@@ -38,6 +48,8 @@ describe("changedImportFields", () => {
   it("lists a field that differs from the seed", () => {
     expect(changedImportFields({ botRespondsInChat: false, mode: "all", voiceId: "kore", obsSocketToken: "x" }).sort())
       .toEqual(["botRespondsInChat", "mode", "voiceId"]);
+    expect(changedImportFields({ speakRedemptionEvents: false, announceUnfulfilledRedemptions: true }).sort())
+      .toEqual(["announceUnfulfilledRedemptions", "speakRedemptionEvents"]);
   });
 });
 

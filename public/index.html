@@ -91,12 +91,15 @@
 
                     <div class="wc-action" id="altstream-action">
                         <div data-i18n="altstreamAction.iRunAnAltstreamChannel" class="wc-rule"><span class="wc-rule-name">I run an AltStream channel</span></div>
-                        <ol class="wc-help" style="margin:0; padding-inline-start:1.4em;">
-                            <li data-i18n="altstreamAction.openTheSettingsOfYour">In AltStream, open Settings, then Channel Bots.</li>
-                            <li data-i18n="altstreamAction.createABotTokenName">Type the bot name WildcatTTS, then select Generate Bot Token.</li>
-                            <li data-i18n="altstreamAction.copyTheTokenAndPaste">Copy the token and paste it in the box below.</li>
-                        </ol>
-                        <form id="altstream-form" novalidate style="display:flex; flex-direction:column; gap:12px;">
+                        <button data-i18n="altstreamSubmit.signInWithAltstream" type="button" id="altstream-toggle" class="wc-btn wc-btn--altstream" aria-expanded="false" aria-controls="altstream-form">
+                            <i data-lucide="log-in" aria-hidden="true"></i>Sign in with AltStream
+                        </button>
+                        <form id="altstream-form" hidden novalidate style="display:flex; flex-direction:column; gap:12px;">
+                            <ol class="wc-help" style="margin:0; padding-inline-start:1.4em;">
+                                <li data-i18n="altstreamAction.openTheSettingsOfYour">In AltStream, open Settings, then Channel Bots.</li>
+                                <li data-i18n="altstreamAction.createABotTokenName">Type the bot name WildcatTTS, then select Generate Bot Token.</li>
+                                <li data-i18n="altstreamAction.copyTheTokenAndPaste">Copy the token and paste it in the box below.</li>
+                            </ol>
                             <label data-i18n="altstreamForm.altstreamBotToken" class="wc-code-label" for="altstream-token">AltStream bot token</label>
                             <div style="display:flex; gap:8px;">
                                 <input id="altstream-token" class="wc-field" style="flex:1 1 auto;" type="password" name="altstream-token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="altstream-token-help altstream-status">
@@ -106,8 +109,8 @@
                             <button data-i18n="altstreamSubmit.signInWithAltstream" type="submit" id="altstream-submit" class="wc-btn">
                                 <i data-lucide="log-in" aria-hidden="true"></i>Sign in with AltStream
                             </button>
-                            <p class="wc-help" id="altstream-status" role="status" aria-live="polite"></p>
                         </form>
+                        <p class="wc-help" id="altstream-status" role="status" aria-live="polite"></p>
                     </div>
 
                     <div class="wc-action">

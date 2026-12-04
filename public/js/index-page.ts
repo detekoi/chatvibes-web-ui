@@ -71,15 +71,29 @@ interface AltstreamLoginResponse {
 }
 
 const altstreamForm = document.getElementById('altstream-form') as HTMLFormElement | null;
+const altstreamOpen = document.getElementById('altstream-toggle') as HTMLButtonElement | null;
 const altstreamInput = document.getElementById('altstream-token') as HTMLInputElement | null;
 const altstreamToggle = document.getElementById('altstream-token-toggle') as HTMLButtonElement | null;
 const altstreamSubmit = document.getElementById('altstream-submit') as HTMLButtonElement | null;
 const altstreamStatus = document.getElementById('altstream-status') as HTMLElement | null;
 
-if (altstreamForm && altstreamInput && altstreamToggle && altstreamSubmit && altstreamStatus) {
+if (altstreamForm && altstreamOpen && altstreamInput && altstreamToggle && altstreamSubmit && altstreamStatus) {
   const setStatus = (message: string): void => {
     altstreamStatus.textContent = message;
   };
+
+  // The form stays hidden until the streamer asks for it. The status line sits
+  // outside the form, so a message is never lost when the form is closed.
+  const setFormOpen = (open: boolean): void => {
+    altstreamForm.hidden = !open;
+    altstreamOpen.setAttribute('aria-expanded', String(open));
+  };
+
+  altstreamOpen.addEventListener('click', () => {
+    const open = altstreamForm.hidden;
+    setFormOpen(open);
+    if (open) altstreamInput.focus();
+  });
 
   // The name stays the same. aria-pressed carries the state, so a screen
   // reader says "Show token, pressed" and not a name that changes under it.
@@ -155,6 +169,8 @@ if (altstreamForm && altstreamInput && altstreamToggle && altstreamSubmit && alt
   // Delayed until after the load, because scrolling to the #fragment moves
   // focus to the page and would undo an earlier call.
   if (window.location.hash === '#altstream-form') {
+    // Open the form first. A hidden input cannot take focus.
+    setFormOpen(true);
     const focusToken = (): void => { window.setTimeout(() => altstreamInput.focus(), 0); };
     if (document.readyState === 'complete') focusToken();
     else window.addEventListener('load', focusToken, { once: true });

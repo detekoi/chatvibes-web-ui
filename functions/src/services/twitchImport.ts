@@ -26,7 +26,8 @@ export const IMPORT_FIELDS: readonly string[] = [
   // Language
   "languageBoost",
   // Engine and behavior
-  "engineEnabled", "speakEvents", "readCommandMessages", "readFullUrls",
+  "engineEnabled", "speakEvents", "speakRedemptionEvents", "announceUnfulfilledRedemptions",
+  "readCommandMessages", "readFullUrls",
   "allowViewerPreferences", "botRespondsInChat", "mode", "ttsPermissionLevel",
   "spotlightCard", "spotlightGuidance",
   // Words
