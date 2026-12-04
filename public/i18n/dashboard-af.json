@@ -426,7 +426,7 @@
     "readFullUrls": "Lees volledige URL's"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Jou AltStream-verbinding het verval of is herroep. Skep 'n nuwe bot-token in jou AltStream-instellings en meld dan weer aan."
+    "yourAltstreamConnectionHasExpired": "Jou AltStream-verbinding het verval of is ingetrek. Maak Settings in AltStream oop, dan Channel Bots, en kies Generate Bot Token. Meld dan weer aan."
   },
   "reauthBtn": {
     "signInAgain": "Meld weer aan"

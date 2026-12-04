@@ -30,7 +30,7 @@ import { logger } from "../logger";
 
 const FAILURES: Record<AltstreamAuthFailure, { status: number; code: string; message: string }> = {
   invalid_token: { status: 400, code: "altstream_invalid_token", message: "AltStream does not accept this bot token. Check that you copied all of it." },
-  token_revoked: { status: 400, code: "altstream_token_revoked", message: "This bot token was revoked. Create a new one in your AltStream settings." },
+  token_revoked: { status: 400, code: "altstream_token_revoked", message: "This bot token was revoked. In AltStream, open Settings, then Channel Bots, and select Generate Bot Token." },
   not_channel_owner: { status: 403, code: "altstream_not_owner", message: "This bot token was not made by the owner of the channel." },
   invalid_channel: { status: 400, code: "altstream_invalid_channel", message: "This channel name cannot be used with WildcatTTS." },
   unavailable: { status: 502, code: "altstream_unavailable", message: "AltStream did not answer. Please try again in a moment." },

@@ -426,7 +426,7 @@
     "readFullUrls": "Đọc toàn bộ URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Kết nối AltStream của bạn đã hết hạn hoặc bị thu hồi. Hãy tạo token bot mới trong cài đặt AltStream rồi đăng nhập lại."
+    "yourAltstreamConnectionHasExpired": "Kết nối AltStream của bạn đã hết hạn hoặc bị thu hồi. Trong AltStream, hãy mở Settings, vào Channel Bots rồi chọn Generate Bot Token. Sau đó đăng nhập lại."
   },
   "reauthBtn": {
     "signInAgain": "Đăng nhập lại"

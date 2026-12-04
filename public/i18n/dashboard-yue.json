@@ -426,7 +426,7 @@
     "readFullUrls": "讀出完整 URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "你嘅 AltStream 連線已過期或被撤銷。請喺 AltStream 設定建立新嘅機械人 token，然後重新登入。"
+    "yourAltstreamConnectionHasExpired": "你嘅 AltStream 連線已經過期或者被撤銷。請喺 AltStream 打開「Settings」，再去「Channel Bots」，揀「Generate Bot Token」，然後重新登入。"
   },
   "reauthBtn": {
     "signInAgain": "重新登入"

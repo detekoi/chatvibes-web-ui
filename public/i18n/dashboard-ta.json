@@ -426,7 +426,7 @@
     "readFullUrls": "முழு URL-களையும் படி"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "உங்கள் AltStream இணைப்பு காலாவதியாகிவிட்டது அல்லது ரத்து செய்யப்பட்டது. உங்கள் AltStream அமைப்புகளில் புதிய பாட் டோக்கனை உருவாக்கி, பின்னர் மீண்டும் உள்நுழையவும்."
+    "yourAltstreamConnectionHasExpired": "உங்கள் AltStream இணைப்பு காலாவதியாகிவிட்டது அல்லது ரத்து செய்யப்பட்டது. AltStream-இல் Settings என்பதைத் திறந்து, பின்னர் Channel Bots என்பதற்குச் சென்று, Generate Bot Token என்பதைத் தேர்ந்தெடுக்கவும். பிறகு மீண்டும் உள்நுழையவும்."
   },
   "reauthBtn": {
     "signInAgain": "மீண்டும் உள்நுழையவும்"

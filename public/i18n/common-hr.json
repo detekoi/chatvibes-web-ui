@@ -8,7 +8,7 @@
     "altstream_login_failed": "Prijava nije uspjela. Pokušajte ponovno.",
     "altstream_not_owner": "Vlasnik kanala mora stvoriti ovaj token bota.",
     "altstream_proxy_failed": "Povezivanje bota s vašim AltStream chatom nije uspjelo. Pokušajte ponovno za trenutak.",
-    "altstream_token_revoked": "Ovaj token bota je opozvan. Stvorite novi u svojim AltStream postavkama.",
+    "altstream_token_revoked": "Ovaj token bota je opozvan. U AltStreamu otvori Settings, zatim Channel Bots i odaberi Generate Bot Token.",
     "altstream_unavailable": "AltStream nije odgovorio. Pokušajte ponovno za trenutak.",
     "altstream_user_not_found": "Ne postoji AltStream račun pod nazivom \"{username}\".",
     "banned_add_failed": "Nije moguće dodati tu riječ na popis zabranjenih.",

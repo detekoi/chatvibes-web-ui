@@ -8,7 +8,7 @@
     "altstream_login_failed": "Не вдається увійти. Спробуйте ще раз.",
     "altstream_not_owner": "Цей токен бота має створити власник каналу.",
     "altstream_proxy_failed": "Не вдається підключити бота до вашого чату AltStream. Спробуйте ще раз трохи згодом.",
-    "altstream_token_revoked": "Цей токен бота відкликано. Створіть новий у налаштуваннях AltStream.",
+    "altstream_token_revoked": "Цей токен бота відкликано. В AltStream відкрийте «Settings», потім «Channel Bots» й виберіть «Generate Bot Token».",
     "altstream_unavailable": "AltStream не відповідає. Спробуйте ще раз трохи згодом.",
     "altstream_user_not_found": "Облікового запису AltStream з іменем «{username}» не існує.",
     "banned_add_failed": "Не вдалося додати це слово до списку заборонених.",

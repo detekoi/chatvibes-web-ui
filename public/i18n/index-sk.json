@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Skopírujte token a vložte ho do poľa nižšie.",
-    "createABotTokenName": "Vytvorte token bota. Pomenujte ho WildcatBot.",
+    "createABotTokenName": "Zadajte názov bota WildcatTTS a potom vyberte Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Prevádzkujem kanál na AltStream</span>",
-    "openTheSettingsOfYour": "Otvorte nastavenia svojho kanála na AltStream."
+    "openTheSettingsOfYour": "V službe AltStream otvorte Settings a potom Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "Token bota AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Prihlásiť sa cez AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Každý, kto má tento token, môže otvoriť váš ovládací panel. Uchovávajte ho v tajnosti. Môžete ho kedykoľvek odvolať v nastaveniach na AltStream."
+    "anyoneWhoHasThisToken": "Ktokoľvek s týmto tokenom môže otvoriť váš ovládací panel. Uchovávajte ho v súkromí. Ak chcete prístup ukončiť, otvorte Settings, potom Channel Bots a vedľa tokenu vyberte Revoke."
   },
   "kofiClose": {
     "closeSupportDialog": "Zavrieť dialóg podpory"

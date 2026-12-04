@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Copia el testimoni i enganxa'l al quadre de sota.",
-    "createABotTokenName": "Crea un testimoni de bot. Anomena'l WildcatBot.",
+    "createABotTokenName": "Escriu el nom del bot WildcatTTS i després selecciona Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Gestiono un canal d'AltStream</span>",
-    "openTheSettingsOfYour": "Obre la configuració del teu canal a AltStream."
+    "openTheSettingsOfYour": "A AltStream, obre Settings i després Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "Testimoni de bot d'AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Inicia la sessió amb AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Qualsevol persona que tingui aquest testimoni pot obrir el teu tauler. Mantén-lo en privat. Pots revocar-lo a la configuració d'AltStream en qualsevol moment."
+    "anyoneWhoHasThisToken": "Qualsevol persona que tingui aquest testimoni pot obrir el teu tauler. Mantén-lo en privat. Per finalitzar l'accés, obre Settings, després Channel Bots i selecciona Revoke al costat del testimoni."
   },
   "kofiClose": {
     "closeSupportDialog": "Tanca el diàleg de suport"

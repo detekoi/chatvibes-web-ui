@@ -8,7 +8,7 @@
     "altstream_login_failed": "Nem sikerült bejelentkeztetni. Próbáld újra.",
     "altstream_not_owner": "Ezt a bot tokent a csatorna tulajdonosának kell létrehoznia.",
     "altstream_proxy_failed": "Nem sikerült csatlakoztatni a botot az AltStream chatedhez. Próbáld újra egy pillanat múlva.",
-    "altstream_token_revoked": "Ezt a bot tokent visszavonták. Hozz létre egy újat az AltStream beállításaidban.",
+    "altstream_token_revoked": "Ezt a bot tokent visszavonták. Az AltStreamben nyisd meg a Settings, majd a Channel Bots részt, és válaszd a Generate Bot Token lehetőséget.",
     "altstream_unavailable": "Az AltStream nem válaszolt. Próbáld újra egy pillanat múlva.",
     "altstream_user_not_found": "Nem létezik \"{username}\" nevű AltStream-fiók.",
     "banned_add_failed": "Nem sikerült hozzáadni a szót a tiltólistához.",

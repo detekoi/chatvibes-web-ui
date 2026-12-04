@@ -426,7 +426,7 @@
     "readFullUrls": "Předčítat celé URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Platnost vašeho připojení k AltStreamu vypršela nebo byla odvolána. Vytvořte v nastavení AltStreamu nový token bota a poté se znovu přihlaste."
+    "yourAltstreamConnectionHasExpired": "Vaše připojení k AltStream vypršelo nebo bylo odvoláno. V AltStream otevřete Settings, poté Channel Bots a vyberte Generate Bot Token. Poté se znovu přihlaste."
   },
   "reauthBtn": {
     "signInAgain": "Přihlásit se znovu"

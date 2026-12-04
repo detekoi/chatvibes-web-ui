@@ -8,7 +8,7 @@
     "altstream_login_failed": "Cannot sign you in. Try again.",
     "altstream_not_owner": "The owner of the channel must create this bot token.",
     "altstream_proxy_failed": "Cannot connect the bot to your AltStream chat. Try again in a moment.",
-    "altstream_token_revoked": "This bot token was revoked. Create a new one in your AltStream settings.",
+    "altstream_token_revoked": "This bot token was revoked. In AltStream, open Settings, then Channel Bots, and select Generate Bot Token.",
     "altstream_unavailable": "AltStream did not answer. Try again in a moment.",
     "altstream_user_not_found": "No AltStream account named \"{username}\" exists.",
     "banned_add_failed": "Cannot add that word to the banned list.",

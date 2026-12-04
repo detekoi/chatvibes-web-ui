@@ -426,7 +426,7 @@
     "readFullUrls": "Vollständige URLs vorlesen"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Deine AltStream-Verbindung ist abgelaufen oder wurde widerrufen. Erstelle ein neues Bot-Token in deinen AltStream-Einstellungen und melde dich dann erneut an."
+    "yourAltstreamConnectionHasExpired": "Deine AltStream-Verbindung ist abgelaufen oder wurde widerrufen. Öffne in AltStream „Settings“, dann „Channel Bots“ und wähle „Generate Bot Token“. Melde dich dann erneut an."
   },
   "reauthBtn": {
     "signInAgain": "Erneut anmelden"

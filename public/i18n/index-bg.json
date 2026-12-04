@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Копирайте токена и го поставете в полето по-долу.",
-    "createABotTokenName": "Създайте токен за бот. Наречете го WildcatBot.",
+    "createABotTokenName": "Въведете името на бота WildcatTTS, след което изберете „Generate Bot Token“.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Управлявам канал в AltStream</span>",
-    "openTheSettingsOfYour": "Отворете настройките на канала си в AltStream."
+    "openTheSettingsOfYour": "В AltStream отворете „Settings“, след това „Channel Bots“."
   },
   "altstreamForm": {
     "altstreamBotToken": "Токен за бот в AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Вход с AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Всеки, който има този токен, може да отвори таблото Ви. Пазете го в тайна. Можете да го отмените в настройките на AltStream по всяко време."
+    "anyoneWhoHasThisToken": "Всеки, който има този токен, може да отвори таблото ви. Пазете го в тайна. За да прекратите достъпа, отворете „Settings“, след това „Channel Bots“ и изберете „Revoke“ до токена."
   },
   "kofiClose": {
     "closeSupportDialog": "Затвори прозореца за подкрепа"

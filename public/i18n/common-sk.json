@@ -8,7 +8,7 @@
     "altstream_login_failed": "Prihlásenie sa nepodarilo. Skúste to znova.",
     "altstream_not_owner": "Tento token bota musí vytvoriť vlastník kanála.",
     "altstream_proxy_failed": "Bota sa nepodarilo pripojiť k vášmu chatu AltStream. Skúste to o chvíľu znova.",
-    "altstream_token_revoked": "Tento token bota bol odvolaný. Vytvorte nový v nastaveniach AltStream.",
+    "altstream_token_revoked": "Tento token bota bol odvolaný. V službe AltStream otvorte Settings, potom Channel Bots a vyberte Generate Bot Token.",
     "altstream_unavailable": "AltStream neodpovedal. Skúste to o chvíľu znova.",
     "altstream_user_not_found": "Účet AltStream s názvom „{username}“ neexistuje.",
     "banned_add_failed": "Toto slovo nemožno pridať do zoznamu zakázaných.",

@@ -426,7 +426,7 @@
     "readFullUrls": "Read Full URLs"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Your AltStream connection expired or was revoked. Create a new bot token in your AltStream settings, then sign in again."
+    "yourAltstreamConnectionHasExpired": "Your AltStream connection expired or was revoked. In AltStream, open Settings, then Channel Bots, and select Generate Bot Token. Then sign in again."
   },
   "reauthBtn": {
     "signInAgain": "Sign in again"

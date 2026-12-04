@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Kopieer het token en plak het in het vak hieronder.",
-    "createABotTokenName": "Maak een bottoken aan. Noem het WildcatBot.",
+    "createABotTokenName": "Typ de botnaam WildcatTTS en selecteer vervolgens Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Ik beheer een AltStream-kanaal</span>",
-    "openTheSettingsOfYour": "Open de instellingen van je kanaal op AltStream."
+    "openTheSettingsOfYour": "Open Settings in AltStream en vervolgens Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream-bottoken"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Inloggen met AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Iedereen met dit token kan je dashboard openen. Houd het geheim. Je kunt het op elk moment intrekken in je AltStream-instellingen."
+    "anyoneWhoHasThisToken": "Iedereen met dit token kan je dashboard openen. Houd het privé. Open Settings, dan Channel Bots, en selecteer Revoke naast het token om de toegang te beëindigen."
   },
   "kofiClose": {
     "closeSupportDialog": "Ondersteuningsvenster sluiten"

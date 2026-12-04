@@ -426,7 +426,7 @@
     "readFullUrls": "전체 URL 읽기"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "AltStream 연결이 만료되었거나 폐기되었습니다. AltStream 설정에서 새 봇 토큰을 만든 후 다시 로그인하세요."
+    "yourAltstreamConnectionHasExpired": "AltStream 연결이 만료되었거나 취소되었습니다. AltStream에서 Settings, Channel Bots를 차례로 열고 Generate Bot Token을 선택한 후 다시 로그인하세요."
   },
   "reauthBtn": {
     "signInAgain": "다시 로그인"

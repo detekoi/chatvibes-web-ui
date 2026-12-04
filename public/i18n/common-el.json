@@ -8,7 +8,7 @@
     "altstream_login_failed": "Δεν είναι δυνατή η σύνδεσή σου. Δοκίμασε ξανά.",
     "altstream_not_owner": "Ο κάτοχος του καναλιού πρέπει να δημιουργήσει αυτό το bot token.",
     "altstream_proxy_failed": "Δεν είναι δυνατή η σύνδεση του bot στο chat σου στο AltStream. Δοκίμασε ξανά σε λίγο.",
-    "altstream_token_revoked": "Αυτό το bot token ανακλήθηκε. Δημιούργησε ένα νέο στις ρυθμίσεις σου στο AltStream.",
+    "altstream_token_revoked": "Αυτό το διακριτικό bot ανακλήθηκε. Στο AltStream, ανοίξτε Settings, έπειτα Channel Bots και επιλέξτε Generate Bot Token.",
     "altstream_unavailable": "Το AltStream δεν απάντησε. Δοκίμασε ξανά σε λίγο.",
     "altstream_user_not_found": "Δεν υπάρχει λογαριασμός AltStream με το όνομα «{username}».",
     "banned_add_failed": "Δεν είναι δυνατή η προσθήκη της λέξης στη λίστα αποκλεισμένων.",

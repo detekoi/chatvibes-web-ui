@@ -8,7 +8,7 @@
     "altstream_login_failed": "Kan jou nie aanmeld nie. Probeer weer.",
     "altstream_not_owner": "Die eienaar van die kanaal moet hierdie bot-token skep.",
     "altstream_proxy_failed": "Kan nie die bot aan jou AltStream-klets koppel nie. Probeer oor 'n oomblik weer.",
-    "altstream_token_revoked": "Hierdie bot-token is herroep. Skep 'n nuwe een in jou AltStream-instellings.",
+    "altstream_token_revoked": "Hierdie bot-token is herroep. Maak Settings in AltStream oop, dan Channel Bots, en kies Generate Bot Token.",
     "altstream_unavailable": "AltStream het nie geantwoord nie. Probeer oor 'n oomblik weer.",
     "altstream_user_not_found": "Daar bestaan geen AltStream-rekening met die naam \"{username}\" nie.",
     "banned_add_failed": "Kan daardie woord nie by die verbode lys voeg nie.",

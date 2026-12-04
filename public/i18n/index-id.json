@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Salin token dan tempel di kotak di bawah.",
-    "createABotTokenName": "Buat token bot. Beri nama WildcatBot.",
+    "createABotTokenName": "Ketik nama bot WildcatTTS, lalu pilih Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Saya mengelola kanal AltStream</span>",
-    "openTheSettingsOfYour": "Buka pengaturan kanal Anda di AltStream."
+    "openTheSettingsOfYour": "Di AltStream, buka Settings, lalu Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "Token bot AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Masuk dengan AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Siapa pun yang memiliki token ini dapat membuka dasbor Anda. Jaga kerahasiaannya. Anda dapat mencabutnya di pengaturan AltStream kapan saja."
+    "anyoneWhoHasThisToken": "Siapa pun yang memiliki token ini dapat membuka dasbor Anda. Jaga kerahasiaannya. Untuk mengakhiri akses, buka Settings, lalu Channel Bots, dan pilih Revoke di sebelah token."
   },
   "kofiClose": {
     "closeSupportDialog": "Tutup dialog dukungan"

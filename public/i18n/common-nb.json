@@ -8,7 +8,7 @@
     "altstream_login_failed": "Kan ikke logge deg inn. Prøv igjen.",
     "altstream_not_owner": "Eieren av kanalen må opprette dette bot-tokenet.",
     "altstream_proxy_failed": "Kan ikke koble boten til AltStream-chatten din. Prøv igjen om et øyeblikk.",
-    "altstream_token_revoked": "Dette bot-tokenet ble tilbakekalt. Opprett et nytt i AltStream-innstillingene dine.",
+    "altstream_token_revoked": "Dette bot-tokenet ble tilbakekalt. I AltStream åpner du Settings, deretter Channel Bots, og velger Generate Bot Token.",
     "altstream_unavailable": "AltStream svarte ikke. Prøv igjen om et øyeblikk.",
     "altstream_user_not_found": "Det finnes ingen AltStream-konto med navnet \"{username}\".",
     "banned_add_failed": "Kan ikke legge til ordet i listen over blokkerte ord.",

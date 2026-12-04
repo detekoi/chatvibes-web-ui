@@ -8,7 +8,7 @@
     "altstream_login_failed": "לא ניתן לחבר אותך. נא לנסות שוב.",
     "altstream_not_owner": "על הבעלים של הערוץ ליצור את טוקן הבוט הזה.",
     "altstream_proxy_failed": "לא ניתן לחבר את הבוט לצ'אט AltStream שלך. נא לנסות שוב בעוד רגע.",
-    "altstream_token_revoked": "טוקן בוט זה בוטל. יש ליצור טוקן חדש בהגדרות AltStream שלך.",
+    "altstream_token_revoked": "אסימון הבוט הזה בוטל. ב-AltStream, יש לפתוח את Settings, לאחר מכן את Channel Bots, ולבחור באפשרות Generate Bot Token.",
     "altstream_unavailable": "AltStream לא הגיב. נא לנסות שוב בעוד רגע.",
     "altstream_user_not_found": "לא קיים חשבון AltStream בשם \"{username}\".",
     "banned_add_failed": "לא ניתן להוסיף את המילה לרשימת החסומים.",

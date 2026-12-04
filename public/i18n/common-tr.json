@@ -8,7 +8,7 @@
     "altstream_login_failed": "Oturum açılamıyor. Tekrar dene.",
     "altstream_not_owner": "Bu bot belirtecini kanal sahibi oluşturmalıdır.",
     "altstream_proxy_failed": "Bot, AltStream sohbetine bağlanamıyor. Birazdan tekrar dene.",
-    "altstream_token_revoked": "Bu bot belirteci iptal edildi. AltStream ayarlarından yeni bir tane oluştur.",
+    "altstream_token_revoked": "Bu bot belirteci iptal edildi. AltStream'de Settings'i, ardından Channel Bots'u açın ve Generate Bot Token'ı seçin.",
     "altstream_unavailable": "AltStream yanıt vermedi. Birazdan tekrar dene.",
     "altstream_user_not_found": "\"{username}\" adlı bir AltStream hesabı yok.",
     "banned_add_failed": "Kelime yasaklı listesine eklenemedi.",

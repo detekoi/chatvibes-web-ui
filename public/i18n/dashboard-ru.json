@@ -426,7 +426,7 @@
     "readFullUrls": "Читать URL полностью"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Подключение к AltStream истекло или было отозвано. Создайте новый токен бота в настройках AltStream и войдите снова."
+    "yourAltstreamConnectionHasExpired": "Срок действия подключения к AltStream истёк, или оно было отозвано. В AltStream откройте «Settings», затем «Channel Bots» и выберите «Generate Bot Token». Затем войдите снова."
   },
   "reauthBtn": {
     "signInAgain": "Войти снова"

@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Másold ki a tokent, és illeszd be az alábbi mezőbe.",
-    "createABotTokenName": "Hozz létre egy bot tokent. Legyen a neve WildcatBot.",
+    "createABotTokenName": "Írd be botnévként a WildcatTTS nevet, majd válaszd a Generate Bot Token lehetőséget.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">AltStream-csatornát vezetek</span>",
-    "openTheSettingsOfYour": "Nyisd meg a csatornád beállításait az AltStreamen."
+    "openTheSettingsOfYour": "Az AltStreamben nyisd meg a Settings, majd a Channel Bots menüpontot."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream bot token"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Bejelentkezés AltStreammel"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Bárki, aki rendelkezik ezzel a tokennel, megnyithatja az irányítópultodat. Tartsd titokban. Bármikor visszavonhatod az AltStream-beállításaidban."
+    "anyoneWhoHasThisToken": "Bárki, aki rendelkezik ezzel a tokennel, megnyithatja az irányítópultodat. Tartsd titokban. A hozzáférés megszüntetéséhez nyisd meg a Settings, majd a Channel Bots menüpontot, és válaszd a Revoke lehetőséget a token mellett."
   },
   "kofiClose": {
     "closeSupportDialog": "Támogatási ablak bezárása"

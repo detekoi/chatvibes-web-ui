@@ -8,7 +8,7 @@
     "altstream_login_failed": "Hindi ka mai-sign in. Subukan ulit.",
     "altstream_not_owner": "Ang may-ari ng channel ang dapat gumawa ng bot token na ito.",
     "altstream_proxy_failed": "Hindi maikonekta ang bot sa iyong AltStream chat. Subukan ulit pagkatapos ng ilang sandali.",
-    "altstream_token_revoked": "Binawi ang bot token na ito. Gumawa ng bago sa iyong mga setting sa AltStream.",
+    "altstream_token_revoked": "Binawi ang bot token na ito. Sa AltStream, buksan ang Settings, pagkatapos ay ang Channel Bots, at piliin ang Generate Bot Token.",
     "altstream_unavailable": "Hindi sumagot ang AltStream. Subukan ulit pagkatapos ng ilang sandali.",
     "altstream_user_not_found": "Walang AltStream account na may pangalang \"{username}\".",
     "banned_add_failed": "Hindi maidagdag ang salitang iyon sa banned list.",

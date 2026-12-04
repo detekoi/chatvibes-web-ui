@@ -426,7 +426,7 @@
     "readFullUrls": "Baca URL Penuh"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Sambungan AltStream anda telah tamat tempoh atau dibatalkan. Cipta token bot baharu dalam tetapan AltStream anda, kemudian log masuk semula."
+    "yourAltstreamConnectionHasExpired": "Sambungan AltStream anda telah tamat tempoh atau dibatalkan. Dalam AltStream, buka Settings, kemudian Channel Bots, dan pilih Generate Bot Token. Kemudian log masuk semula."
   },
   "reauthBtn": {
     "signInAgain": "Log masuk semula"

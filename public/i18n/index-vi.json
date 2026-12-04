@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Sao chép token và dán vào ô bên dưới.",
-    "createABotTokenName": "Tạo token bot. Đặt tên là WildcatBot.",
+    "createABotTokenName": "Nhập tên bot WildcatTTS, rồi chọn Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Tôi điều hành một kênh AltStream</span>",
-    "openTheSettingsOfYour": "Mở cài đặt kênh của bạn trên AltStream."
+    "openTheSettingsOfYour": "Trong AltStream, mở Settings, rồi chọn Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "Token bot AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Đăng nhập bằng AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Bất kỳ ai có token này đều có thể mở bảng điều khiển của bạn. Hãy giữ bí mật. Bạn có thể thu hồi token trong cài đặt AltStream bất cứ lúc nào."
+    "anyoneWhoHasThisToken": "Bất kỳ ai có token này đều có thể mở bảng điều khiển của bạn. Hãy giữ bí mật. Để ngừng quyền truy cập, hãy mở Settings, chọn Channel Bots, rồi chọn Revoke bên cạnh token."
   },
   "kofiClose": {
     "closeSupportDialog": "Đóng hộp thoại ủng hộ"

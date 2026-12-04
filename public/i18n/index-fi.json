@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Kopioi tunnus ja liitä se alla olevaan kenttään.",
-    "createABotTokenName": "Luo bottitunnus. Anna sen nimeksi WildcatBot.",
+    "createABotTokenName": "Kirjoita botin nimeksi WildcatTTS ja valitse sitten Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Ylläpidän AltStream-kanavaa</span>",
-    "openTheSettingsOfYour": "Avaa kanavasi asetukset AltStreamissa."
+    "openTheSettingsOfYour": "Avaa AltStreamissa Settings ja sitten Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream-bottitunnus"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Kirjaudu AltStreamilla"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Kuka tahansa, jolla on tämä tunnus, voi avata hallintapaneelisi. Pidä se salassa. Voit kumota sen AltStream-asetuksissasi milloin tahansa."
+    "anyoneWhoHasThisToken": "Kuka tahansa, jolla on tämä tunnus, voi avata hallintapaneelisi. Pidä se salassa. Jos haluat katkaista pääsyn, avaa Settings, sitten Channel Bots ja valitse tunnuksen vierestä Revoke."
   },
   "kofiClose": {
     "closeSupportDialog": "Sulje tuki-ikkuna"

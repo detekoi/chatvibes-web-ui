@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "டோக்கனை நகலெடுத்து கீழே உள்ள பெட்டியில் ஒட்டவும்.",
-    "createABotTokenName": "ஒரு பாட் டோக்கனை உருவாக்கவும். அதற்கு WildcatBot எனப் பெயரிடவும்.",
+    "createABotTokenName": "WildcatTTS என்ற பாட் பெயரைத் தட்டச்சு செய்து, Generate Bot Token என்பதைத் தேர்ந்தெடுக்கவும்.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">நான் ஒரு AltStream சேனலை நடத்துகிறேன்</span>",
-    "openTheSettingsOfYour": "AltStream-இல் உங்கள் சேனலின் அமைப்புகளைத் திறக்கவும்."
+    "openTheSettingsOfYour": "AltStream-இல், Settings, பின்னர் Channel Bots என்பதைத் திறக்கவும்."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream பாட் டோக்கன்"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>AltStream மூலம் உள்நுழையவும்"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "இந்த டோக்கன் உள்ள எவரும் உங்கள் டாஷ்போர்டைத் திறக்க முடியும். இதைத் தனிப்பட்டதாக வைத்திருக்கவும். உங்கள் AltStream அமைப்புகளில் இதை எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்."
+    "anyoneWhoHasThisToken": "இந்த டோக்கனை வைத்திருப்பவர் யாரும் உங்கள் டாஷ்போர்டைத் திறக்க முடியும். இதை ரகசியமாக வைத்திருக்கவும். அணுகலை நிறுத்த, Settings, பின்னர் Channel Bots என்பதைத் திறந்து, டோக்கனுக்கு அருகிலுள்ள Revoke என்பதைத் தேர்ந்தெடுக்கவும்."
   },
   "kofiClose": {
     "closeSupportDialog": "ஆதரவு சாளரத்தை மூடு"

@@ -426,7 +426,7 @@
     "readFullUrls": "URLを省略せず読み上げる"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "AltStreamとの接続の有効期限が切れたか、取り消されました。AltStreamの設定で新しいボットトークンを作成し、再度サインインしてください。"
+    "yourAltstreamConnectionHasExpired": "AltStreamの接続が期限切れになったか、取り消されました。AltStreamで「Settings」→「Channel Bots」を開き、「Generate Bot Token」を選択してください。その後、再度サインインしてください。"
   },
   "reauthBtn": {
     "signInAgain": "再度サインイン"

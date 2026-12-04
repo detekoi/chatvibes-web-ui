@@ -8,7 +8,7 @@
     "altstream_login_failed": "تعذّر تسجيل الدخول. يرجى المحاولة مرة أخرى.",
     "altstream_not_owner": "يجب على مالك القناة إنشاء رمز البوت هذا.",
     "altstream_proxy_failed": "تعذّر ربط البوت بدردشتك على AltStream. يرجى المحاولة مرة أخرى بعد لحظات.",
-    "altstream_token_revoked": "تم إبطال رمز البوت هذا. يرجى إنشاء رمز جديد في إعدادات AltStream.",
+    "altstream_token_revoked": "تم إبطال رمز البوت هذا. في AltStream، يرجى فتح Settings، ثم Channel Bots، واختيار Generate Bot Token.",
     "altstream_unavailable": "لم يستجب AltStream. يرجى المحاولة مرة أخرى بعد لحظات.",
     "altstream_user_not_found": "لا يوجد حساب AltStream باسم \"{username}\".",
     "banned_add_failed": "تعذر إضافة تلك الكلمة إلى قائمة الحظر.",

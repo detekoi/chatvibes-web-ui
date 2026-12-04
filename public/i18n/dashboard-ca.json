@@ -426,7 +426,7 @@
     "readFullUrls": "Llegeix els URL complets"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "La teva connexió amb AltStream ha caducat o s'ha revocat. Crea un nou testimoni de bot a la configuració d'AltStream i després torna a iniciar la sessió."
+    "yourAltstreamConnectionHasExpired": "La teva connexió amb AltStream ha caducat o s'ha revocat. A AltStream, obre Settings, després Channel Bots i selecciona Generate Bot Token. Tot seguit, torna a iniciar sessió."
   },
   "reauthBtn": {
     "signInAgain": "Torna a iniciar la sessió"

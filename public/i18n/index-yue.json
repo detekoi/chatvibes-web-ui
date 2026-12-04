@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "複製token，再貼落下面個輸入框。",
-    "createABotTokenName": "建立機械人token，改名為 WildcatBot。",
+    "createABotTokenName": "輸入機械人名稱 WildcatTTS，然後揀「Generate Bot Token」。",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">我有經營 AltStream 頻道</span>",
-    "openTheSettingsOfYour": "喺 AltStream 打開你頻道嘅設定。"
+    "openTheSettingsOfYour": "喺 AltStream 打開「Settings」，然後揀「Channel Bots」。"
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream 機械人token"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>用 AltStream 登入"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "任何有呢個token嘅人都可以打開你嘅Dashboard。請好好保密。你可以隨時喺 AltStream 設定入面撤銷佢。"
+    "anyoneWhoHasThisToken": "任何有呢個token嘅人都可以打開你嘅Dashboard。記得保密。想終止存取權限，打開「Settings」，再揀「Channel Bots」，然後喺token隔離揀「Revoke」。"
   },
   "kofiClose": {
     "closeSupportDialog": "關閉贊助對話框"

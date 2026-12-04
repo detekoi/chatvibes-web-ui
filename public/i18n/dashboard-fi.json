@@ -426,7 +426,7 @@
     "readFullUrls": "Lue koko URL-osoitteet"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "AltStream-yhteytesi on vanhentunut tai peruttu. Luo uusi bottitunnus AltStream-asetuksissasi ja kirjaudu sitten uudelleen sisään."
+    "yourAltstreamConnectionHasExpired": "AltStream-yhteytesi vanhentui tai kumottiin. Avaa AltStreamissa Settings, sitten Channel Bots ja valitse Generate Bot Token. Kirjaudu sitten uudelleen sisään."
   },
   "reauthBtn": {
     "signInAgain": "Kirjaudu uudelleen"

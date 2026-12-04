@@ -426,7 +426,7 @@
     "readFullUrls": "Preberi celotne naslove URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Vaša povezava z AltStreamom je potekla ali je bila preklicana. V svojih nastavitvah AltStream ustvarite nov žeton za bota in se nato znova prijavite."
+    "yourAltstreamConnectionHasExpired": "Vaša povezava s storitvijo AltStream je potekla ali je bila preklicana. V storitvi AltStream odprite Settings, nato Channel Bots in izberite Generate Bot Token. Nato se znova prijavite."
   },
   "reauthBtn": {
     "signInAgain": "Prijavite se znova"

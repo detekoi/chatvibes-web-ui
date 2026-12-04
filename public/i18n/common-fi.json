@@ -8,7 +8,7 @@
     "altstream_login_failed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
     "altstream_not_owner": "Kanavan omistajan on luotava tämä bottitunnus.",
     "altstream_proxy_failed": "Bottia ei voi yhdistää AltStream-chattiisi. Yritä hetken kuluttua uudelleen.",
-    "altstream_token_revoked": "Tämä bottitunnus on kumottu. Luo uusi AltStream-asetuksissasi.",
+    "altstream_token_revoked": "Tämä bottitunnus on kumottu. Avaa AltStreamissa Settings, sitten Channel Bots ja valitse Generate Bot Token.",
     "altstream_unavailable": "AltStream ei vastannut. Yritä hetken kuluttua uudelleen.",
     "altstream_user_not_found": "AltStream-tiliä nimeltä \"{username}\" ei ole olemassa.",
     "banned_add_failed": "Sanaa ei voi lisätä kieltolistalle.",

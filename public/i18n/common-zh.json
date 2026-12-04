@@ -8,7 +8,7 @@
     "altstream_login_failed": "无法登录。请重试。",
     "altstream_not_owner": "此机器人令牌必须由频道所有者创建。",
     "altstream_proxy_failed": "无法将机器人连接到你的 AltStream 聊天室。请稍后重试。",
-    "altstream_token_revoked": "此机器人令牌已被撤销。请在 AltStream 设置中创建一个新令牌。",
+    "altstream_token_revoked": "此机器人令牌已被撤销。请在 AltStream 中打开“Settings”，然后进入“Channel Bots”，并选择“Generate Bot Token”。",
     "altstream_unavailable": "AltStream 未响应。请稍后重试。",
     "altstream_user_not_found": "不存在名为“{username}”的 AltStream 账号。",
     "banned_add_failed": "无法将该词添加到违禁词列表。",

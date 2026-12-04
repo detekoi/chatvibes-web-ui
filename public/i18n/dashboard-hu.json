@@ -426,7 +426,7 @@
     "readFullUrls": "Teljes URL-ek felolvasása"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Az AltStream-kapcsolatod lejárt vagy visszavonták. Hozz létre egy új bot tokent az AltStream-beállításaidban, majd jelentkezz be újra."
+    "yourAltstreamConnectionHasExpired": "Az AltStream-kapcsolatod lejárt vagy visszavonták. Az AltStreamben nyisd meg a Settings, majd a Channel Bots menüpontot, és válaszd a Generate Bot Token lehetőséget. Ezután jelentkezz be újra."
   },
   "reauthBtn": {
     "signInAgain": "Bejelentkezés újra"

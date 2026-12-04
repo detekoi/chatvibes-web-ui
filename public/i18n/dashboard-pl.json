@@ -426,7 +426,7 @@
     "readFullUrls": "Czytaj pełne adresy URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Twoje połączenie z AltStream wygasło lub zostało unieważnione. Utwórz nowy token bota w ustawieniach AltStream, a następnie zaloguj się ponownie."
+    "yourAltstreamConnectionHasExpired": "Twoje połączenie z AltStream wygasło lub zostało cofnięte. W AltStream otwórz Settings, potem Channel Bots i wybierz Generate Bot Token. Następnie zaloguj się ponownie."
   },
   "reauthBtn": {
     "signInAgain": "Zaloguj się ponownie"

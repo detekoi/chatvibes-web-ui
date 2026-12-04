@@ -8,7 +8,7 @@
     "altstream_login_failed": "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
     "altstream_not_owner": "La persona propietària del canal ha de crear aquest testimoni de bot.",
     "altstream_proxy_failed": "No s'ha pogut connectar el bot al teu xat d'AltStream. Torna-ho a provar d'aquí a un moment.",
-    "altstream_token_revoked": "S'ha revocat aquest testimoni de bot. Crea'n un de nou a la configuració d'AltStream.",
+    "altstream_token_revoked": "S'ha revocat aquest testimoni del bot. A AltStream, obre Settings, després Channel Bots i selecciona Generate Bot Token.",
     "altstream_unavailable": "AltStream no ha respost. Torna-ho a provar d'aquí a un moment.",
     "altstream_user_not_found": "No existeix cap compte d'AltStream amb el nom \"{username}\".",
     "banned_add_failed": "No es pot afegir aquesta paraula a la llista de paraules blocades.",

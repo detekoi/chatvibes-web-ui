@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "토큰을 복사해서 아래 입력란에 붙여넣으세요.",
-    "createABotTokenName": "봇 토큰을 만드세요. 이름은 WildcatBot으로 지정하세요.",
+    "createABotTokenName": "봇 이름으로 WildcatTTS를 입력한 다음 Generate Bot Token을 선택하세요.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">AltStream 채널을 운영 중입니다</span>",
-    "openTheSettingsOfYour": "AltStream에서 채널 설정을 여세요."
+    "openTheSettingsOfYour": "AltStream에서 Settings를 연 다음 Channel Bots를 여세요."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream 봇 토큰"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>AltStream으로 로그인"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "이 토큰이 있는 사람은 누구나 대시보드를 열 수 있습니다. 비공개로 유지하세요. AltStream 설정에서 언제든 폐기할 수 있습니다."
+    "anyoneWhoHasThisToken": "이 토큰이 있는 사람은 누구나 대시보드를 열 수 있으므로 비공개로 유지하세요. 액세스를 중단하려면 Settings를 연 다음 Channel Bots를 열고 토큰 옆의 Revoke를 선택하세요."
   },
   "kofiClose": {
     "closeSupportDialog": "후원 창 닫기"

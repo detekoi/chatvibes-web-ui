@@ -8,7 +8,7 @@
     "altstream_login_failed": "Anmeldung nicht möglich. Versuche es erneut.",
     "altstream_not_owner": "Dieses Bot-Token muss von der Person erstellt werden, der der Kanal gehört.",
     "altstream_proxy_failed": "Der Bot kann nicht mit deinem AltStream-Chat verbunden werden. Versuche es gleich noch einmal.",
-    "altstream_token_revoked": "Dieses Bot-Token wurde widerrufen. Erstelle in deinen AltStream-Einstellungen ein neues.",
+    "altstream_token_revoked": "Dieses Bot-Token wurde widerrufen. Öffne in AltStream „Settings“, dann „Channel Bots“ und wähle „Generate Bot Token“.",
     "altstream_unavailable": "AltStream hat nicht geantwortet. Versuche es gleich noch einmal.",
     "altstream_user_not_found": "Es gibt kein AltStream-Konto mit dem Namen „{username}“.",
     "banned_add_failed": "Wort kann nicht zur Sperrliste hinzugefügt werden.",

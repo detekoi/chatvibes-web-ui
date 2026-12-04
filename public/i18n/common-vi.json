@@ -8,7 +8,7 @@
     "altstream_login_failed": "Không thể đăng nhập. Hãy thử lại.",
     "altstream_not_owner": "Chủ kênh phải tạo bot token này.",
     "altstream_proxy_failed": "Không thể kết nối bot với khung chat AltStream của bạn. Hãy thử lại sau giây lát.",
-    "altstream_token_revoked": "Bot token này đã bị thu hồi. Hãy tạo token mới trong cài đặt AltStream của bạn.",
+    "altstream_token_revoked": "Token bot này đã bị thu hồi. Trong AltStream, mở Settings, sau đó vào Channel Bots và chọn Generate Bot Token.",
     "altstream_unavailable": "AltStream không phản hồi. Hãy thử lại sau giây lát.",
     "altstream_user_not_found": "Không tồn tại tài khoản AltStream nào tên \"{username}\".",
     "banned_add_failed": "Không thể thêm từ đó vào danh sách cấm.",

@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "יש להעתיק את הטוקן ולהדביק אותו בתיבה למטה.",
-    "createABotTokenName": "יש ליצור טוקן לבוט ולתת לו את השם WildcatBot.",
+    "createABotTokenName": "יש להקליד את שם הבוט WildcatTTS, ואז לבחור באפשרות Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">בבעלותי ערוץ AltStream</span>",
-    "openTheSettingsOfYour": "יש לפתוח את הגדרות הערוץ שלך ב-AltStream."
+    "openTheSettingsOfYour": "ב-AltStream, יש לפתוח את Settings ולאחר מכן את Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "טוקן בוט של AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>התחברות באמצעות AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "החזקה בטוקן הזה מאפשרת לפתוח את לוח הבקרה שלך. יש לשמור אותו חסוי. ניתן לבטל אותו בהגדרות שלך ב-AltStream בכל עת."
+    "anyoneWhoHasThisToken": "גישה לאסימון זה מאפשרת לפתוח את לוח הבקרה שלך. יש לשמור עליו פרטי. כדי להפסיק את הגישה, יש לפתוח את Settings, לאחר מכן את Channel Bots, ולבחור באפשרות Revoke ליד האסימון."
   },
   "kofiClose": {
     "closeSupportDialog": "סגירת חלון התמיכה"

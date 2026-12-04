@@ -426,7 +426,7 @@
     "readFullUrls": "Čitaj cijele URL-ove"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Tvoja AltStream veza je istekla ili je opozvana. Stvori novi bot token u svojim AltStream postavkama, a zatim se ponovno prijavi."
+    "yourAltstreamConnectionHasExpired": "Vaša veza s AltStreamom istekla je ili je opozvana. U AltStreamu otvorite Settings, zatim Channel Bots i odaberite Generate Bot Token. Potom se ponovno prijavite."
   },
   "reauthBtn": {
     "signInAgain": "Prijavi se ponovno"

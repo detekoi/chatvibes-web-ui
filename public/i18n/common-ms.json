@@ -8,7 +8,7 @@
     "altstream_login_failed": "Tidak dapat melog masuk anda. Cuba lagi.",
     "altstream_not_owner": "Pemilik saluran mesti mencipta token bot ini.",
     "altstream_proxy_failed": "Tidak dapat menyambungkan bot ke sembang AltStream anda. Cuba lagi sebentar.",
-    "altstream_token_revoked": "Token bot ini telah dibatalkan. Cipta token baharu dalam tetapan AltStream anda.",
+    "altstream_token_revoked": "Token bot ini telah dibatalkan. Dalam AltStream, buka Settings, kemudian Channel Bots, dan pilih Generate Bot Token.",
     "altstream_unavailable": "AltStream tidak memberi respons. Cuba lagi sebentar.",
     "altstream_user_not_found": "Tiada akaun AltStream bernama \"{username}\" wujud.",
     "banned_add_failed": "Gagal menambah perkataan itu ke senarai disekat.",

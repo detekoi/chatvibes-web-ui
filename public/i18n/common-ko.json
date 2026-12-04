@@ -8,7 +8,7 @@
     "altstream_login_failed": "로그인할 수 없습니다. 다시 시도하세요.",
     "altstream_not_owner": "이 봇 토큰은 채널 소유자가 생성해야 합니다.",
     "altstream_proxy_failed": "AltStream 채팅에 봇을 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
-    "altstream_token_revoked": "이 봇 토큰은 폐기되었습니다. AltStream 설정에서 새 토큰을 생성하세요.",
+    "altstream_token_revoked": "이 봇 토큰이 해지되었습니다. AltStream에서 Settings를 연 다음 Channel Bots에서 Generate Bot Token을 선택하세요.",
     "altstream_unavailable": "AltStream에서 응답이 없습니다. 잠시 후 다시 시도하세요.",
     "altstream_user_not_found": "이름이 \"{username}\"인 AltStream 계정이 없습니다.",
     "banned_add_failed": "금지 단어 목록에 추가할 수 없습니다.",

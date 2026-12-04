@@ -426,7 +426,7 @@
     "readFullUrls": "Ανάγνωση πλήρων URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Η σύνδεσή σου με το AltStream έληξε ή ανακλήθηκε. Δημιούργησε ένα νέο bot token στις ρυθμίσεις σου στο AltStream και μετά συνδέσου ξανά."
+    "yourAltstreamConnectionHasExpired": "Η σύνδεσή σας με το AltStream έληξε ή ανακλήθηκε. Στο AltStream, ανοίξτε Settings, έπειτα Channel Bots και επιλέξτε Generate Bot Token. Στη συνέχεια, συνδεθείτε ξανά."
   },
   "reauthBtn": {
     "signInAgain": "Σύνδεση ξανά"

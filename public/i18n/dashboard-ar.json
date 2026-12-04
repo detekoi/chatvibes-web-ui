@@ -426,7 +426,7 @@
     "readFullUrls": "قراءة عناوين URL كاملة"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "انتهت صلاحية اتصالك بـ AltStream أو تم إلغاؤه. أنشئ رمز بوت جديداً في إعدادات AltStream، ثم سجّل الدخول مرة أخرى."
+    "yourAltstreamConnectionHasExpired": "انتهت صلاحية اتصالك بـ AltStream أو تم إلغاؤه. في AltStream، يُرجى فتح «Settings»، ثم «Channel Bots»، واختيار «Generate Bot Token». ثم إعادة تسجيل الدخول."
   },
   "reauthBtn": {
     "signInAgain": "تسجيل الدخول مجدداً"

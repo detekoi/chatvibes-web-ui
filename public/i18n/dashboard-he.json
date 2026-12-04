@@ -426,7 +426,7 @@
     "readFullUrls": "הקראת כתובות URL מלאות"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "תוקף החיבור שלך ל-AltStream פג או שהחיבור בוטל. יש ליצור טוקן בוט חדש בהגדרות AltStream, ולאחר מכן להתחבר מחדש."
+    "yourAltstreamConnectionHasExpired": "תוקף החיבור ל-AltStream פג או שהוא בוטל. ב-AltStream, יש לפתוח את Settings, לאחר מכן את Channel Bots, ולבחור ב-Generate Bot Token. לאחר מכן יש להתחבר מחדש."
   },
   "reauthBtn": {
     "signInAgain": "התחברות מחדש"

@@ -8,7 +8,7 @@
     "altstream_login_failed": "ไม่สามารถลงชื่อเข้าใช้ได้ โปรดลองอีกครั้ง",
     "altstream_not_owner": "เจ้าของช่องต้องเป็นผู้สร้างโทเค็นบอทนี้",
     "altstream_proxy_failed": "ไม่สามารถเชื่อมต่อบอทกับแชท AltStream ของคุณได้ โปรดลองอีกครั้งในอีกสักครู่",
-    "altstream_token_revoked": "โทเค็นบอทนี้ถูกเพิกถอนแล้ว สร้างโทเค็นใหม่ในการตั้งค่า AltStream ของคุณ",
+    "altstream_token_revoked": "โทเค็นบอทนี้ถูกเพิกถอนแล้ว ใน AltStream ให้เปิด Settings จากนั้นไปที่ Channel Bots แล้วเลือก Generate Bot Token",
     "altstream_unavailable": "AltStream ไม่ตอบสนอง โปรดลองอีกครั้งในอีกสักครู่",
     "altstream_user_not_found": "ไม่มีบัญชี AltStream ชื่อ \"{username}\"",
     "banned_add_failed": "ไม่สามารถเพิ่มคำนั้นไปยังรายการที่แบนได้",

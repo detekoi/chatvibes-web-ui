@@ -8,7 +8,7 @@
     "altstream_login_failed": "Nu te putem conecta. Încearcă din nou.",
     "altstream_not_owner": "Proprietarul canalului trebuie să creeze acest token de bot.",
     "altstream_proxy_failed": "Nu putem conecta botul la chatul tău AltStream. Încearcă din nou peste câteva momente.",
-    "altstream_token_revoked": "Acest token de bot a fost revocat. Creează unul nou în setările tale AltStream.",
+    "altstream_token_revoked": "Acest token de bot a fost revocat. În AltStream, deschide Settings, apoi Channel Bots și selectează Generate Bot Token.",
     "altstream_unavailable": "AltStream nu a răspuns. Încearcă din nou peste câteva momente.",
     "altstream_user_not_found": "Nu există niciun cont AltStream cu numele „{username}”.",
     "banned_add_failed": "Nu se poate adăuga cuvântul la lista de cuvinte interzise.",

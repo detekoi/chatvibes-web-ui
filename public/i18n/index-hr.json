@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "Kopiraj token i zalijepi ga u polje ispod.",
-    "createABotTokenName": "Stvori token za bota. Nazovi ga WildcatBot.",
+    "createABotTokenName": "Upišite naziv bota WildcatTTS, a zatim odaberite Generate Bot Token.",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">Vodim AltStream kanal</span>",
-    "openTheSettingsOfYour": "Otvori postavke svog kanala na AltStreamu."
+    "openTheSettingsOfYour": "U AltStreamu otvorite Settings, a zatim Channel Bots."
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream token za bota"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>Prijavi se putem AltStreama"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "Svatko tko ima ovaj token može otvoriti tvoju nadzornu ploču. Čuvaj ga u tajnosti. Možeš ga opozvati u postavkama AltStreama u bilo kojem trenutku."
+    "anyoneWhoHasThisToken": "Svatko tko ima ovaj token može otvoriti vašu nadzornu ploču. Čuvajte ga u tajnosti. Za prekid pristupa otvorite Settings, zatim Channel Bots i odaberite Revoke pokraj tokena."
   },
   "kofiClose": {
     "closeSupportDialog": "Zatvori prozor za podršku"

@@ -426,7 +426,7 @@
     "readFullUrls": "Les heile URL-ar"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "AltStream-tilkoplinga di har gått ut eller vorte trekt tilbake. Lag eit nytt bot-token i AltStream-innstillingane dine, og logg deretter inn på nytt."
+    "yourAltstreamConnectionHasExpired": "AltStream-tilkoplinga di gjekk ut eller vart trekt tilbake. I AltStream opnar du Settings, deretter Channel Bots, og vel Generate Bot Token. Logg så inn på nytt."
   },
   "reauthBtn": {
     "signInAgain": "Logg inn på nytt"

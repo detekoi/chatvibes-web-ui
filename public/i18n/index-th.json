@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "คัดลอกโทเค็นแล้ววางลงในช่องด้านล่าง",
-    "createABotTokenName": "สร้างโทเค็นบอท ตั้งชื่อว่า WildcatBot",
+    "createABotTokenName": "พิมพ์ชื่อบอท WildcatTTS จากนั้นเลือก Generate Bot Token",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">ฉันดูแลช่อง AltStream</span>",
-    "openTheSettingsOfYour": "เปิดการตั้งค่าช่องของคุณบน AltStream"
+    "openTheSettingsOfYour": "ใน AltStream ให้เปิด Settings จากนั้นเลือก Channel Bots"
   },
   "altstreamForm": {
     "altstreamBotToken": "โทเค็นบอท AltStream"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>ลงชื่อเข้าใช้ด้วย AltStream"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "ใครก็ตามที่มีโทเค็นนี้สามารถเปิดแดชบอร์ดของคุณได้ โปรดเก็บไว้เป็นความลับ คุณสามารถเพิกถอนโทเค็นในการตั้งค่า AltStream ได้ทุกเมื่อ"
+    "anyoneWhoHasThisToken": "ใครก็ตามที่มีโทเค็นนี้สามารถเปิดแดชบอร์ดของคุณได้ เก็บไว้เป็นความลับ หากต้องการยกเลิกการเข้าถึง ให้เปิด Settings จากนั้นเลือก Channel Bots แล้วเลือก Revoke ข้างโทเค็น"
   },
   "kofiClose": {
     "closeSupportDialog": "ปิดหน้าต่างสนับสนุน"

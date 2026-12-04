@@ -8,7 +8,7 @@
     "altstream_login_failed": "Nie można Cię zalogować. Spróbuj ponownie.",
     "altstream_not_owner": "Ten token bota musi utworzyć właściciel kanału.",
     "altstream_proxy_failed": "Nie można połączyć bota z Twoim czatem AltStream. Spróbuj ponownie za chwilę.",
-    "altstream_token_revoked": "Ten token bota został unieważniony. Utwórz nowy w ustawieniach AltStream.",
+    "altstream_token_revoked": "Ten token bota został unieważniony. W AltStream otwórz Settings, następnie Channel Bots i wybierz Generate Bot Token.",
     "altstream_unavailable": "AltStream nie odpowiada. Spróbuj ponownie za chwilę.",
     "altstream_user_not_found": "Konto AltStream o nazwie „{username}” nie istnieje.",
     "banned_add_failed": "Nie można dodać tego słowa do listy zablokowanych.",

@@ -426,7 +426,7 @@
     "readFullUrls": "Citește URL-urile complete"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Conexiunea ta AltStream a expirat sau a fost revocată. Creează un nou token de bot în setările AltStream, apoi conectează-te din nou."
+    "yourAltstreamConnectionHasExpired": "Conexiunea ta AltStream a expirat sau a fost revocată. În AltStream, deschide Settings, apoi Channel Bots și selectează Generate Bot Token. Apoi conectează-te din nou."
   },
   "reauthBtn": {
     "signInAgain": "Conectează-te din nou"

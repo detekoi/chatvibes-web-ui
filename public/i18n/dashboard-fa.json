@@ -426,7 +426,7 @@
     "readFullUrls": "خواندن کامل URLها"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "اتصال AltStream شما منقضی یا لغو شده است. در تنظیمات AltStream خود یک توکن ربات جدید بسازید و سپس دوباره وارد شوید."
+    "yourAltstreamConnectionHasExpired": "اتصال شما به AltStream منقضی یا لغو شده است. در AltStream، Settings و سپس Channel Bots را باز کنید و «Generate Bot Token» را انتخاب کنید. سپس دوباره وارد شوید."
   },
   "reauthBtn": {
     "signInAgain": "ورود دوباره"

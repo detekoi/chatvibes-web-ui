@@ -1,9 +1,9 @@
 {
   "altstreamAction": {
     "copyTheTokenAndPaste": "复制令牌并粘贴到下方输入框中。",
-    "createABotTokenName": "创建一个机器人令牌，命名为 WildcatBot。",
+    "createABotTokenName": "输入机器人名称 WildcatTTS，然后选择“Generate Bot Token”。",
     "iRunAnAltstreamChannel": "<span class=\"wc-rule-name\">我运营一个 AltStream 频道</span>",
-    "openTheSettingsOfYour": "打开你在 AltStream 上的频道设置。"
+    "openTheSettingsOfYour": "在 AltStream 中，打开“Settings”，然后打开“Channel Bots”。"
   },
   "altstreamForm": {
     "altstreamBotToken": "AltStream 机器人令牌"
@@ -12,7 +12,7 @@
     "signInWithAltstream": "<i data-lucide=\"log-in\" aria-hidden=\"true\"></i>使用 AltStream 登录"
   },
   "altstreamTokenHelp": {
-    "anyoneWhoHasThisToken": "任何拥有此令牌的人都可以打开你的控制面板。请妥善保管，切勿泄露。你可以随时在 AltStream 设置中将其撤销。"
+    "anyoneWhoHasThisToken": "任何拥有此令牌的人都可以打开你的控制面板。请注意保密。如需终止访问权限，请打开“Settings”，然后打开“Channel Bots”，并选择令牌旁的“Revoke”。"
   },
   "kofiClose": {
     "closeSupportDialog": "关闭支持对话框"

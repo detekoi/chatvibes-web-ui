@@ -8,7 +8,7 @@
     "altstream_login_failed": "サインインできません。もう一度お試しください。",
     "altstream_not_owner": "このボットトークンはチャンネルの所有者が作成する必要があります。",
     "altstream_proxy_failed": "ボットをAltStreamチャットに接続できません。しばらくしてからもう一度お試しください。",
-    "altstream_token_revoked": "このボットトークンは取り消されました。AltStreamの設定で新しいトークンを作成してください。",
+    "altstream_token_revoked": "このボットトークンは無効化されました。AltStreamで「Settings」から「Channel Bots」を開き、「Generate Bot Token」を選択してください。",
     "altstream_unavailable": "AltStreamから応答がありません。しばらくしてからもう一度お試しください。",
     "altstream_user_not_found": "「{username}」という名前のAltStreamアカウントは存在しません。",
     "banned_add_failed": "禁止リストに単語を追加できません。",

@@ -8,7 +8,7 @@
     "altstream_login_failed": "साइन इन नहीं हो पा रहा है। फिर से प्रयास करें।",
     "altstream_not_owner": "चैनल के मालिक को यह बॉट टोकन बनाना होगा।",
     "altstream_proxy_failed": "बॉट को आपकी AltStream चैट से कनेक्ट नहीं किया जा सकता। थोड़ी देर बाद फिर से प्रयास करें।",
-    "altstream_token_revoked": "यह बॉट टोकन रद्द कर दिया गया था। अपनी AltStream सेटिंग में नया टोकन बनाएं।",
+    "altstream_token_revoked": "यह बॉट टोकन रद्द कर दिया गया है। AltStream में Settings खोलें, फिर Channel Bots पर जाएं और Generate Bot Token चुनें।",
     "altstream_unavailable": "AltStream से कोई उत्तर नहीं मिला। थोड़ी देर बाद फिर से प्रयास करें।",
     "altstream_user_not_found": "\"{username}\" नाम का कोई AltStream खाता मौजूद नहीं है।",
     "banned_add_failed": "उस शब्द को प्रतिबंधित सूची में नहीं जोड़ा जा सकता।",

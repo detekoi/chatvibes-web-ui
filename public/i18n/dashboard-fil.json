@@ -426,7 +426,7 @@
     "readFullUrls": "Basahin ang Buong mga URL"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "Nag-expire o binawi ang koneksyon mo sa AltStream. Gumawa ng bagong bot token sa mga setting mo sa AltStream, pagkatapos ay mag-sign in ulit."
+    "yourAltstreamConnectionHasExpired": "Nag-expire o binawi ang iyong koneksyon sa AltStream. Sa AltStream, buksan ang Settings, pagkatapos ay ang Channel Bots, at piliin ang Generate Bot Token. Pagkatapos ay mag-sign in muli."
   },
   "reauthBtn": {
     "signInAgain": "Mag-sign in ulit"

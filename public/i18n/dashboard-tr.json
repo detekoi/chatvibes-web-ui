@@ -426,7 +426,7 @@
     "readFullUrls": "Tam URL'leri Oku"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "AltStream bağlantının süresi doldu veya iptal edildi. AltStream ayarlarından yeni bir bot belirteci oluştur, ardından tekrar giriş yap."
+    "yourAltstreamConnectionHasExpired": "AltStream bağlantınızın süresi doldu veya iptal edildi. AltStream'de Settings'i, ardından Channel Bots'u açın ve Generate Bot Token'ı seçin. Ardından tekrar giriş yapın."
   },
   "reauthBtn": {
     "signInAgain": "Tekrar giriş yap"

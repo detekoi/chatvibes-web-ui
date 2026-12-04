@@ -8,7 +8,7 @@
     "altstream_login_failed": "Tidak dapat masuk. Coba lagi.",
     "altstream_not_owner": "Pemilik channel harus membuat token bot ini.",
     "altstream_proxy_failed": "Tidak dapat menghubungkan bot ke chat AltStream Anda. Coba lagi dalam beberapa saat.",
-    "altstream_token_revoked": "Token bot ini telah dicabut. Buat yang baru di pengaturan AltStream Anda.",
+    "altstream_token_revoked": "Token bot ini telah dicabut. Di AltStream, buka Settings, lalu Channel Bots, dan pilih Generate Bot Token.",
     "altstream_unavailable": "AltStream tidak merespons. Coba lagi dalam beberapa saat.",
     "altstream_user_not_found": "Tidak ada akun AltStream bernama \"{username}\".",
     "banned_add_failed": "Tidak dapat menambahkan kata tersebut ke daftar terlarang.",

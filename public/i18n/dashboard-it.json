@@ -426,7 +426,7 @@
     "readFullUrls": "Leggi URL completi"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "La tua connessione ad AltStream è scaduta o è stata revocata. Crea un nuovo token bot nelle impostazioni di AltStream, poi accedi di nuovo."
+    "yourAltstreamConnectionHasExpired": "La tua connessione ad AltStream è scaduta o è stata revocata. In AltStream, apri Settings, poi Channel Bots e seleziona Generate Bot Token. Quindi accedi di nuovo."
   },
   "reauthBtn": {
     "signInAgain": "Accedi di nuovo"

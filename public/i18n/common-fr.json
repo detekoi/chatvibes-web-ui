@@ -8,7 +8,7 @@
     "altstream_login_failed": "Connexion impossible. Réessayez.",
     "altstream_not_owner": "Le propriétaire de la chaîne doit créer ce jeton de bot.",
     "altstream_proxy_failed": "Impossible de connecter le bot à votre chat AltStream. Réessayez dans un instant.",
-    "altstream_token_revoked": "Ce jeton de bot a été révoqué. Créez-en un nouveau dans vos paramètres AltStream.",
+    "altstream_token_revoked": "Ce jeton de bot a été révoqué. Dans AltStream, ouvrez Settings, puis Channel Bots, et sélectionnez Generate Bot Token.",
     "altstream_unavailable": "AltStream n'a pas répondu. Réessayez dans un instant.",
     "altstream_user_not_found": "Aucun compte AltStream nommé « {username} » n'existe.",
     "banned_add_failed": "Impossible d'ajouter ce mot à la liste des mots bannis.",

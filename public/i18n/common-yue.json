@@ -8,7 +8,7 @@
     "altstream_login_failed": "無法幫你登入。請再試一次。",
     "altstream_not_owner": "呢個機械人token必須由頻道擁有者建立。",
     "altstream_proxy_failed": "無法將機械人連接到你嘅 AltStream 聊天室。請稍後再試。",
-    "altstream_token_revoked": "呢個機械人token已被撤銷。請喺你嘅 AltStream 設定入面建立一個新嘅。",
+    "altstream_token_revoked": "呢個機械人token已被撤銷。喺 AltStream 打開「Settings」，然後去「Channel Bots」，再揀「Generate Bot Token」。",
     "altstream_unavailable": "AltStream 冇回應。請稍後再試。",
     "altstream_user_not_found": "唔存在名為「{username}」嘅 AltStream 帳號。",
     "banned_add_failed": "無法將嗰個詞語加入封鎖名單。",

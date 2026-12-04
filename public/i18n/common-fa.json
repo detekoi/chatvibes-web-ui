@@ -8,7 +8,7 @@
     "altstream_login_failed": "ورود شما انجام نشد. دوباره تلاش کنید.",
     "altstream_not_owner": "مالک کانال باید این توکن بات را بسازد.",
     "altstream_proxy_failed": "اتصال بات به چت AltStream شما برقرار نشد. لحظه‌ای دیگر دوباره تلاش کنید.",
-    "altstream_token_revoked": "این توکن بات لغو شده است. یک توکن جدید در تنظیمات AltStream خود بسازید.",
+    "altstream_token_revoked": "این توکن ربات باطل شده است. در AltStream، Settings و سپس Channel Bots را باز کنید و Generate Bot Token را انتخاب کنید.",
     "altstream_unavailable": "AltStream پاسخ نداد. لحظه‌ای دیگر دوباره تلاش کنید.",
     "altstream_user_not_found": "هیچ حساب AltStream با نام «{username}» وجود ندارد.",
     "banned_add_failed": "افزودن این واژه به فهرست ممنوعه ممکن نیست.",

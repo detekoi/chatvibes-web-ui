@@ -8,7 +8,7 @@
     "altstream_login_failed": "Неуспешно вписване. Опитайте отново.",
     "altstream_not_owner": "Собственикът на канала трябва да създаде този бот токен.",
     "altstream_proxy_failed": "Ботът не може да се свърже с чата Ви в AltStream. Опитайте отново след малко.",
-    "altstream_token_revoked": "Този бот токен е отнет. Създайте нов в настройките си в AltStream.",
+    "altstream_token_revoked": "Този токен за бот е отнет. В AltStream отворете Settings, след това Channel Bots и изберете Generate Bot Token.",
     "altstream_unavailable": "AltStream не отговори. Опитайте отново след малко.",
     "altstream_user_not_found": "Не съществува акаунт в AltStream с име „{username}“.",
     "banned_add_failed": "Думата не може да се добави към списъка със забранени.",

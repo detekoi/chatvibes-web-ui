@@ -426,7 +426,7 @@
     "readFullUrls": "อ่าน URL แบบเต็ม"
   },
   "reauthBanner": {
-    "yourAltstreamConnectionHasExpired": "การเชื่อมต่อ AltStream ของคุณหมดอายุหรือถูกเพิกถอนแล้ว สร้างโทเค็นบอทใหม่ในการตั้งค่า AltStream ของคุณ แล้วเข้าสู่ระบบอีกครั้ง"
+    "yourAltstreamConnectionHasExpired": "การเชื่อมต่อ AltStream ของคุณหมดอายุหรือถูกเพิกถอนแล้ว ใน AltStream ให้เปิด Settings ไปที่ Channel Bots แล้วเลือก Generate Bot Token จากนั้นเข้าสู่ระบบอีกครั้ง"
   },
   "reauthBtn": {
     "signInAgain": "เข้าสู่ระบบอีกครั้ง"
