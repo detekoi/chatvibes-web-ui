@@ -12,9 +12,10 @@ import * as ttsConfig from "./tts-config.json";
 
 const LIMITS = ttsConfig.PRONUNCIATION_LIMITS;
 
-// Letters or digits to start, then letters, digits, apostrophes, hyphens and
-// single spaces. "." is excluded because Firestore splits field paths on it.
-const MATCH_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}'\- ]*$/u;
+// Letters or digits to start, then letters, digits, underscores, apostrophes,
+// hyphens and single spaces. "." is excluded because Firestore splits field
+// paths on it. The underscore is there for viewer names such as "freddy_ric0".
+const MATCH_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}_'\- ]*$/u;
 
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F]/g;

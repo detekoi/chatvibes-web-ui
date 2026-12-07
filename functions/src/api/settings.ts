@@ -562,7 +562,7 @@ router.post("/tts/pronunciations/channel/:channelName", authenticateApiRequest, 
 
     const normalizedMatch = normalizeMatchKey(match);
     if (!normalizedMatch) {
-        apiError(res, 400, "match_key_invalid", `Word must be 1-${PRONUNCIATION_LIMITS.MAX_MATCH_LENGTH} characters using letters, digits, apostrophes or hyphens, and cannot contain a dot`, { max: PRONUNCIATION_LIMITS.MAX_MATCH_LENGTH });
+        apiError(res, 400, "match_key_invalid", `Word must be 1-${PRONUNCIATION_LIMITS.MAX_MATCH_LENGTH} characters using letters, digits, underscores, apostrophes or hyphens, and cannot contain a dot`, { max: PRONUNCIATION_LIMITS.MAX_MATCH_LENGTH });
         return;
     }
 

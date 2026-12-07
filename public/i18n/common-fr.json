@@ -33,7 +33,7 @@
     "import_start_failed": "Impossible de démarrer l'importation. Réessayez.",
     "invalid_opt_out": "La demande d'exclusion n'est pas valide.",
     "key_required": "Un nom de paramètre est requis.",
-    "match_key_invalid": "Le mot doit comporter de 1 à {max} caractères (lettres, chiffres, apostrophes ou traits d'union) et ne peut pas contenir de point.",
+    "match_key_invalid": "Le mot doit comporter de 1 à {max} caractères (lettres, chiffres, tirets bas, apostrophes ou traits d'union) et ne peut pas contenir de point.",
     "network_error": "La page ne peut pas se connecter au serveur. Vérifiez que vous êtes connecté à Internet.",
     "obs_token_fetch_failed": "Impossible de charger le jeton OBS.",
     "obs_token_generate_failed": "Impossible de générer un nouveau jeton OBS.",

@@ -33,7 +33,7 @@
     "import_start_failed": "Det går inte att starta importen. Försök igen.",
     "invalid_opt_out": "Begäran om bortval är inte giltig.",
     "key_required": "Ett inställningsnamn krävs.",
-    "match_key_invalid": "Ordet måste bestå av 1 till {max} tecken (bokstäver, siffror, apostrofer eller bindestreck) och får inte innehålla någon punkt.",
+    "match_key_invalid": "Ordet måste bestå av 1 till {max} tecken (bokstäver, siffror, understreck, apostrofer eller bindestreck) och får inte innehålla någon punkt.",
     "network_error": "Sidan kan inte ansluta till servern. Kontrollera att du är ansluten till internet.",
     "obs_token_fetch_failed": "Kan inte läsa in OBS-token.",
     "obs_token_generate_failed": "Kan inte skapa en ny OBS-token.",

@@ -33,7 +33,7 @@
     "import_start_failed": "Cannot start the import. Try again.",
     "invalid_opt_out": "The opt-out request is not valid.",
     "key_required": "A setting name is required.",
-    "match_key_invalid": "The word must be 1 to {max} characters of letters, digits, apostrophes or hyphens, and cannot contain a dot.",
+    "match_key_invalid": "The word must be 1 to {max} characters of letters, digits, underscores, apostrophes or hyphens, and cannot contain a dot.",
     "network_error": "The page cannot connect to the server. Make sure that you are connected to the internet.",
     "obs_token_fetch_failed": "Cannot load the OBS token.",
     "obs_token_generate_failed": "Cannot generate a new OBS token.",

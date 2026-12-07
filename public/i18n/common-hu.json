@@ -33,7 +33,7 @@
     "import_start_failed": "Nem sikerült elindítani az importálást. Próbáld újra.",
     "invalid_opt_out": "A leiratkozási kérés érvénytelen.",
     "key_required": "A beállítás nevének megadása kötelező.",
-    "match_key_invalid": "A szó 1–{max} karakter hosszú lehet, csak betűket, számjegyeket, aposztrófot vagy kötőjelet tartalmazhat, pontot viszont nem.",
+    "match_key_invalid": "A szó hossza 1–{max} karakter lehet, betűkből, számjegyekből, aláhúzásjelből, aposztrófból vagy kötőjelből állhat, és nem tartalmazhat pontot.",
     "network_error": "Az oldal nem tud kapcsolódni a szerverhez. Ellenőrizd az internetkapcsolatodat.",
     "obs_token_fetch_failed": "Nem sikerült betölteni az OBS-tokent.",
     "obs_token_generate_failed": "Nem sikerült új OBS-tokent generálni.",

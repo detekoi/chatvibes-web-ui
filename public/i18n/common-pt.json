@@ -33,7 +33,7 @@
     "import_start_failed": "Não foi possível iniciar a importação. Tente novamente.",
     "invalid_opt_out": "A solicitação de desativação não é válida.",
     "key_required": "O nome da configuração é obrigatório.",
-    "match_key_invalid": "A palavra deve ter de 1 a {max} caracteres contendo letras, números, apóstrofos ou hífens, e não pode conter ponto.",
+    "match_key_invalid": "A palavra deve ter de 1 a {max} caracteres (letras, dígitos, sublinhados, apóstrofos ou hifens) e não pode conter ponto.",
     "network_error": "A página não consegue se conectar ao servidor. Verifique se você está conectado à internet.",
     "obs_token_fetch_failed": "Não foi possível carregar o token do OBS.",
     "obs_token_generate_failed": "Não foi possível gerar um novo token do OBS.",

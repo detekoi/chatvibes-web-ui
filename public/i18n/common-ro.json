@@ -33,7 +33,7 @@
     "import_start_failed": "Importul nu poate fi pornit. Încearcă din nou.",
     "invalid_opt_out": "Cererea de excludere nu este validă.",
     "key_required": "Este necesar un nume de setare.",
-    "match_key_invalid": "Cuvântul trebuie să aibă între 1 și {max} caractere (litere, cifre, apostrofuri sau cratime) și nu poate conține punct.",
+    "match_key_invalid": "Cuvântul trebuie să aibă între 1 și {max} caractere (litere, cifre, liniuțe de subliniere, apostrofuri sau cratime) și nu poate conține un punct.",
     "network_error": "Pagina nu se poate conecta la server. Asigură-te că ești conectat la internet.",
     "obs_token_fetch_failed": "Nu se poate încărca tokenul OBS.",
     "obs_token_generate_failed": "Nu se poate genera un nou token OBS.",

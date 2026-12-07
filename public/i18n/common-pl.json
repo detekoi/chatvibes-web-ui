@@ -33,7 +33,7 @@
     "import_start_failed": "Nie można rozpocząć importu. Spróbuj ponownie.",
     "invalid_opt_out": "Żądanie rezygnacji jest nieprawidłowe.",
     "key_required": "Nazwa ustawienia jest wymagana.",
-    "match_key_invalid": "Słowo musi mieć od 1 do {max} znaków (litery, cyfry, apostrofy lub myślniki) i nie może zawierać kropki.",
+    "match_key_invalid": "Słowo musi mieć od 1 do {max} znaków (liter, cyfr, podkreśleń, apostrofów lub łączników) i nie może zawierać kropki.",
     "network_error": "Strona nie może połączyć się z serwerem. Upewnij się, że masz połączenie z internetem.",
     "obs_token_fetch_failed": "Nie można wczytać tokenu OBS.",
     "obs_token_generate_failed": "Nie można wygenerować nowego tokenu OBS.",

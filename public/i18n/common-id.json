@@ -33,7 +33,7 @@
     "import_start_failed": "Tidak dapat memulai impor. Coba lagi.",
     "invalid_opt_out": "Permintaan opt-out tidak valid.",
     "key_required": "Nama pengaturan wajib diisi.",
-    "match_key_invalid": "Kata harus terdiri dari 1 hingga {max} karakter berupa huruf, angka, tanda petik tunggal, atau tanda hubung, dan tidak boleh berisi titik.",
+    "match_key_invalid": "Kata harus terdiri dari 1 hingga {max} karakter berupa huruf, angka, garis bawah, apostrof, atau tanda hubung, dan tidak boleh mengandung titik.",
     "network_error": "Halaman tidak dapat terhubung ke server. Pastikan kamu terhubung ke internet.",
     "obs_token_fetch_failed": "Tidak dapat memuat token OBS.",
     "obs_token_generate_failed": "Tidak dapat membuat token OBS baru.",

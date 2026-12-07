@@ -33,7 +33,7 @@
     "import_start_failed": "Uvoza ni mogoče začeti. Poskusite znova.",
     "invalid_opt_out": "Zahteva za izključitev ni veljavna.",
     "key_required": "Ime nastavitve je obvezno.",
-    "match_key_invalid": "Beseda mora vsebovati od 1 do {max} znakov (črke, števke, opuščaje ali vezaje) in ne sme vsebovati pike.",
+    "match_key_invalid": "Beseda mora vsebovati od 1 do {max} znakov (črk, števk, podčrtajev, opuščajev ali vezajev) in ne sme vsebovati pike.",
     "network_error": "Stran se ne more povezati s strežnikom. Preverite, ali ste povezani z internetom.",
     "obs_token_fetch_failed": "Žetona OBS ni mogoče naložiti.",
     "obs_token_generate_failed": "Novega žetona OBS ni mogoče ustvariti.",

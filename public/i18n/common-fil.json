@@ -33,7 +33,7 @@
     "import_start_failed": "Hindi masimulan ang pag-import. Subukan ulit.",
     "invalid_opt_out": "Hindi valid ang opt-out request.",
     "key_required": "Kailangan ng pangalan ng setting.",
-    "match_key_invalid": "Dapat ay 1 hanggang {max} character ng mga titik, numero, kudlit, o gitling ang salita, at hindi puwedeng maglaman ng tuldok.",
+    "match_key_invalid": "Ang salita ay dapat may 1 hanggang {max} karakter na binubuo ng mga letra, numero, underscore, apostrophe, o gitling, at hindi maaaring maglaman ng tuldok.",
     "network_error": "Hindi makakonekta ang page sa server. Siguraduhing nakakonekta ka sa internet.",
     "obs_token_fetch_failed": "Hindi mai-load ang OBS token.",
     "obs_token_generate_failed": "Hindi makagawa ng bagong OBS token.",

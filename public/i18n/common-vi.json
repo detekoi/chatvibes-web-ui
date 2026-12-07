@@ -33,7 +33,7 @@
     "import_start_failed": "Không thể bắt đầu nhập. Hãy thử lại.",
     "invalid_opt_out": "Yêu cầu không dùng TTS không hợp lệ.",
     "key_required": "Cần có tên cài đặt.",
-    "match_key_invalid": "Từ phải dài từ 1 đến {max} ký tự gồm chữ cái, chữ số, dấu nháy đơn hoặc dấu gạch nối và không được chứa dấu chấm.",
+    "match_key_invalid": "Từ phải dài từ 1 đến {max} ký tự, gồm chữ cái, chữ số, dấu gạch dưới, dấu nháy đơn hoặc dấu gạch nối và không được chứa dấu chấm.",
     "network_error": "Trang không thể kết nối tới máy chủ. Hãy đảm bảo bạn đã kết nối internet.",
     "obs_token_fetch_failed": "Không thể tải token OBS.",
     "obs_token_generate_failed": "Không thể tạo token OBS mới.",

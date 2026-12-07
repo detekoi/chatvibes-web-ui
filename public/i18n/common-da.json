@@ -33,7 +33,7 @@
     "import_start_failed": "Kan ikke starte importen. Prøv igen.",
     "invalid_opt_out": "Anmodningen om fravalg er ikke gyldig.",
     "key_required": "Et indstillingsnavn er påkrævet.",
-    "match_key_invalid": "Ordet skal være på 1 til {max} tegn af bogstaver, tal, apostroffer eller bindestreger, og må ikke indeholde punktum.",
+    "match_key_invalid": "Ordet skal være 1 til {max} tegn bestående af bogstaver, cifre, understregninger, apostroffer eller bindestreger og må ikke indeholde et punktum.",
     "network_error": "Siden kan ikke oprette forbindelse til serveren. Tjek, at du har forbindelse til internettet.",
     "obs_token_fetch_failed": "Kan ikke indlæse OBS-tokenet.",
     "obs_token_generate_failed": "Kan ikke generere et nyt OBS-token.",

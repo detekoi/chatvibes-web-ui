@@ -33,7 +33,7 @@
     "import_start_failed": "No se puede iniciar la importación. Inténtalo de nuevo.",
     "invalid_opt_out": "La solicitud de exclusión no es válida.",
     "key_required": "Se requiere un nombre de ajuste.",
-    "match_key_invalid": "La palabra debe tener entre 1 y {max} caracteres (letras, dígitos, apóstrofos o guiones) y no puede contener puntos.",
+    "match_key_invalid": "La palabra debe tener de 1 a {max} caracteres (letras, dígitos, guiones bajos, apóstrofos o guiones) y no puede contener un punto.",
     "network_error": "La página no puede conectarse al servidor. Asegúrate de estar conectado a internet.",
     "obs_token_fetch_failed": "No se puede cargar el token de OBS.",
     "obs_token_generate_failed": "No se puede generar un nuevo token de OBS.",

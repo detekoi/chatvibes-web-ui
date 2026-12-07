@@ -33,7 +33,7 @@
     "import_start_failed": "İçe aktarma başlatılamıyor. Tekrar dene.",
     "invalid_opt_out": "Kapsam dışına çıkma isteği geçerli değil.",
     "key_required": "Ayar adı gerekli.",
-    "match_key_invalid": "Kelime harf, rakam, kesme işareti veya tireden oluşan 1 ila {max} karakter olmalı ve nokta içeremez.",
+    "match_key_invalid": "Kelime 1 ile {max} karakter uzunluğunda olmalı; harf, rakam, alt çizgi, kesme işareti veya tirelerden oluşmalı ve nokta içermemelidir.",
     "network_error": "Sayfa sunucuya bağlanamıyor. İnternete bağlı olduğunuzdan emin olun.",
     "obs_token_fetch_failed": "OBS token'ı yüklenemiyor.",
     "obs_token_generate_failed": "Yeni bir OBS token'ı oluşturulamıyor.",

@@ -33,7 +33,7 @@
     "import_start_failed": "Tidak dapat memulakan pengimportan. Cuba lagi.",
     "invalid_opt_out": "Permintaan tarik diri tidak sah.",
     "key_required": "Nama tetapan diperlukan.",
-    "match_key_invalid": "Perkataan mestilah 1 hingga {max} aksara huruf, digit, tanda koma atas atau tanda sempang, dan tidak boleh mengandungi titik.",
+    "match_key_invalid": "Perkataan mestilah 1 hingga {max} aksara yang terdiri daripada huruf, digit, garis bawah, apostrof atau tanda sempang, dan tidak boleh mengandungi titik.",
     "network_error": "Halaman tidak dapat menyambung ke pelayan. Pastikan anda disambungkan ke internet.",
     "obs_token_fetch_failed": "Tidak dapat memuatkan token OBS.",
     "obs_token_generate_failed": "Tidak dapat menjana token OBS baharu.",

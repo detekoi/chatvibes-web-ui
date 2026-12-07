@@ -33,7 +33,7 @@
     "import_start_failed": "Kan ikke starte importen. Prøv igjen.",
     "invalid_opt_out": "Reservasjonsforespørselen er ikke gyldig.",
     "key_required": "Et innstillingsnavn er påkrevd.",
-    "match_key_invalid": "Ordet må bestå av 1 til {max} tegn (bokstaver, sifre, apostrofer eller bindestreker) og kan ikke inneholde punktum.",
+    "match_key_invalid": "Ordet må være 1 til {max} tegn med bokstaver, tall, understreker, apostrofer eller bindestreker, og kan ikke inneholde punktum.",
     "network_error": "Siden kan ikke koble til serveren. Sjekk at du er koblet til internett.",
     "obs_token_fetch_failed": "Kan ikke laste inn OBS-tokenet.",
     "obs_token_generate_failed": "Kan ikke generere et nytt OBS-token.",

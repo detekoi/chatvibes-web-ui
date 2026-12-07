@@ -33,7 +33,7 @@
     "import_start_failed": "Kan de import niet starten. Probeer het opnieuw.",
     "invalid_opt_out": "Het afmeldverzoek is niet geldig.",
     "key_required": "Een instellingsnaam is vereist.",
-    "match_key_invalid": "Het woord moet 1 tot {max} tekens lang zijn (letters, cijfers, apostrofs of koppeltekens) en mag geen punt bevatten.",
+    "match_key_invalid": "Het woord moet bestaan uit 1 tot {max} tekens (letters, cijfers, underscores, apostrofs of koppeltekens) en mag geen punt bevatten.",
     "network_error": "De pagina kan geen verbinding maken met de server. Controleer of je verbonden bent met internet.",
     "obs_token_fetch_failed": "Kan het OBS-token niet laden.",
     "obs_token_generate_failed": "Kan geen nieuw OBS-token genereren.",

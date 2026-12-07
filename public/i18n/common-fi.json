@@ -33,7 +33,7 @@
     "import_start_failed": "Tuontia ei voi aloittaa. Yritä uudelleen.",
     "invalid_opt_out": "Kieltäytymispyyntö ei ole kelvollinen.",
     "key_required": "Asetuksen nimi vaaditaan.",
-    "match_key_invalid": "Sanan on oltava 1–{max} merkkiä pitkä, ja se saa sisältää vain kirjaimia, numeroita, heittomerkkejä tai yhdysmerkkejä (ei pistettä).",
+    "match_key_invalid": "Sanan on oltava 1–{max} merkkiä pitkä, ja se saa sisältää vain kirjaimia, numeroita, alaviivoja, heittomerkkejä tai yhdysviivoja, eikä siinä saa olla pistettä.",
     "network_error": "Sivu ei saa yhteyttä palvelimeen. Varmista, että olet yhteydessä internetiin.",
     "obs_token_fetch_failed": "OBS-tunnistetta ei voi ladata.",
     "obs_token_generate_failed": "Uutta OBS-tunnistetta ei voi luoda.",

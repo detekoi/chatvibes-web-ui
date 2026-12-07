@@ -33,7 +33,7 @@
     "import_start_failed": "Import kann nicht gestartet werden. Versuche es erneut.",
     "invalid_opt_out": "Die Opt-out-Anfrage ist ungültig.",
     "key_required": "Ein Einstellungsname ist erforderlich.",
-    "match_key_invalid": "Das Wort muss 1 bis {max} Zeichen lang sein (Buchstaben, Ziffern, Apostrophe oder Bindestriche) und darf keinen Punkt enthalten.",
+    "match_key_invalid": "Das Wort muss aus 1 bis {max} Zeichen (Buchstaben, Ziffern, Unterstrichen, Apostrophen oder Bindestrichen) bestehen und darf keinen Punkt enthalten.",
     "network_error": "Die Seite kann keine Verbindung zum Server herstellen. Stelle sicher, dass du mit dem Internet verbunden bist.",
     "obs_token_fetch_failed": "OBS-Token kann nicht geladen werden.",
     "obs_token_generate_failed": "Neues OBS-Token kann nicht generiert werden.",

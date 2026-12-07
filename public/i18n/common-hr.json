@@ -33,7 +33,7 @@
     "import_start_failed": "Pokretanje uvoza nije uspjelo. Pokušajte ponovno.",
     "invalid_opt_out": "Zahtjev za isključivanje nije valjan.",
     "key_required": "Naziv postavke je obavezan.",
-    "match_key_invalid": "Riječ mora imati od 1 do {max} znakova (slova, znamenke, apostrofi ili spojnice) i ne smije sadržavati točku.",
+    "match_key_invalid": "Riječ mora imati od 1 do {max} znakova (slova, znamenke, podvlake, apostrofi ili crtice) i ne smije sadržavati točku.",
     "network_error": "Stranica se ne može povezati s poslužiteljem. Provjeri vezu s internetom.",
     "obs_token_fetch_failed": "Nije moguće učitati OBS token.",
     "obs_token_generate_failed": "Nije moguće generirati novi OBS token.",

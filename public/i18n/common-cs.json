@@ -33,7 +33,7 @@
     "import_start_failed": "Import nelze spustit. Zkuste to znovu.",
     "invalid_opt_out": "Žádost o odhlášení není platná.",
     "key_required": "Název nastavení je povinný.",
-    "match_key_invalid": "Slovo musí mít 1 až {max} znaků (písmena, číslice, apostrofy nebo spojovníky) a nesmí obsahovat tečku.",
+    "match_key_invalid": "Slovo musí mít 1 až {max} znaků (písmena, číslice, podtržítka, apostrofy nebo pomlčky) a nesmí obsahovat tečku.",
     "network_error": "Stránce se nedaří připojit k serveru. Zkontrolujte připojení k internetu.",
     "obs_token_fetch_failed": "Nelze načíst token OBS.",
     "obs_token_generate_failed": "Nelze vygenerovat nový token OBS.",

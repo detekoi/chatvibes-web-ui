@@ -33,7 +33,7 @@
     "import_start_failed": "Impossibile avviare l'importazione. Riprova.",
     "invalid_opt_out": "La richiesta di esclusione non è valida.",
     "key_required": "Il nome dell'impostazione è obbligatorio.",
-    "match_key_invalid": "La parola deve contenere da 1 a {max} caratteri (lettere, cifre, apostrofi o trattini) e non può contenere punti.",
+    "match_key_invalid": "La parola deve contenere da 1 a {max} caratteri tra lettere, cifre, trattini bassi, apostrofi o trattini e non può contenere un punto.",
     "network_error": "Impossibile connettersi al server. Assicurati di essere connesso a Internet.",
     "obs_token_fetch_failed": "Impossibile caricare il token OBS.",
     "obs_token_generate_failed": "Impossibile generare un nuovo token OBS.",

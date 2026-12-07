@@ -33,7 +33,7 @@
     "import_start_failed": "インポートを開始できません。もう一度お試しください。",
     "invalid_opt_out": "オプトアウトのリクエストが無効です。",
     "key_required": "設定名が必要です。",
-    "match_key_invalid": "単語は英数字、アポストロフィ、ハイフンを使用した1〜{max}文字である必要があり、ドットを含めることはできません。",
+    "match_key_invalid": "単語は1〜{max}文字で、文字・数字・アンダースコア・アポストロフィ・ハイフンのみ使用でき、ドットは含められません。",
     "network_error": "サーバーに接続できません。インターネットに接続されているか確認してください。",
     "obs_token_fetch_failed": "OBSトークンを読み込めません。",
     "obs_token_generate_failed": "新しいOBSトークンを生成できません。",
