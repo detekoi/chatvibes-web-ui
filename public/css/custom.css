@@ -215,7 +215,8 @@ button:not(.form-check-input) {
 
 .alert .btn-primary:hover {
     background-color: var(--accent-primary);
-    color: white;
+    /* The paired text token, not white: white on the dark-theme accent is 3.2:1. */
+    color: var(--wc-on-accent);
 }
 
 .btn-outline-primary {
@@ -243,14 +244,17 @@ button:not(.form-check-input) {
 .btn-outline-danger:hover,
 .btn-outline-danger:focus {
     background-color: var(--danger-primary);
-    color: white;
+    /* The paired text token, not white: white on the dark-theme danger is 3.3:1. */
+    color: var(--wc-on-status);
     border-color: var(--danger-primary);
 }
 
+/* The fill stays --danger-primary. --danger-secondary is a border tint, and
+   no text token clears AA on it in both themes. */
 .btn-outline-danger:active {
-    background-color: var(--danger-secondary);
-    color: white;
-    border-color: var(--danger-secondary);
+    background-color: var(--danger-primary);
+    color: var(--wc-on-status);
+    border-color: var(--danger-primary);
 }
 
 .btn-outline-secondary {
