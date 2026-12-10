@@ -145,7 +145,7 @@
     "noLimit": "No limit"
   },
   "maxMessageLengthHelp": {
-    "theLongestMessageThatTts": "The longest message that TTS reads, from 20 to 500 characters. Empty means no limit. TTS refunds a Channel Points TTS message over the limit. TTS reads every other message, cheers included, up to the limit. Put the limit in the prompt of your reward, so that viewers know it."
+    "theLongestMessageThatTts": "Set the longest message that TTS reads, from 20 to 500 characters. If the box is empty, TTS has no limit. TTS refunds a Channel Points TTS message over the limit. TTS reads every other message up to the limit, and that includes cheer messages. Put the limit in the prompt of your reward, so that viewers know it."
   },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
