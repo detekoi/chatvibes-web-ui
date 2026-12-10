@@ -94,12 +94,15 @@ async function refreshTwitchToken(currentRefreshToken: string, secrets: Secrets)
       expiresAt,
     };
   } catch (error) {
-    const err = error as { message: string; response?: { data: unknown } };
+    const err = error as { message: string; response?: { status?: number; data: unknown } };
     logger.error({
       error: err.message,
+      httpStatus: err.response?.status,
       responseData: redactSensitive(err.response?.data),
     }, "Failed to refresh Twitch token");
-    throw new Error("Failed to refresh Twitch token");
+    // The caller needs the status: only 400 and 401 mean that Twitch refused
+    // the refresh token. A timeout or a 5xx does not.
+    throw Object.assign(new Error("Failed to refresh Twitch token"), { httpStatus: err.response?.status });
   }
 }
 
@@ -162,10 +165,13 @@ async function getValidTwitchTokenForUser(userId: string, secrets: Secrets): Pro
   // Token is expired or missing, refresh it
   log.info("Token expired or missing, refreshing...");
 
+  // The bot refreshes this token too (broadcasterToken.js in the bot), and
+  // writes the same fields. Change both together.
+  let refreshToken: string | undefined;
   try {
     // Get refresh token from Firestore
     const oauthDoc = await db.collection("users").doc(twitchUserId).collection("private").doc("oauth").get();
-    const refreshToken = oauthDoc.data()?.twitchRefreshToken;
+    refreshToken = oauthDoc.data()?.twitchRefreshToken;
 
     if (!refreshToken) {
       throw new Error("Refresh token not found in Firestore");
@@ -191,8 +197,23 @@ async function getValidTwitchTokenForUser(userId: string, secrets: Secrets): Pro
     log.info("Successfully refreshed token");
     return newAccessToken;
   } catch (error) {
-    const err = error as Error;
-    log.error({ error: err.message }, "Failed to refresh token");
+    const err = error as Error & { httpStatus?: number };
+    log.error({ error: err.message, httpStatus: err.httpStatus }, "Failed to refresh token");
+
+    if (refreshToken) {
+      // The bot, or another request, can refresh at the same moment. Twitch can
+      // then refuse this refresh token because a newer one replaced it. If the
+      // stored refresh token changed, use the access token stored with it.
+      const current = (await db.collection("users").doc(twitchUserId).collection("private").doc("oauth").get()).data();
+      if (current?.twitchRefreshToken && current.twitchRefreshToken !== refreshToken && current.twitchAccessToken) {
+        log.info("Token was refreshed by another process, using it");
+        return current.twitchAccessToken;
+      }
+      // A timeout or a Twitch outage does not mean that the user must sign in again.
+      if (err.httpStatus !== 400 && err.httpStatus !== 401) {
+        throw new Error("Token refresh failed, try again");
+      }
+    }
 
     // Mark user as needing re-auth
     await userDocRef.update({

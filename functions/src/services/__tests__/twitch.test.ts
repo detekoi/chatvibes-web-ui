@@ -180,6 +180,58 @@ describe('Twitch service', () => {
     });
   });
 
+  describe('getValidTwitchTokenForUser when the refresh fails', () => {
+    const secrets = { TWITCH_CLIENT_ID: 'test-client-id', TWITCH_CLIENT_SECRET: 'test-client-secret' };
+    const expiredChannel = {
+      exists: true,
+      data: () => ({ twitchAccessTokenExpiresAt: { toDate: () => new Date(Date.now() - 60 * 60 * 1000) } }),
+    };
+    const oauth = (data: Record<string, unknown>) => ({ exists: true, data: () => data });
+
+    beforeEach(() => {
+      mockDb.collection.mockReturnValue(mockDb);
+      mockDb.doc.mockReturnValue(mockDb);
+      mockDb.get.mockReset();
+      mockDb.update.mockResolvedValue(undefined);
+    });
+
+    it('uses the token of the bot when the bot refreshed at the same moment', async () => {
+      mockDb.get
+        .mockResolvedValueOnce(expiredChannel)
+        .mockResolvedValueOnce(oauth({ twitchAccessToken: 'old-access', twitchRefreshToken: 'old-refresh' }))
+        .mockResolvedValueOnce(oauth({ twitchAccessToken: 'bot-access', twitchRefreshToken: 'bot-refresh' }));
+      mockedAxios.post.mockRejectedValueOnce({ message: 'Bad Request', response: { status: 400, data: { message: 'Invalid refresh token' } } });
+
+      await expect(twitch.getValidTwitchTokenForUser('111', secrets)).resolves.toBe('bot-access');
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it('asks for a new sign-in when Twitch refuses a refresh token that nothing replaced', async () => {
+      const stored = oauth({ twitchAccessToken: 'old-access', twitchRefreshToken: 'old-refresh' });
+      mockDb.get.mockResolvedValueOnce(expiredChannel).mockResolvedValueOnce(stored).mockResolvedValueOnce(stored);
+      mockedAxios.post.mockRejectedValueOnce({ message: 'Bad Request', response: { status: 400, data: { message: 'Invalid refresh token' } } });
+
+      await expect(twitch.getValidTwitchTokenForUser('111', secrets)).rejects.toThrow('user needs to re-authenticate');
+      expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ needsTwitchReAuth: true }));
+    });
+
+    it('does not ask for a new sign-in after a timeout or a Twitch outage', async () => {
+      const stored = oauth({ twitchAccessToken: 'old-access', twitchRefreshToken: 'old-refresh' });
+      mockDb.get.mockResolvedValueOnce(expiredChannel).mockResolvedValueOnce(stored).mockResolvedValueOnce(stored);
+      mockedAxios.post.mockRejectedValueOnce({ message: 'Service Unavailable', response: { status: 503, data: {} } });
+
+      await expect(twitch.getValidTwitchTokenForUser('111', secrets)).rejects.toThrow('try again');
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it('asks for a new sign-in when no refresh token is stored', async () => {
+      mockDb.get.mockResolvedValueOnce(expiredChannel).mockResolvedValueOnce(oauth({ twitchAccessToken: 'old-access' }));
+
+      await expect(twitch.getValidTwitchTokenForUser('111', secrets)).rejects.toThrow('user needs to re-authenticate');
+      expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ needsTwitchReAuth: true }));
+    });
+  });
+
   describe('validateTwitchToken', () => {
     it('should successfully validate a token', async () => {
       const mockValidationData = {
