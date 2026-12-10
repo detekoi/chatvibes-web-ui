@@ -52,11 +52,7 @@ class ThemeManager {
     }
 
     applyTheme(theme: Theme): void {
-        if (theme === DARK_THEME) {
-            document.documentElement.setAttribute('data-theme', DARK_THEME);
-        } else {
-            document.documentElement.removeAttribute('data-theme');
-        }
+        document.documentElement.setAttribute('data-theme', theme);
     }
 
     setTheme(theme: Theme): void {
