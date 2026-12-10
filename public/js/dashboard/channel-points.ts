@@ -401,13 +401,11 @@ export function initChannelPointsModule(
         body: JSON.stringify({ text })
       });
       const data = await res.json().catch(() => ({})) as TestResponse;
-      if (!res.ok) {
-        showToast(apiErrorMessage(data, 'msg.cp.testFailed'), 'error');
-        return;
-      }
       showToast(t('msg.cp.testCompleted', { status: data.status || 'ok' }), 'success');
     } catch (e) {
-      showToast(t('msg.cp.testFailed'), 'error');
+      // fetchWithAuth throws for every answer that is not 2xx. The body says
+      // why the message was refused: a link, a banned word, or its length.
+      showToast(e instanceof ApiError ? apiErrorMessage(e.body, 'msg.cp.testFailed') : t('msg.cp.testFailed'), 'error');
     }
   }
 
