@@ -195,29 +195,6 @@ button:not(.form-check-input) {
     color: var(--bg-primary);
 }
 
-/* Voice preview send button - solid filled purple */
-#voice-test-btn,
-#voice-test-btn-mobile {
-    color: #fff;
-    font-family: var(--font-primary);
-    font-weight: 700;
-}
-
-#voice-test-btn:hover,
-#voice-test-btn:focus,
-#voice-test-btn-mobile:hover,
-#voice-test-btn-mobile:focus {
-    background-color: var(--accent-primary-hover);
-    border-color: var(--accent-primary-hover);
-    color: #fff;
-}
-
-#voice-test-btn:active,
-#voice-test-btn-mobile:active {
-    background-color: var(--accent-primary-hover);
-    color: #fff;
-}
-
 /* Sidebar voice name / tag / meta */
 .sidebar-voice-name {
     font-size: 1.1rem;
