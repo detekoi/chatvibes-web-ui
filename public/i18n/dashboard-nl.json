@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Stem opzoeken"
   },
+  "maxMessageLength": {
+    "noLimit": "Geen limiet"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Stel het langste bericht in dat TTS voorleest, van 20 tot 500 tekens. Als het veld leeg is, heeft TTS geen limiet. TTS betaalt een Channel Points-TTS-bericht boven de limiet terug. TTS leest elk ander bericht tot aan de limiet voor, inclusief cheer-berichten. Zet de limiet in de beschrijving van je beloning, zodat kijkers het weten."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - Configureer text-to-speech-instellingen, machtigingen, botreacties en Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote-modus",
       "eventAnnouncements": "Evenementaankondigingen",
       "expandAcronyms": "Chat-acroniemen uitbreiden",
+      "maxMessageLength": "Tekenlimiet",
       "minimumBits": "Minimum aantal Bits",
       "profanityFilter": "Scheldwoordenfilter",
       "readBotMessages": "Botberichten voorlezen",
@@ -494,6 +501,7 @@
     "blockLinks": "Links blokkeren",
     "botRespondsInChat": "Bot reageert in chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Tekenlimiet</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheers onder dit aantal worden niet voorgelezen. 1 betekent elke cheer met een bericht.",
     "chooseWhichMessagesTriggerTts": "Kies welke chatberichten TTS voorleest. Als cheers en de TTS-beloning voor Channel Points aan staan, leest TTS ze in elke modus voor.",

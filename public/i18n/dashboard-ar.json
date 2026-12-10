@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "بحث عن صوت"
   },
+  "maxMessageLength": {
+    "noLimit": "بلا حد"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "يمكن تحديد أطول رسالة يقرؤها TTS، من 20 إلى 500 حرف. إذا كان المربع فارغًا، يعمل TTS بلا حد. يعيد TTS قيمة رسالة TTS من Channel Points التي تتجاوز الحد. يقرأ TTS كل رسالة أخرى حتى الحد المسموح به، ويشمل ذلك رسائل التشجيع. يُرجى وضع الحد في وصف مكافأتك ليعرفه المشاهدون."
+  },
   "meta": {
     "wildcatttsDashboard": "لوحة تحكم WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "لوحة تحكم صانع المحتوى لـ WildcatTTS - اضبط إعدادات تحويل النص إلى كلام، والأذونات، وردود البوت، وChannel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "وضع الرموز التعبيرية",
       "eventAnnouncements": "إعلانات الأحداث",
       "expandAcronyms": "توسيع اختصارات الدردشة",
+      "maxMessageLength": "حد الأحرف",
       "minimumBits": "الحد الأدنى لـ bits",
       "profanityFilter": "فلتر الألفاظ النابية",
       "readBotMessages": "قراءة رسائل البوتات",
@@ -494,6 +501,7 @@
     "blockLinks": "حظر الروابط",
     "botRespondsInChat": "رد البوت في الدردشة",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>حد الأحرف</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "لن تُقرأ الـ Cheers الأقل من هذه القيمة. 1 تعني قراءة كل Cheer يتضمن رسالة.",
     "chooseWhichMessagesTriggerTts": "اختر رسائل الدردشة التي يقرأها TTS. إذا كانت Cheers ومكافأة TTS في Channel Points مفعّلة، يقرأها TTS في كل الأوضاع.",

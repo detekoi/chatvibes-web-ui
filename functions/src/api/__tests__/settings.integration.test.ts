@@ -248,6 +248,10 @@ describe('Settings API Integration Tests (Mocked Firestore)', () => {
       ['a Spotlight card flag that is not a boolean', { key: 'spotlightCard', value: 'yes' }],
       ['Spotlight guidance that is not a string', { key: 'spotlightGuidance', value: 5 }],
       ['a negative bits minimum', { key: 'bitsMinimumAmount', value: -1 }],
+      ['a character limit below the range', { key: 'maxMessageLength', value: 19 }],
+      ['a character limit above the range', { key: 'maxMessageLength', value: 501 }],
+      ['a character limit that is not a whole number', { key: 'maxMessageLength', value: 99.5 }],
+      ['a character limit that is text', { key: 'maxMessageLength', value: '150' }],
       ['an unknown voice', { key: 'voiceId', value: 'Not_A_Real_Voice' }],
       ['a volume for an unknown voice', { key: 'voiceVolumes.Not_A_Real_Voice', value: 2 }],
       ['a volume above the maximum', { key: 'voiceVolumes.puck', value: 2.1 }],
@@ -341,6 +345,44 @@ describe('Settings API Integration Tests (Mocked Firestore)', () => {
         .expect(200);
 
       expect((db as any).set).toHaveBeenCalledWith({ spotlightGuidance: stored }, { merge: true });
+    });
+
+    it.each([20, 150, 500])('should store the character limit %i', async (value) => {
+      ((db as any).set as any).mockResolvedValueOnce({} as any);
+
+      await request(app)
+        .put(`/api/tts/settings/channel/${channelName}`)
+        .set('Authorization', `Bearer ${authToken}`)
+        .send({ key: 'maxMessageLength', value })
+        .expect(200);
+
+      expect((db as any).set).toHaveBeenCalledWith({ maxMessageLength: value }, { merge: true });
+    });
+
+    it('should remove the character limit when the value is null', async () => {
+      ((db as any).set as any).mockResolvedValueOnce({} as any);
+
+      await request(app)
+        .put(`/api/tts/settings/channel/${channelName}`)
+        .set('Authorization', `Bearer ${authToken}`)
+        .send({ key: 'maxMessageLength', value: null })
+        .expect(200);
+
+      expect((db as any).set).toHaveBeenCalledWith({ maxMessageLength: { type: 'delete' } }, { merge: true });
+    });
+
+    it('should reject a character limit out of range with its own code and the range', async () => {
+      const response = await request(app)
+        .put(`/api/tts/settings/channel/${channelName}`)
+        .set('Authorization', `Bearer ${authToken}`)
+        .send({ key: 'maxMessageLength', value: 5 })
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        code: 'message_length_invalid',
+        params: { key: 'maxMessageLength', min: 20, max: 500 },
+      });
     });
 
     it('should reject guidance that is too long with its own code', async () => {

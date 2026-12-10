@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "குரலைத் தேடவும்"
   },
+  "maxMessageLength": {
+    "noLimit": "வரம்பு இல்லை"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "TTS படிக்கும் மிக நீளமான செய்தியை 20 முதல் 500 எழுத்துகள் வரை அமைக்கவும். பெட்டி காலியாக இருந்தால், TTS-க்கு வரம்பு இல்லை. வரம்பை மீறும் Channel Points TTS செய்திக்கான Channel Points-ஐ TTS திரும்ப வழங்கும். Cheer செய்திகள் உட்பட மற்ற எல்லா செய்திகளையும் வரம்பு வரை TTS படிக்கும். பார்வையாளர்கள் தெரிந்துகொள்ளும் வகையில் உங்கள் வெகுமதியின் விளக்கத்தில் இந்த வரம்பைக் குறிப்பிடவும்."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - உரையிலிருந்து பேச்சு அமைப்புகள், அனுமதிகள், பாட் பதில்கள் மற்றும் Channel Points ஆகியவற்றை உள்ளமைக்கவும்."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote பயன்முறை",
       "eventAnnouncements": "நிகழ்வு அறிவிப்புகள்",
       "expandAcronyms": "சாட் சுருக்கப்பெயர்களை விரிவாக்கு",
+      "maxMessageLength": "எழுத்து வரம்பு",
       "minimumBits": "குறைந்தபட்ச Bits",
       "profanityFilter": "முறையற்ற சொல் வடிகட்டி",
       "readBotMessages": "பாட் செய்திகளைப் படிக்கவும்",
@@ -494,6 +501,7 @@
     "blockLinks": "இணைப்புகளைத் தடு",
     "botRespondsInChat": "பாட் அரட்டையில் பதிலளிக்கும்",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>எழுத்து வரம்பு</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "இந்த அளவுக்குக் குறைவான Cheers படிக்கப்படாது. 1 என்பது செய்தி உள்ள ஒவ்வொரு cheer-ஐயும் குறிக்கும்.",
     "chooseWhichMessagesTriggerTts": "TTS எந்த அரட்டைச் செய்திகளை வாசிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். Cheers மற்றும் Channel Points TTS ரிவார்டு இயக்கத்தில் இருந்தால், TTS அவற்றை எல்லாப் பயன்முறைகளிலும் வாசிக்கும்.",

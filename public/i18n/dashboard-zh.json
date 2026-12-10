@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "查询语音"
   },
+  "maxMessageLength": {
+    "noLimit": "无限制"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "设置 TTS 朗读的最长消息长度，范围为 20 至 500 个字符。如果此框留空，TTS 将不设限制。如果频道点数 TTS 消息超出限制，TTS 会退还点数；对于其他所有消息（包括 Cheer 消息），TTS 会朗读至上限为止。请将该限制写在奖励提示中，以便观众了解。"
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS 控制面板",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS 主播控制面板 - 配置 TTS 设置、权限、机器人回复及 Channel Points。"
@@ -318,6 +324,7 @@
       "emoteMode": "表情模式",
       "eventAnnouncements": "事件播报",
       "expandAcronyms": "展开聊天缩写",
+      "maxMessageLength": "字符限制",
       "minimumBits": "最低 bits",
       "profanityFilter": "不当用语过滤",
       "readBotMessages": "朗读机器人消息",
@@ -494,6 +501,7 @@
     "blockLinks": "屏蔽链接",
     "botRespondsInChat": "机器人聊天区回复",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>字符限制</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "低于此数量的 Cheer 不会被朗读。设为 1 表示朗读所有附带消息的 Cheer。",
     "chooseWhichMessagesTriggerTts": "选择 TTS 朗读哪些聊天消息。如果 Cheers 和 Channel Points 的 TTS 奖励已开启，TTS 在所有模式下都会朗读它们。",

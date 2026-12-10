@@ -6,7 +6,7 @@ import { performVoiceTest, TTSPayload, PlayerElements, HintElements } from '../c
 import { VoicePicker } from '../common/voice-picker.js';
 import { buildVoiceCatalog, languageName, loadVoiceCatalog, type VoiceCatalog } from '../common/voice-catalog.js';
 import {
-  SOUND_TAGS, SPOTLIGHT_GUIDANCE_MAX, STYLE_MAX_LENGTH, VALID_EMOTIONS,
+  MESSAGE_LENGTH_MAX, MESSAGE_LENGTH_MIN, SOUND_TAGS, SPOTLIGHT_GUIDANCE_MAX, STYLE_MAX_LENGTH, VALID_EMOTIONS,
   createStepControl, createStylePresets, emotionStyleText, stepLabel, styleSummary,
   type StepControl, type StylePresetControl,
 } from '../common/tts-options.js';
@@ -76,6 +76,9 @@ export function initSettingsModule(
   const readCheerMessagesCheckbox = document.getElementById('read-cheer-messages') as HTMLInputElement | null;
   const readCheerMessagesModeNote = document.getElementById('read-cheer-messages-mode-note') as HTMLElement | null;
   const bitsAmountInput = document.getElementById('bits-amount') as HTMLInputElement | null;
+  const maxMessageLengthInput = document.getElementById('max-message-length') as HTMLInputElement | null;
+  // The limit that the server holds, so that a value is not saved twice.
+  let storedMaxMessageLength: number | null = null;
   let lastStoredReadCheerMessages = true;
   const readCommandMessagesCheckbox = document.getElementById('read-command-messages') as HTMLInputElement | null;
   const readCommandMessagesModeNote = document.getElementById('read-command-messages-mode-note') as HTMLElement | null;
@@ -455,6 +458,37 @@ export function initSettingsModule(
       );
       bitsAmountInput.addEventListener('input', () => { if (!isInitializing) debouncedBitsAmountSave(); });
       bitsAmountInput.addEventListener('change', () => saveSettingWrapper('bitsMinimumAmount', Math.max(1, parseInt(bitsAmountInput.value || '1', 10) || 1), t('msg.setting.minimumBits')));
+    }
+
+    if (maxMessageLengthInput) {
+      // An empty box removes the limit: the server reads null as "no limit". So
+      // null must go out only for a box that is really empty. A number input
+      // also reports "" for text that it cannot read ("150e", "--"), and JSON
+      // writes Infinity ("1e999") as null. Both go out as text, which the
+      // server refuses, and the toast then gives the range.
+      const typedMaxMessageLength = (): number | string | null => {
+        if (maxMessageLengthInput.validity.badInput) return 'invalid';
+        const raw = maxMessageLengthInput.value.trim();
+        if (raw === '') return null;
+        const value = Number(raw);
+        return Number.isFinite(value) ? value : raw;
+      };
+      const saveMaxMessageLength = async (): Promise<void> => {
+        const value = typedMaxMessageLength();
+        if (value === storedMaxMessageLength) return;
+        const saved = await saveSettingWrapper('maxMessageLength', value, t('msg.setting.maxMessageLength'));
+        if (saved && typeof value !== 'string') storedMaxMessageLength = value;
+      };
+      const debouncedMaxMessageLengthSave = debounce(() => {
+        // While a person types "150", "1" and "15" are out of range. Wait for the change event.
+        const value = typedMaxMessageLength();
+        if (value === null || (typeof value === 'number' && Number.isInteger(value) && value >= MESSAGE_LENGTH_MIN && value <= MESSAGE_LENGTH_MAX)) void saveMaxMessageLength();
+      }, 600);
+      maxMessageLengthInput.addEventListener('input', () => { if (!isInitializing) debouncedMaxMessageLengthSave(); });
+      maxMessageLengthInput.addEventListener('change', () => {
+        debouncedMaxMessageLengthSave.cancel();
+        void saveMaxMessageLength();
+      });
     }
 
     if (spotlightCardCheckbox) spotlightCardCheckbox.addEventListener('change', () => saveSettingWrapper('spotlightCard', !!spotlightCardCheckbox.checked, t('msg.setting.spotlightCard')));
@@ -969,6 +1003,11 @@ export function initSettingsModule(
     lastStoredReadCommandMessages = settings.readCommandMessages !== false;
     syncReadCommandMessagesToMode();
     if (bitsAmountInput) bitsAmountInput.value = String(Math.max(1, Number(settings.bitsMinimumAmount) || 1));
+    if (maxMessageLengthInput) {
+      const limit = Number(settings.maxMessageLength);
+      storedMaxMessageLength = Number.isInteger(limit) && limit >= MESSAGE_LENGTH_MIN && limit <= MESSAGE_LENGTH_MAX ? limit : null;
+      maxMessageLengthInput.value = storedMaxMessageLength === null ? '' : String(storedMaxMessageLength);
+    }
 
     // A channel that never chose a voice uses the default that the API reports.
     // An ID that is not in the catalog stays as it is and shows as a legacy voice.

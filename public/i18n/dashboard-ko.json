@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "음성 조회"
   },
+  "maxMessageLength": {
+    "noLimit": "제한 없음"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "TTS가 읽을 최대 메시지 길이를 20자에서 500자 사이로 설정하세요. 입력란을 비워 두면 제한이 적용되지 않습니다. 제한을 초과한 채널 포인트 TTS 메시지는 환불되며, 응원 메시지를 포함한 그 외의 모든 메시지는 제한 길이까지만 읽습니다. 시청자가 알 수 있도록 보상 안내 문구에 제한을 적어 두세요."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS 대시보드",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS 스트리머 대시보드 - TTS 설정, 권한, 봇 응답 및 Channel Points 설정."
@@ -318,6 +324,7 @@
       "emoteMode": "이모티콘 모드",
       "eventAnnouncements": "이벤트 알림",
       "expandAcronyms": "채팅 약어 확장",
+      "maxMessageLength": "글자 수 제한",
       "minimumBits": "최소 Bits",
       "profanityFilter": "비속어 필터",
       "readBotMessages": "봇 메시지 읽기",
@@ -494,6 +501,7 @@
     "blockLinks": "링크 차단",
     "botRespondsInChat": "봇의 채팅 응답",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>글자 수 제한</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "이 금액 미만의 응원은 읽지 않습니다. 1로 설정하면 메시지가 있는 모든 응원을 읽습니다.",
     "chooseWhichMessagesTriggerTts": "TTS가 읽을 채팅 메시지를 선택하세요. 응원과 Channel Points TTS 보상이 켜져 있으면 TTS는 모든 모드에서 이를 읽습니다.",

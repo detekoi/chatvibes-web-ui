@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Vyhledat hlas"
   },
+  "maxMessageLength": {
+    "noLimit": "Bez limitu"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Nastavte maximální délku zprávy, kterou TTS přečte, od 20 do 500 znaků. Pokud je pole prázdné, TTS nemá žádný limit. Pokud TTS zpráva za Věrnostní body limit překročí, TTS body vrátí. Všechny ostatní zprávy TTS přečte až do tohoto limitu, včetně zpráv s cheery. Uveďte tento limit v popisu své odměny, aby o něm diváci věděli."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS – Ovládací panel",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard – Nastavení TTS, oprávnění, odpovědí bota a Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Režim emotikonů",
       "eventAnnouncements": "Oznámení událostí",
       "expandAcronyms": "Rozbalovat zkratky z chatu",
+      "maxMessageLength": "Limit znaků",
       "minimumBits": "Minimální počet Bits",
       "profanityFilter": "Filtr vulgarit",
       "readBotMessages": "Číst zprávy botů",
@@ -494,6 +501,7 @@
     "blockLinks": "Blokovat odkazy",
     "botRespondsInChat": "Bot odpovídá v chatu",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Limit znaků</strong>",
     "cheers": "Cheery",
     "cheersBelowThisAmountAre": "Cheery pod touto částkou se nečtou. 1 znamená každý cheer, který obsahuje zprávu.",
     "chooseWhichMessagesTriggerTts": "Zvol, které zprávy v chatu TTS čte. Pokud jsou cheery a odměna TTS za Channel Points zapnuté, TTS je čte v každém režimu.",

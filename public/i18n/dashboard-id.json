@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Cari Suara"
   },
+  "maxMessageLength": {
+    "noLimit": "Tanpa batas"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Atur pesan terpanjang yang dibaca TTS, dari 20 hingga 500 karakter. Jika kotak kosong, TTS tidak memiliki batas. TTS mengembalikan Channel Points untuk pesan TTS yang melebihi batas. TTS membaca setiap pesan lainnya hingga batas tersebut, termasuk pesan cheer. Cantumkan batas ini di prompt hadiah Anda agar penonton mengetahuinya."
+  },
   "meta": {
     "wildcatttsDashboard": "Dasbor WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Dasbor Streamer WildcatTTS - Konfigurasikan pengaturan text-to-speech, izin, respons bot, dan Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Mode Emote",
       "eventAnnouncements": "Pengumuman Acara",
       "expandAcronyms": "Perluas Akronim Obrolan",
+      "maxMessageLength": "Batas Karakter",
       "minimumBits": "Bits Minimum",
       "profanityFilter": "Filter Kata Kasar",
       "readBotMessages": "Baca pesan bot",
@@ -494,6 +501,7 @@
     "blockLinks": "Blokir tautan",
     "botRespondsInChat": "Bot Merespons di Chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Batas Karakter</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheer di bawah jumlah ini tidak dibaca. Nilai 1 berarti setiap cheer yang menyertakan pesan akan dibaca.",
     "chooseWhichMessagesTriggerTts": "Pilih pesan obrolan mana yang dibaca TTS. Jika cheer dan hadiah TTS Channel Points aktif, TTS membacanya di setiap mode.",

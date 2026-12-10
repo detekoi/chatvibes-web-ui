@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "查詢語音"
   },
+  "maxMessageLength": {
+    "noLimit": "冇上限"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "設定 TTS 會讀出嘅最長訊息，由 20 至 500 個字元。如果呢格留空，TTS 就冇上限。如果 Channel Points TTS 訊息超出上限，TTS 會退回點數。至於其他所有訊息，包括 Cheer 訊息，TTS 都會讀到上限為止。請將上限寫喺你個獎勵嘅提示入面，等觀眾知道。"
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS 控制台",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS 實況主控制台 - 設定文字轉語音設定、權限、Bot 回應同埋 Channel Points。"
@@ -318,6 +324,7 @@
       "emoteMode": "表情符號模式",
       "eventAnnouncements": "活動播報",
       "expandAcronyms": "展開聊天室縮寫",
+      "maxMessageLength": "字元上限",
       "minimumBits": "最低 Bits 數",
       "profanityFilter": "粗口過濾器",
       "readBotMessages": "朗讀機械人訊息",
@@ -494,6 +501,7 @@
     "blockLinks": "封鎖連結",
     "botRespondsInChat": "Bot 喺聊天室回應",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>字元上限</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "少過呢個數量嘅 Cheer 唔會朗讀。設為 1 代表朗讀所有附帶訊息嘅 Cheer。",
     "chooseWhichMessagesTriggerTts": "揀 TTS 會讀出邊啲聊天訊息。如果 Cheers 同 Channel Points 嘅 TTS 獎勵已開啟，TTS 喺每個模式都會讀出佢哋。",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Caută vocea"
   },
+  "maxMessageLength": {
+    "noLimit": "Fără limită"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Setează cel mai lung mesaj pe care TTS îl citește, de la 20 la 500 de caractere. Dacă câmpul este gol, TTS nu are limită. TTS rambursează un mesaj TTS cu Channel Points care depășește limita. TTS citește orice alt mesaj până la limită, inclusiv mesajele cheer. Adaugă limita în descrierea recompensei tale, ca spectatorii să o cunoască."
+  },
   "meta": {
     "wildcatttsDashboard": "Panou de control WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - Configurează setările text-to-speech, permisiunile, răspunsurile botului și Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Mod emote-uri",
       "eventAnnouncements": "Anunțuri pentru evenimente",
       "expandAcronyms": "Extinde acronimele din chat",
+      "maxMessageLength": "Limită de caractere",
       "minimumBits": "Număr minim de bits",
       "profanityFilter": "Filtru de vulgaritate",
       "readBotMessages": "Citește mesajele boților",
@@ -494,6 +501,7 @@
     "blockLinks": "Blochează linkurile",
     "botRespondsInChat": "Botul răspunde în chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Limită de caractere</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheer-urile sub această valoare nu sunt citite. 1 înseamnă fiecare cheer care conține un mesaj.",
     "chooseWhichMessagesTriggerTts": "Alege ce mesaje din chat citește TTS. Dacă cheers și recompensa TTS din Channel Points sunt active, TTS le citește în fiecare mod.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Ses Ara"
   },
+  "maxMessageLength": {
+    "noLimit": "Sınır yok"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "TTS'in okuyacağı en uzun mesajı 20 ile 500 karakter arasında ayarlayın. Kutu boşsa TTS için sınır yoktur. TTS, sınırı aşan bir Channel Points TTS mesajını iade eder. TTS, cheer mesajları da dahil olmak üzere diğer tüm mesajları sınıra kadar okur. İzleyicilerin bilmesi için sınırı ödülünüzün açıklamasına ekleyin."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Paneli",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Yayıncı Paneli - Metin okuma ayarlarını, izinleri, bot yanıtlarını ve Channel Points'i yapılandırın."
@@ -318,6 +324,7 @@
       "emoteMode": "İfade Modu",
       "eventAnnouncements": "Etkinlik Duyuruları",
       "expandAcronyms": "Sohbet Kısaltmalarını Aç",
+      "maxMessageLength": "Karakter Sınırı",
       "minimumBits": "Minimum Bits",
       "profanityFilter": "Küfür Filtresi",
       "readBotMessages": "Bot mesajlarını oku",
@@ -494,6 +501,7 @@
     "blockLinks": "Bağlantıları engelle",
     "botRespondsInChat": "Bot Sohbette Yanıt Verir",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Karakter Sınırı</strong>",
     "cheers": "Cheer'lar",
     "cheersBelowThisAmountAre": "Bu miktarın altındaki Cheer'lar okunmaz. 1, mesaj içeren her Cheer anlamına gelir.",
     "chooseWhichMessagesTriggerTts": "TTS'nin hangi sohbet mesajlarını okuyacağını seç. Cheer'lar ve Channel Points TTS ödülü açıksa TTS bunları her modda okur.",

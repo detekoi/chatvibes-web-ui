@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "आवाज़ खोजें"
   },
+  "maxMessageLength": {
+    "noLimit": "कोई सीमा नहीं"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "TTS द्वारा पढ़े जाने वाले सबसे लंबे संदेश की सीमा 20 से 500 अक्षरों के बीच सेट करें। यदि बॉक्स खाली है, तो TTS की कोई सीमा नहीं है। सीमा से अधिक लंबे Channel Points TTS संदेश को TTS रिफ़ंड कर देता है। TTS बाकी सभी संदेशों को सीमा तक पढ़ता है, जिसमें चीयर संदेश भी शामिल हैं। अपने रिवॉर्ड के प्रॉम्प्ट में यह सीमा डालें, ताकि दर्शकों को इसकी जानकारी रहे।"
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS डैशबोर्ड",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS स्ट्रीमर डैशबोर्ड - टेक्स्ट-टू-स्पीच सेटिंग्स, अनुमतियाँ, बॉट प्रतिक्रियाएँ और Channel Points कॉन्फ़िगर करें।"
@@ -318,6 +324,7 @@
       "emoteMode": "इमोट मोड",
       "eventAnnouncements": "इवेंट घोषणाएँ",
       "expandAcronyms": "चैट संक्षिप्त रूप विस्तृत करें",
+      "maxMessageLength": "अक्षर सीमा",
       "minimumBits": "न्यूनतम Bits",
       "profanityFilter": "अपशब्द फ़िल्टर",
       "readBotMessages": "बॉट संदेश पढ़ें",
@@ -494,6 +501,7 @@
     "blockLinks": "लिंक ब्लॉक करें",
     "botRespondsInChat": "बॉट चैट में जवाब दे",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>अक्षर सीमा</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "इस राशि से कम के Cheers नहीं पढ़े जाते। 1 का अर्थ है संदेश वाला हर cheer।",
     "chooseWhichMessagesTriggerTts": "चुनें कि TTS कौन-से चैट संदेश पढ़ेगा। अगर Cheers और Channel Points का TTS रिवॉर्ड चालू हैं, तो TTS उन्हें हर मोड में पढ़ता है।",
