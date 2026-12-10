@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Пошук голосу"
   },
+  "maxMessageLength": {
+    "noLimit": "Без обмежень"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Установіть максимальну довжину повідомлення, яке читає TTS, від 20 до 500 символів. Якщо поле порожнє, ліміт для TTS не діє. TTS повертає Channel Points за TTS-повідомлення, що перевищує ліміт. Усі інші повідомлення в межах ліміту, включно з cheer-повідомленнями, TTS читає до досягнення ліміту. Вкажіть ліміт в описі вашої нагороди, щоб глядачі про нього знали."
+  },
   "meta": {
     "wildcatttsDashboard": "Панель керування WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Панель керування стрімера WildcatTTS — налаштування TTS, дозволів, відповідей бота та Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Режим емоутів",
       "eventAnnouncements": "Оголошення подій",
       "expandAcronyms": "Розгортати скорочення з чату",
+      "maxMessageLength": "Ліміт символів",
       "minimumBits": "Мінімум Bits",
       "profanityFilter": "Фільтр ненормативної лексики",
       "readBotMessages": "Читати повідомлення ботів",
@@ -494,6 +501,7 @@
     "blockLinks": "Блокувати посилання",
     "botRespondsInChat": "Бот відповідає в чаті",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Ліміт символів</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheers менше цієї суми не читаються. 1 означає кожен cheer із повідомленням.",
     "chooseWhichMessagesTriggerTts": "Виберіть, які повідомлення чату озвучує TTS. Якщо Cheers і нагороду TTS за Channel Points увімкнено, TTS озвучує їх у будь-якому режимі.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Tra cứu giọng"
   },
+  "maxMessageLength": {
+    "noLimit": "Không giới hạn"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Đặt độ dài tin nhắn tối đa mà TTS sẽ đọc, từ 20 đến 500 ký tự. Nếu để trống ô này, TTS sẽ không có giới hạn. TTS hoàn lại tin nhắn TTS dùng Channel Points vượt quá giới hạn. TTS đọc mọi tin nhắn khác tối đa đến giới hạn, bao gồm cả tin nhắn cheer. Hãy ghi giới hạn này vào phần mô tả phần thưởng của bạn để người xem biết."
+  },
   "meta": {
     "wildcatttsDashboard": "Bảng điều khiển WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Bảng điều khiển streamer WildcatTTS - Cấu hình cài đặt TTS, quyền hạn, phản hồi của bot và Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Chế độ Emote",
       "eventAnnouncements": "Thông báo sự kiện",
       "expandAcronyms": "Mở rộng từ viết tắt trong chat",
+      "maxMessageLength": "Giới hạn ký tự",
       "minimumBits": "Số Bits tối thiểu",
       "profanityFilter": "Bộ lọc từ ngữ phản cảm",
       "readBotMessages": "Đọc tin nhắn của bot",
@@ -494,6 +501,7 @@
     "blockLinks": "Chặn liên kết",
     "botRespondsInChat": "Bot phản hồi trong chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Giới hạn ký tự</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheer dưới mức này sẽ không được đọc. 1 nghĩa là đọc mọi cheer có đính kèm tin nhắn.",
     "chooseWhichMessagesTriggerTts": "Chọn tin nhắn trò chuyện mà TTS đọc. Nếu Cheer và phần thưởng TTS của Channel Points đang bật, TTS sẽ đọc chúng ở mọi chế độ.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "ค้นหาเสียง"
   },
+  "maxMessageLength": {
+    "noLimit": "ไม่จำกัด"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "ตั้งค่าความยาวข้อความสูงสุดที่ TTS จะอ่านได้ ตั้งแต่ 20 ถึง 500 ตัวอักษร หากเว้นช่องนี้ว่างไว้ TTS จะไม่จำกัดความยาว TTS จะคืน Channel Points สำหรับข้อความ TTS ที่ยาวเกินขีดจำกัด ส่วนข้อความอื่น ๆ ทั้งหมดรวมถึงข้อความเชียร์ TTS จะอ่านจนถึงขีดจำกัดที่ตั้งไว้ ใส่ขีดจำกัดนี้ไว้ในข้อความแจ้งของรางวัลของคุณ เพื่อให้ผู้ชมทราบ"
+  },
   "meta": {
     "wildcatttsDashboard": "แดชบอร์ด WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "แดชบอร์ดสตรีมเมอร์ WildcatTTS - กำหนดการตั้งค่า text-to-speech สิทธิ์ การตอบกลับของบ็อต และ Channel Points"
@@ -318,6 +324,7 @@
       "emoteMode": "โหมดอีโมต",
       "eventAnnouncements": "การประกาศกิจกรรม",
       "expandAcronyms": "ขยายคำย่อในแชท",
+      "maxMessageLength": "จำกัดจำนวนตัวอักษร",
       "minimumBits": "Bits ขั้นต่ำ",
       "profanityFilter": "ตัวกรองคำหยาบคาย",
       "readBotMessages": "อ่านข้อความจากบอท",
@@ -494,6 +501,7 @@
     "blockLinks": "บล็อกลิงก์",
     "botRespondsInChat": "บอทตอบในแชท",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>จำกัดจำนวนตัวอักษร</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "จะไม่อ่าน Cheer ที่ต่ำกว่าจำนวนนี้ ค่า 1 หมายถึงอ่านทุก Cheer ที่มีข้อความ",
     "chooseWhichMessagesTriggerTts": "เลือกข้อความแชทที่ TTS จะอ่าน หากเปิด Cheers และรางวัล TTS ของ Channel Points ไว้ TTS จะอ่านสิ่งเหล่านี้ในทุกโหมด",

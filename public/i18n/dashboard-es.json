@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Buscar voz"
   },
+  "maxMessageLength": {
+    "noLimit": "Sin límite"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Establece el mensaje más largo que lee TTS, de 20 a 500 caracteres. Si el campo está vacío, TTS no tiene límite. TTS reembolsa un mensaje de TTS de Channel Points que supere el límite. TTS lee todos los demás mensajes hasta el límite, incluidos los mensajes de cheer. Pon el límite en la descripción de tu recompensa para que tu audiencia lo sepa."
+  },
   "meta": {
     "wildcatttsDashboard": "Panel de control de WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Panel de streamer de WildcatTTS: configura los ajustes de texto a voz, permisos, respuestas del bot y Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Modo de emotes",
       "eventAnnouncements": "Anuncios de eventos",
       "expandAcronyms": "Expandir acrónimos del chat",
+      "maxMessageLength": "Límite de caracteres",
       "minimumBits": "Bits mínimos",
       "profanityFilter": "Filtro de lenguaje ofensivo",
       "readBotMessages": "Leer mensajes de bots",
@@ -494,6 +501,7 @@
     "blockLinks": "Bloquear enlaces",
     "botRespondsInChat": "El bot responde en el chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Límite de caracteres</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Los cheers por debajo de esta cantidad no se leen. 1 significa cualquier cheer que incluya un mensaje.",
     "chooseWhichMessagesTriggerTts": "Elige qué mensajes del chat lee el TTS. Si los cheers y la recompensa de TTS de Channel Points están activos, el TTS los lee en todos los modos.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Cerca la veu"
   },
+  "maxMessageLength": {
+    "noLimit": "Sense límit"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Estableix el missatge més llarg que llegeix TTS, de 20 a 500 caràcters. Si el camp és buit, TTS no té límit. TTS reemborsa un missatge de TTS amb Channel Points que superi el límit. TTS llegeix tota la resta de missatges fins al límit, i això inclou els missatges de cheer. Posa el límit a la descripció de la teva recompensa perquè els espectadors el sàpiguen."
+  },
   "meta": {
     "wildcatttsDashboard": "Tauler de WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Tauler de streamer de WildcatTTS: configura els paràmetres de text a veu, permisos, respostes del bot i Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Mode d'emoticones",
       "eventAnnouncements": "Anuncis d'esdeveniments",
       "expandAcronyms": "Desplega els acrònims del xat",
+      "maxMessageLength": "Límit de caràcters",
       "minimumBits": "Bits mínims",
       "profanityFilter": "Filtre de vulgaritats",
       "readBotMessages": "Llegeix missatges de bots",
@@ -494,6 +501,7 @@
     "blockLinks": "Bloqueja els enllaços",
     "botRespondsInChat": "El bot respon al xat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Límit de caràcters</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Els cheers per sota d'aquesta quantitat no es llegeixen. 1 vol dir tots els cheers que incloguin un missatge.",
     "chooseWhichMessagesTriggerTts": "Tria quins missatges del xat llegeix el TTS. Si els cheers i la recompensa de TTS de Channel Points estan actius, el TTS els llegeix en tots els modes.",

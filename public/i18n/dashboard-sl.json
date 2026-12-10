@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Poišči glas"
   },
+  "maxMessageLength": {
+    "noLimit": "Brez omejitve"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Nastavite največjo dolžino sporočila, ki ga TTS prebere, od 20 do 500 znakov. Če je polje prazno, TTS nima omejitve. TTS povrne Channel Points za sporočilo TTS, ki presega omejitev. Vsa druga sporočila TTS prebere do omejitve, vključno s sporočili cheer. Omejitev napišite v opis svoje nagrade, da bodo gledalci vedeli zanjo."
+  },
   "meta": {
     "wildcatttsDashboard": "Nadzorna plošča WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Nadzorna plošča za streamerje WildcatTTS – konfigurirajte nastavitve TTS, dovoljenja, odzive bota in Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Način za emotikone",
       "eventAnnouncements": "Obvestila o dogodkih",
       "expandAcronyms": "Razširi kratice v klepetu",
+      "maxMessageLength": "Omejitev znakov",
       "minimumBits": "Najmanjše število bits",
       "profanityFilter": "Filter kletvic",
       "readBotMessages": "Branje sporočil botov",
@@ -494,6 +501,7 @@
     "blockLinks": "Blokiraj povezave",
     "botRespondsInChat": "Bot odgovarja v klepetu",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Omejitev znakov</strong>",
     "cheers": "Cheeri",
     "cheersBelowThisAmountAre": "Cheeri pod tem zneskom se ne preberejo. 1 pomeni vsak cheer, ki vsebuje sporočilo.",
     "chooseWhichMessagesTriggerTts": "Izberi, katera sporočila v klepetu bere TTS. Če so cheeri in nagrada TTS za Channel Points vklopljeni, jih TTS bere v vsakem načinu.",

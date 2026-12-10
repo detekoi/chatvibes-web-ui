@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "جستجوی صدا"
   },
+  "maxMessageLength": {
+    "noLimit": "بدون محدودیت"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "بلندترین پیامی که TTS می‌خواند را از ۲۰ تا ۵۰۰ کاراکتر تنظیم کنید. اگر کادر خالی باشد، TTS محدودیتی ندارد. TTS پیام‌های TTS مربوط به Channel Points را که از حد مجاز بیشتر باشند بازپرداخت می‌کند. TTS هر پیام دیگری را تا حد مجاز می‌خواند که شامل پیام‌های cheer نیز می‌شود. این محدودیت را در توضیحات پاداش خود قرار دهید تا بینندگان از آن مطلع شوند."
+  },
   "meta": {
     "wildcatttsDashboard": "داشبورد WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "داشبورد استریمر WildcatTTS - پیکربندی تنظیمات متن به گفتار، مجوزها، پاسخ‌های ربات و Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "حالت ایموت",
       "eventAnnouncements": "اعلام رویدادها",
       "expandAcronyms": "گسترش اختصارات چت",
+      "maxMessageLength": "محدودیت کاراکتر",
       "minimumBits": "حداقل Bits",
       "profanityFilter": "فیلتر الفاظ رکیک",
       "readBotMessages": "خواندن پیام‌های ربات",
@@ -494,6 +501,7 @@
     "blockLinks": "مسدود کردن لینک‌ها",
     "botRespondsInChat": "پاسخ بات در چت",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>محدودیت کاراکتر</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheers کمتر از این مقدار خوانده نمی‌شوند. ۱ به این معنی است که هر cheer دارای پیام خوانده می‌شود.",
     "chooseWhichMessagesTriggerTts": "انتخاب کنید TTS کدام پیام‌های چت را بخواند. اگر Cheers و پاداش TTS در Channel Points فعال باشند، TTS آن‌ها را در همه حالت‌ها می‌خواند.",

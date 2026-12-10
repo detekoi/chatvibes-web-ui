@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "חפש קול"
   },
+  "maxMessageLength": {
+    "noLimit": "ללא הגבלה"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "ניתן להגדיר את ההודעה הארוכה ביותר ש-TTS מקריא, מ-20 עד 500 תווים. אם התיבה ריקה, ל-TTS אין הגבלה. TTS מבצע החזר על הודעת TTS של Channel Points שחורגת מהמגבלה. TTS מקריא כל הודעה אחרת עד למגבלה, כולל הודעות Cheer. כדאי לציין את המגבלה בהנחיית הפרס כדי שהצופים ידעו עליה."
+  },
   "meta": {
     "wildcatttsDashboard": "לוח הבקרה של WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "לוח בקרה לסטרימר של WildcatTTS - הגדרת הגדרות text-to-speech, הרשאות, תגובות בוט ו-Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "מצב אימוטים",
       "eventAnnouncements": "הכרזות על אירועים",
       "expandAcronyms": "הרחב ראשי תיבות בצ'אט",
+      "maxMessageLength": "מגבלת תווים",
       "minimumBits": "מינימום Bits",
       "profanityFilter": "מסנן שפה בוטה",
       "readBotMessages": "הקראת הודעות בוטים",
@@ -494,6 +501,7 @@
     "blockLinks": "חסימת קישורים",
     "botRespondsInChat": "הבוט מגיב בצ'אט",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>מגבלת תווים</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "צ'ירים מתחת לסכום זה לא יוקראו. 1 מציין כל צ'יר שמכיל הודעה.",
     "chooseWhichMessagesTriggerTts": "בחירת הודעות הצ'אט ש-TTS מקריא. אם Cheers ופרס ה-TTS של Channel Points פעילים, TTS מקריא אותם בכל מצב.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Hanapin ang Boses"
   },
+  "maxMessageLength": {
+    "noLimit": "Walang limitasyon"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Itakda ang pinakamahabang mensaheng babasahin ng TTS, mula 20 hanggang 500 karakter. Kung walang laman ang kahon, walang limitasyon ang TTS. Ibabalik ng TTS ang bayad para sa mensaheng TTS gamit ang Channel Points na lagpas sa limitasyon. Babasahin ng TTS ang lahat ng iba pang mensahe hanggang sa limitasyon, kasama ang mga cheer message. Ilagay ang limitasyon sa prompt ng iyong reward para malaman ito ng mga manonood."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - I-configure ang mga setting ng text-to-speech, mga pahintulot, mga tugon ng bot, at Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote Mode",
       "eventAnnouncements": "Mga Anunsyo ng Event",
       "expandAcronyms": "I-expand ang mga Chat Acronym",
+      "maxMessageLength": "Limitasyon sa Karakter",
       "minimumBits": "Minimum na Bits",
       "profanityFilter": "Filter ng Pagmumura",
       "readBotMessages": "Basahin ang mga mensahe ng bot",
@@ -494,6 +501,7 @@
     "blockLinks": "I-block ang mga link",
     "botRespondsInChat": "Sumasagot ang Bot sa Chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Limitasyon sa Karakter</strong>",
     "cheers": "Mga Cheer",
     "cheersBelowThisAmountAre": "Hindi binabasa ang mga cheer na mas mababa sa halagang ito. Ang ibig sabihin ng 1 ay bawat cheer na may kasamang mensahe.",
     "chooseWhichMessagesTriggerTts": "Piliin kung aling mga mensahe sa chat ang babasahin ng TTS. Kung naka-on ang mga cheer at ang TTS reward sa Channel Points, binabasa ito ng TTS sa bawat mode.",

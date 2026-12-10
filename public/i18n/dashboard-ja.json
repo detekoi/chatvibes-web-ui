@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "ボイスを検索"
   },
+  "maxMessageLength": {
+    "noLimit": "制限なし"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "TTSが読み上げるメッセージの最大文字数を20〜500文字で設定します。空欄の場合、TTSに制限はありません。上限を超えたチャンネルポイントのTTSメッセージはTTSが返金します。チアメッセージを含むその他のメッセージはすべて、上限の文字数まで読み上げられます。視聴者が分かるように、報酬の説明に上限を記載してください。"
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS ダッシュボード",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS 配信者ダッシュボード - TTS設定、権限、ボット応答、Channel Pointsの設定。"
@@ -318,6 +324,7 @@
       "emoteMode": "エモートモード",
       "eventAnnouncements": "イベント通知",
       "expandAcronyms": "チャットの略語を展開",
+      "maxMessageLength": "文字数制限",
       "minimumBits": "最小Bits",
       "profanityFilter": "不適切表現フィルター",
       "readBotMessages": "ボットのメッセージを読み上げる",
@@ -494,6 +501,7 @@
     "blockLinks": "リンクをブロック",
     "botRespondsInChat": "ボットがチャットで応答",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>文字数制限</strong>",
     "cheers": "Cheer",
     "cheersBelowThisAmountAre": "この数量未満のCheerは読み上げられません。1にすると、メッセージ付きのすべてのCheerが読み上げられます。",
     "chooseWhichMessagesTriggerTts": "TTSが読み上げるチャットメッセージを選択します。CheerとChannel PointsのTTSリワードがオンの場合、TTSはどのモードでもそれらを読み上げます。",

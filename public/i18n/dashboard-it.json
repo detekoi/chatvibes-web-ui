@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Cerca voce"
   },
+  "maxMessageLength": {
+    "noLimit": "Nessun limite"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Imposta la lunghezza massima dei messaggi letti da TTS, da 20 a 500 caratteri. Se il campo è vuoto, TTS non ha limiti. TTS rimborsa un messaggio TTS con Punti canale che supera il limite. TTS legge tutti gli altri messaggi fino al limite, inclusi i messaggi con cheer. Indica il limite nella descrizione della ricompensa, così chi guarda lo saprà."
+  },
   "meta": {
     "wildcatttsDashboard": "Dashboard WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Dashboard streamer WildcatTTS - Configura impostazioni text-to-speech, autorizzazioni, risposte del bot e Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Modalità emote",
       "eventAnnouncements": "Annunci eventi",
       "expandAcronyms": "Espandi acronimi chat",
+      "maxMessageLength": "Limite di caratteri",
       "minimumBits": "Bits minimi",
       "profanityFilter": "Filtro volgarità",
       "readBotMessages": "Leggi messaggi dei bot",
@@ -494,6 +501,7 @@
     "blockLinks": "Blocca link",
     "botRespondsInChat": "Il bot risponde in chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Limite di caratteri</strong>",
     "cheers": "Cheer",
     "cheersBelowThisAmountAre": "I cheer inferiori a questo importo non vengono letti. 1 indica ogni cheer che include un messaggio.",
     "chooseWhichMessagesTriggerTts": "Scegli quali messaggi della chat legge il TTS. Se i Cheer e la ricompensa TTS dei Channel Points sono attivi, il TTS li legge in tutte le modalità.",

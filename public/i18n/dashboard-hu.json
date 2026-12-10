@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Hang keresése"
   },
+  "maxMessageLength": {
+    "noLimit": "Nincs korlát"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Állítsd be, legfeljebb milyen hosszú üzenetet olvasson fel a TTS, 20 és 500 karakter között. Ha a mező üres, a TTS-nek nincs korlátja. A TTS visszatéríti a korlátot meghaladó Channel Points TTS-üzenetet. Minden más üzenetet – beleértve a cheer üzeneteket is – a korlátig olvas fel. Tüntesd fel a korlátot a jutalmad leírásában, hogy a nézők is tudjanak róla."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Irányítópult",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Irányítópult – Szövegfelolvasási (TTS) beállítások, jogosultságok, botválaszok és Channel Points testreszabása."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote-mód",
       "eventAnnouncements": "Eseménybejelentések",
       "expandAcronyms": "Csevegési mozaikszavak feloldása",
+      "maxMessageLength": "Karakterkorlát",
       "minimumBits": "Minimum bits",
       "profanityFilter": "Káromkodásszűrő",
       "readBotMessages": "Botüzenetek felolvasása",
@@ -494,6 +501,7 @@
     "blockLinks": "Hivatkozások letiltása",
     "botRespondsInChat": "A bot válaszol a chatben",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Karakterkorlát</strong>",
     "cheers": "Cheerek",
     "cheersBelowThisAmountAre": "Az ezen összeg alatti cheereket nem olvassa fel a rendszer. Az 1 minden üzenettel rendelkező cheert jelent.",
     "chooseWhichMessagesTriggerTts": "Válaszd ki, mely chatüzeneteket olvassa fel a TTS. Ha a cheerek és a TTS Channel Points-jutalom be vannak kapcsolva, a TTS minden módban felolvassa őket.",

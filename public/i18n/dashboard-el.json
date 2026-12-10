@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Αναζήτηση φωνής"
   },
+  "maxMessageLength": {
+    "noLimit": "Χωρίς όριο"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Ορίστε το μεγαλύτερο μήνυμα που διαβάζει το TTS, από 20 έως 500 χαρακτήρες. Αν το πεδίο είναι κενό, το TTS δεν έχει όριο. Το TTS επιστρέφει τα Channel Points για ένα μήνυμα TTS που υπερβαίνει το όριο. Το TTS διαβάζει κάθε άλλο μήνυμα μέχρι το όριο, συμπεριλαμβανομένων των μηνυμάτων cheer. Βάλτε το όριο στην περιγραφή της ανταμοιβής σας, ώστε να το γνωρίζουν οι θεατές."
+  },
   "meta": {
     "wildcatttsDashboard": "Πίνακας ελέγχου WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - Διαμορφώστε ρυθμίσεις text-to-speech, δικαιώματα, απαντήσεις bot και Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Λειτουργία Emote",
       "eventAnnouncements": "Ανακοινώσεις συμβάντων",
       "expandAcronyms": "Ανάπτυξη ακρωνυμίων chat",
+      "maxMessageLength": "Όριο χαρακτήρων",
       "minimumBits": "Ελάχιστα bits",
       "profanityFilter": "Φίλτρο βωμολοχιών",
       "readBotMessages": "Ανάγνωση μηνυμάτων bot",
@@ -494,6 +501,7 @@
     "blockLinks": "Αποκλεισμός συνδέσμων",
     "botRespondsInChat": "Απόκριση bot στο chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Όριο χαρακτήρων</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Τα cheers κάτω από αυτό το ποσό δεν διαβάζονται. Το 1 σημαίνει κάθε cheer που συνοδεύεται από μήνυμα.",
     "chooseWhichMessagesTriggerTts": "Επιλέξτε ποια μηνύματα συνομιλίας διαβάζει το TTS. Αν τα Cheers και η ανταμοιβή TTS των Channel Points είναι ενεργά, το TTS τα διαβάζει σε κάθε λειτουργία.",

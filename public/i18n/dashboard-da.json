@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Slå stemme op"
   },
+  "maxMessageLength": {
+    "noLimit": "Ingen grænse"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Angiv den længste besked, som TTS læser, fra 20 til 500 tegn. Hvis feltet er tomt, har TTS ingen grænse. TTS refunderer en Channel Points TTS-besked, der overskrider grænsen. TTS læser alle andre beskeder op til grænsen, og det inkluderer cheer-beskeder. Skriv grænsen i beskrivelsen af din belønning, så seerne kender den."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard – Konfigurer tekst-til-tale-indstillinger, tilladelser, bot-svar og Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote-tilstand",
       "eventAnnouncements": "Begivenhedsannonceringer",
       "expandAcronyms": "Udvid chatforkortelser",
+      "maxMessageLength": "Tegngrænse",
       "minimumBits": "Minimum bits",
       "profanityFilter": "Bandeordsfilter",
       "readBotMessages": "Læs botbeskeder",
@@ -494,6 +501,7 @@
     "blockLinks": "Bloker links",
     "botRespondsInChat": "Bot svarer i chatten",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Tegngrænse</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheers under dette beløb læses ikke. 1 betyder alle cheers, der indeholder en besked.",
     "chooseWhichMessagesTriggerTts": "Vælg, hvilke chatbeskeder TTS læser. Hvis cheers og TTS-belønningen for Channel Points er slået til, læser TTS dem i alle tilstande.",

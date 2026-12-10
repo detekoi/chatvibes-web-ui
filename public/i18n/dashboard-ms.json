@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Cari Suara"
   },
+  "maxMessageLength": {
+    "noLimit": "Tiada had"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Tetapkan mesej terpanjang yang dibaca oleh TTS, dari 20 hingga 500 aksara. Jika kotak kosong, TTS tiada had. TTS memulangkan mesej TTS Channel Points yang melebihi had. TTS membaca setiap mesej lain sehingga had tersebut, termasuk mesej cheer. Letakkan had tersebut dalam gesaan ganjaran anda supaya penonton mengetahuinya."
+  },
   "meta": {
     "wildcatttsDashboard": "Papan Pemuka WildcatTTS",
     "wildcatttsStreamerDashboardConfigureText": "Papan Pemuka Penstrim WildcatTTS - Konfigurasikan tetapan teks-ke-suara, kebenaran, respons bot dan Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Mod Emote",
       "eventAnnouncements": "Pengumuman Acara",
       "expandAcronyms": "Kembangkan Akronim Sembang",
+      "maxMessageLength": "Had Aksara",
       "minimumBits": "Bits Minimum",
       "profanityFilter": "Penapis Kata Kesat",
       "readBotMessages": "Baca mesej bot",
@@ -494,6 +501,7 @@
     "blockLinks": "Sekat pautan",
     "botRespondsInChat": "Bot Membalas dalam Sembang",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Had Aksara</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheer di bawah jumlah ini tidak dibaca. 1 bermaksud setiap cheer yang disertakan mesej.",
     "chooseWhichMessagesTriggerTts": "Pilih mesej sembang yang dibaca oleh TTS. Jika cheer dan ganjaran TTS Channel Points aktif, TTS membacanya dalam setiap mod.",

@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Etsi ääni"
   },
+  "maxMessageLength": {
+    "noLimit": "Ei rajoitusta"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "Aseta TTS:n lukeman viestin enimmäispituus, 20–500 merkkiä. Jos kenttä on tyhjä, TTS:llä ei ole rajoitusta. TTS hyvittää rajan ylittävän Kanavapisteet-TTS-viestin. TTS lukee kaikki muut viestit rajaan asti, mukaan lukien cheer-viestit. Lisää rajoitus palkintosi kuvaukseen, jotta katsojat tietävät sen."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS-hallintapaneeli",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - Määritä tekstistä puheeksi -asetukset, luvat, bottivastaukset ja Channel Points."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote-tila",
       "eventAnnouncements": "Tapahtumailmoitukset",
       "expandAcronyms": "Laajenna chatin lyhenteet",
+      "maxMessageLength": "Merkkirajoitus",
       "minimumBits": "Bits-vähimmäismäärä",
       "profanityFilter": "Kirosanasuodatin",
       "readBotMessages": "Lue bottien viestit",
@@ -494,6 +501,7 @@
     "blockLinks": "Estä linkit",
     "botRespondsInChat": "Botti vastaa chatissa",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Merkkirajoitus</strong>",
     "cheers": "Cheerit",
     "cheersBelowThisAmountAre": "Tätä määrää pienempiä Cheerejä ei lueta. 1 tarkoittaa kaikkia viestin sisältäviä Cheerejä.",
     "chooseWhichMessagesTriggerTts": "Valitse, mitkä chat-viestit TTS lukee. Jos cheerit ja Channel Points -palkinto TTS:lle ovat käytössä, TTS lukee ne kaikissa tiloissa.",
