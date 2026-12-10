@@ -141,6 +141,12 @@
   "lookupVoiceBtn": {
     "lookupVoice": "Lookup Voice"
   },
+  "maxMessageLength": {
+    "noLimit": "No limit"
+  },
+  "maxMessageLengthHelp": {
+    "theLongestMessageThatTts": "The longest message that TTS reads, from 20 to 500 characters. Empty means no limit. TTS refunds a Channel Points TTS message over the limit. TTS reads every other message, cheers included, up to the limit. Put the limit in the prompt of your reward, so that viewers know it."
+  },
   "meta": {
     "wildcatttsDashboard": "WildcatTTS Dashboard",
     "wildcatttsStreamerDashboardConfigureText": "WildcatTTS Streamer Dashboard - Configure text-to-speech settings, permissions, bot responses, and channel points."
@@ -318,6 +324,7 @@
       "emoteMode": "Emote Mode",
       "eventAnnouncements": "Event Announcements",
       "expandAcronyms": "Expand Chat Acronyms",
+      "maxMessageLength": "Character Limit",
       "minimumBits": "Minimum Bits",
       "profanityFilter": "Profanity Filter",
       "readBotMessages": "Read bot messages",
@@ -494,6 +501,7 @@
     "blockLinks": "Block links",
     "botRespondsInChat": "Bot Responds in Chat",
     "channelPointsTts": "Channel Points → TTS",
+    "characterLimit": "<strong>Character Limit</strong>",
     "cheers": "Cheers",
     "cheersBelowThisAmountAre": "Cheers below this amount are not read. 1 means every cheer that carries a message.",
     "chooseWhichMessagesTriggerTts": "Choose which chat messages TTS reads. If cheers and the Channel Points TTS reward are on, TTS reads them in every mode.",

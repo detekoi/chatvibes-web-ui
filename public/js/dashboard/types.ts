@@ -53,6 +53,8 @@ export interface TtsSettings {
   /** AltStream: read the chat messages of other bots. Absent reads as false. */
   readBotMessages?: boolean;
   bitsMinimumAmount?: number;
+  /** The character limit of a viewer message. Absent means no limit. */
+  maxMessageLength?: number;
   voiceId?: string;
   emotion?: string;
   /** Free text that tells the voice model how to speak. Not empty means that it replaces the emotion. */

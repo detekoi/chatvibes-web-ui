@@ -29,6 +29,7 @@ describe("buildImportUpdate", () => {
     expect(platformAllowsSetting("altstream", "announceUnfulfilledRedemptions", true)).toBe(true);
     expect(IMPORT_FIELDS).toContain("speakRedemptionEvents");
     expect(IMPORT_FIELDS).toContain("announceUnfulfilledRedemptions");
+    expect(IMPORT_FIELDS).toContain("maxMessageLength");
   });
 
   it("skips fields that are unset, and never lists a forbidden field", () => {

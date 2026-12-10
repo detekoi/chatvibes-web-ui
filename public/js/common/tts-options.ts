@@ -19,6 +19,10 @@ export const STYLE_MAX_LENGTH = 120;
 /** `SPOTLIGHT.GUIDANCE_MAX`: the longest guidance for Spotlight mode. */
 export const SPOTLIGHT_GUIDANCE_MAX = 300;
 
+/** `MESSAGE_LENGTH`: the range of the character limit for a viewer message. */
+export const MESSAGE_LENGTH_MIN = 20;
+export const MESSAGE_LENGTH_MAX = 500;
+
 export interface Step {
   key: string;
   /** The number stored when the step is chosen. */

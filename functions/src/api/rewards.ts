@@ -13,6 +13,7 @@ import { isValidRewardId } from "../services/mutedRewards";
 import { secrets } from "../config";
 import { logger, redactSensitive } from "../logger";
 import { apiError } from "./utils";
+import { isValidMessageLimit } from "../services/messageLength";
 
 const router: Router = express.Router();
 
@@ -213,7 +214,18 @@ async function validateChannelPointsTestMessage(_channelLogin: string, twitchUse
 
   const trimmed = text.trim();
 
-  // Note: Twitch enforces 500 character limit on redemption input, so we don't validate length here
+  // The channel's character limit. The bot refunds a redemption over it, and
+  // counts the typed text in code points, as here.
+  const limit = data?.maxMessageLength;
+  const count = Array.from(trimmed).length;
+  if (isValidMessageLimit(limit) && count > limit) {
+    return {
+      ok: false,
+      reason: `Message has ${count} characters and the limit is ${limit}`,
+      reasonCode: "reward_message_too_long",
+      reasonParams: { count, max: limit },
+    };
+  }
 
   if (blockLinks) {
     const linkRegex = /(https?:\/\/\S+|\b\w+\.[a-z]{2,}\b)/i;

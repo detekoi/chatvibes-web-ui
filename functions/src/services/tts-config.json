@@ -24,6 +24,13 @@
     "MAX": 12,
     "DEFAULT": 0
   },
+  "SPOTLIGHT": {
+    "GUIDANCE_MAX": 300
+  },
+  "MESSAGE_LENGTH": {
+    "MIN": 20,
+    "MAX": 500
+  },
   "SPEED": {
     "MIN": 0.5,
     "MAX": 2.0,

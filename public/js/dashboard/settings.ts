@@ -6,7 +6,7 @@ import { performVoiceTest, TTSPayload, PlayerElements, HintElements } from '../c
 import { VoicePicker } from '../common/voice-picker.js';
 import { buildVoiceCatalog, languageName, loadVoiceCatalog, type VoiceCatalog } from '../common/voice-catalog.js';
 import {
-  SOUND_TAGS, SPOTLIGHT_GUIDANCE_MAX, STYLE_MAX_LENGTH, VALID_EMOTIONS,
+  MESSAGE_LENGTH_MAX, MESSAGE_LENGTH_MIN, SOUND_TAGS, SPOTLIGHT_GUIDANCE_MAX, STYLE_MAX_LENGTH, VALID_EMOTIONS,
   createStepControl, createStylePresets, emotionStyleText, stepLabel, styleSummary,
   type StepControl, type StylePresetControl,
 } from '../common/tts-options.js';
@@ -76,6 +76,7 @@ export function initSettingsModule(
   const readCheerMessagesCheckbox = document.getElementById('read-cheer-messages') as HTMLInputElement | null;
   const readCheerMessagesModeNote = document.getElementById('read-cheer-messages-mode-note') as HTMLElement | null;
   const bitsAmountInput = document.getElementById('bits-amount') as HTMLInputElement | null;
+  const maxMessageLengthInput = document.getElementById('max-message-length') as HTMLInputElement | null;
   let lastStoredReadCheerMessages = true;
   const readCommandMessagesCheckbox = document.getElementById('read-command-messages') as HTMLInputElement | null;
   const readCommandMessagesModeNote = document.getElementById('read-command-messages-mode-note') as HTMLElement | null;
@@ -455,6 +456,23 @@ export function initSettingsModule(
       );
       bitsAmountInput.addEventListener('input', () => { if (!isInitializing) debouncedBitsAmountSave(); });
       bitsAmountInput.addEventListener('change', () => saveSettingWrapper('bitsMinimumAmount', Math.max(1, parseInt(bitsAmountInput.value || '1', 10) || 1), t('msg.setting.minimumBits')));
+    }
+
+    if (maxMessageLengthInput) {
+      // An empty box removes the limit. The server refuses a number out of range,
+      // and the toast then gives the range.
+      const saveMaxMessageLength = () => {
+        const raw = maxMessageLengthInput.value.trim();
+        return saveSettingWrapper('maxMessageLength', raw === '' ? null : Number(raw), t('msg.setting.maxMessageLength'));
+      };
+      const debouncedMaxMessageLengthSave = debounce(() => {
+        // While a person types "150", "1" and "15" are out of range. Wait for the change event.
+        const raw = maxMessageLengthInput.value.trim();
+        const value = Number(raw);
+        if (raw === '' || (Number.isInteger(value) && value >= MESSAGE_LENGTH_MIN && value <= MESSAGE_LENGTH_MAX)) saveMaxMessageLength();
+      }, 600);
+      maxMessageLengthInput.addEventListener('input', () => { if (!isInitializing) debouncedMaxMessageLengthSave(); });
+      maxMessageLengthInput.addEventListener('change', () => { void saveMaxMessageLength(); });
     }
 
     if (spotlightCardCheckbox) spotlightCardCheckbox.addEventListener('change', () => saveSettingWrapper('spotlightCard', !!spotlightCardCheckbox.checked, t('msg.setting.spotlightCard')));
@@ -969,6 +987,10 @@ export function initSettingsModule(
     lastStoredReadCommandMessages = settings.readCommandMessages !== false;
     syncReadCommandMessagesToMode();
     if (bitsAmountInput) bitsAmountInput.value = String(Math.max(1, Number(settings.bitsMinimumAmount) || 1));
+    if (maxMessageLengthInput) {
+      const limit = Number(settings.maxMessageLength);
+      maxMessageLengthInput.value = Number.isInteger(limit) && limit >= MESSAGE_LENGTH_MIN && limit <= MESSAGE_LENGTH_MAX ? String(limit) : '';
+    }
 
     // A channel that never chose a voice uses the default that the API reports.
     // An ID that is not in the catalog stays as it is and shows as a legacy voice.

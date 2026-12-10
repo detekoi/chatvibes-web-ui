@@ -15,6 +15,7 @@ import { validateSpeed, validatePitch, validateEmotion, validateLanguageBoost } 
 import { canonicalVoiceId } from "../services/voices";
 import { validateStyle, validateDisabledSoundTags, styleForEmotion } from "../services/style";
 import { validateSpotlightGuidance, normalizeSpotlightPicks } from "../services/spotlight";
+import { isValidMessageLimit, MESSAGE_LENGTH_MIN, MESSAGE_LENGTH_MAX } from "../services/messageLength";
 import { normalizeMatchKey, validateSay, PRONUNCIATION_LIMITS } from "../services/pronunciation";
 import { getUserByUsername } from "../services/twitch";
 import { secrets } from "../config";
@@ -153,6 +154,18 @@ function prepareTtsSetting(key: string, value: unknown): PreparedSetting {
             return { ok: false, code: "spotlight_guidance_too_long", error: `Guidance must be ${max} characters or fewer`, params: { key, max } };
         }
         return invalid;
+    }
+
+    if (key === "maxMessageLength") {
+        // No value removes the limit. The bot reads an absent field as no limit.
+        if (value === null) return { ok: true, update: { maxMessageLength: FieldValue.delete() } };
+        if (isValidMessageLimit(value)) return { ok: true, update: { maxMessageLength: value } };
+        return {
+            ok: false,
+            code: "message_length_invalid",
+            error: `The character limit must be a whole number from ${MESSAGE_LENGTH_MIN} to ${MESSAGE_LENGTH_MAX}`,
+            params: { key, min: MESSAGE_LENGTH_MIN, max: MESSAGE_LENGTH_MAX },
+        };
     }
 
     if (key === "disabledSoundTags") {

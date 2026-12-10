@@ -427,6 +427,18 @@
                                     <div class="list-group-item">
                                         <div class="row align-items-center">
                                             <div class="col">
+                                                <label data-i18n="tabBroadcaster.characterLimit" for="max-message-length" class="form-label mb-1"><strong>Character Limit</strong></label>
+                                                <p data-i18n="maxMessageLengthHelp.theLongestMessageThatTts" class="text-muted mb-0" id="max-message-length-help">The longest message that TTS reads, from 20 to 500 characters. Empty means no limit. TTS refunds a Channel Points TTS message over the limit. TTS reads every other message, cheers included, up to the limit. Put the limit in the prompt of your reward, so that viewers know it.</p>
+                                            </div>
+                                            <div class="col-auto">
+                                                <input data-i18n-placeholder="maxMessageLength.noLimit" type="number" id="max-message-length" class="form-control" min="20" max="500" step="1"
+                                                    placeholder="No limit" aria-describedby="max-message-length-help" style="width: 120px;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="row align-items-center">
+                                            <div class="col">
                                                 <strong data-i18n="tabBroadcaster.readChatCommands" class="mb-0">Read Chat Commands</strong>
                                                 <p data-i18n="tabBroadcaster.readAloudChatMessagesThat" class="text-muted mb-0">Read aloud chat messages that start with "!", such as !lurk or !so meant for another bot. !tts always works.</p>
                                                 <p data-i18n="readCommandMessagesModeNote.onlyUsedInAllMessages" id="read-command-messages-mode-note" class="text-muted mb-0" hidden>TTS reads chat commands only in All Chat Messages mode. The other modes never read them.</p>
